@@ -2768,3 +2768,18 @@ html[data-theme="dark"][data-look="color"] .pg-card{
       backdrop-filter:blur(14px) saturate(1.45)}}
 }
 /* ═══════ R62:END ═══════ */
+/* ═══════ GPU-MOTION:BEGIN 合成层与动效生命周期 ═══════ */
+[data-gpu-motion="transform"]{will-change:transform}
+[data-gpu-motion="opacity"]{will-change:opacity}
+[data-gpu-motion="transform-opacity"]{will-change:transform,opacity}
+.r31-tilt{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html[data-flow="on"] #r58-flow{will-change:auto}
+@media (prefers-reduced-motion:no-preference){
+  html[data-flow="on"] #r58-flow::before{will-change:transform}
+}
+html[data-page-hidden] *,html[data-page-hidden] *::before,html[data-page-hidden] *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  [data-gpu-motion]{will-change:auto!important}
+  #atmos i,.r31-tilt,html[data-flow="on"] #r58-flow::before{will-change:auto}
+}
+/* ═══════ GPU-MOTION:END ═══════ */
