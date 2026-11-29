@@ -259,12 +259,12 @@ def main():
         page.evaluate("()=>{localStorage.setItem('nikki_theme','light');localStorage.setItem('nikki_role','dev');localStorage.setItem('nikki_lp_theme','spectrum')}")
         page.click('.look-opt[data-look="color"]')
         page.wait_for_timeout(180)
-        u3 = ev("""() => ({look:document.documentElement.getAttribute('data-look'), ls:localStorage.getItem('nikki_look'), hidden:document.getElementById('look-menu').hidden, theme:localStorage.getItem('nikki_theme'), role:localStorage.getItem('nikki_role'), lp:localStorage.getItem('nikki_lp_theme'), expanded:document.querySelector('#lp-nav .look-btn').getAttribute('aria-expanded')})""")
+        u3 = ev("""() => ({look:document.documentElement.getAttribute('data-look'), ls:localStorage.getItem('nikki_look'), hidden:document.getElementById('look-menu').hidden, theme:localStorage.getItem('nikki_theme'), role:localStorage.getItem('nikki_role'), lp:localStorage.getItem('nikki_lp_theme'), expanded:document.querySelector('#lp-nav .look-btn').getAttribute('aria-expanded'), flow:getComputedStyle(document.getElementById('r58-flow')).display})""")
         L.check("U3 选择 color / 持久化 / 既有键隔离",
                 u3["look"] == "color" and u3["ls"] == "color" and u3["hidden"] and
                 u3["theme"] == "light" and u3["role"] == "dev" and u3["lp"] == "spectrum" and
-                u3["expanded"] == "false",
-                "color; hidden; keys unchanged", u3)
+                u3["expanded"] == "false" and u3["flow"] == "none",
+                "color; hidden; keys unchanged; 流光默认关闭", u3)
 
         # U4 刷新持久化 + 非法值回落
         page.reload(wait_until="load", timeout=120000)
@@ -366,6 +366,117 @@ def main():
         page.wait_for_timeout(200)
         okfit = all(m["x"] >= 0 and m["y"] >= 0 and m["right"] <= m["vw"] + 1 and m["bottom"] <= m["vh"] + 1 and m["top"] >= m["hostBottom"] + 6 for m in (m390, m561))
         L.check("U8 390/561 菜单视口内 + 宿主下方", okfit, "fit + below host", f"390={m390} 561={m561}")
+
+        # U9 流光开关默认关闭 / 点击启停 / 三风格独立
+        page.evaluate("()=>{localStorage.removeItem('nikki_flow');window.__r38.set('neutral');}")
+        page.click("#lp-nav .look-btn")
+        page.wait_for_timeout(120)
+        u9_default = ev("""() => {const b=document.querySelector('.look-fx');return {count:document.querySelectorAll('.look-fx').length,role:b&&b.getAttribute('role'),checked:b&&b.getAttribute('aria-checked'),flow:document.documentElement.getAttribute('data-flow'),ls:localStorage.getItem('nikki_flow'),display:getComputedStyle(document.getElementById('r58-flow')).display,look:document.documentElement.getAttribute('data-look'),hidden:document.getElementById('look-menu').hidden};}""")
+        page.evaluate("()=>{const b=document.querySelector('.look-fx');if(b)b.click();}")
+        page.wait_for_timeout(100)
+        u9_on = ev("""() => {const b=document.querySelector('.look-fx');return {checked:b&&b.getAttribute('aria-checked'),flow:document.documentElement.getAttribute('data-flow'),ls:localStorage.getItem('nikki_flow'),display:getComputedStyle(document.getElementById('r58-flow')).display,look:document.documentElement.getAttribute('data-look'),hidden:document.getElementById('look-menu').hidden};}""")
+        u9_looks = []
+        for look in ("neutral", "color", "plain"):
+            page.evaluate("v=>window.__r38.set(v)", look)
+            page.wait_for_timeout(60)
+            u9_looks.append(ev("""() => {const b=document.querySelector('.look-fx');return {look:document.documentElement.getAttribute('data-look'),checked:b&&b.getAttribute('aria-checked'),flow:document.documentElement.getAttribute('data-flow'),ls:localStorage.getItem('nikki_flow'),display:getComputedStyle(document.getElementById('r58-flow')).display};}"""))
+        page.evaluate("()=>{const b=document.querySelector('.look-fx');if(b)b.click();}")
+        page.wait_for_timeout(100)
+        u9_off = ev("""() => {const b=document.querySelector('.look-fx');return {checked:b&&b.getAttribute('aria-checked'),flow:document.documentElement.getAttribute('data-flow'),ls:localStorage.getItem('nikki_flow'),display:getComputedStyle(document.getElementById('r58-flow')).display,look:document.documentElement.getAttribute('data-look'),hidden:document.getElementById('look-menu').hidden};}""")
+        u9_ok = (u9_default["count"] == 1 and u9_default["role"] == "switch" and
+                 u9_default["checked"] == "false" and u9_default["flow"] is None and
+                 u9_default["ls"] is None and u9_default["display"] == "none" and
+                 u9_default["look"] == "neutral" and not u9_default["hidden"] and
+                 u9_on["checked"] == "true" and u9_on["flow"] == "on" and
+                 u9_on["ls"] == "on" and u9_on["display"] == "block" and
+                 u9_on["look"] == "neutral" and not u9_on["hidden"] and
+                 all(x["look"] == look and x["checked"] == "true" and x["flow"] == "on" and
+                     x["ls"] == "on" and x["display"] == "block"
+                     for x, look in zip(u9_looks, ("neutral", "color", "plain"))) and
+                 u9_off["checked"] == "false" and u9_off["flow"] is None and
+                 u9_off["ls"] == "off" and u9_off["display"] == "none" and
+                 u9_off["look"] == "plain" and not u9_off["hidden"])
+        L.check("U9 流光开关默认关闭 / 点击启停 / 三风格独立", u9_ok,
+                "默认 off；点击 on/off；属性/存储/ARIA/display 一致；菜单不关闭；look 不变",
+                f"default={u9_default} on={u9_on} looks={u9_looks} off={u9_off}")
+        page.evaluate("()=>window.__r38.set('neutral')")
+        page.wait_for_timeout(80)
+
+        # U10 流光偏好刷新持久化 + 非法值回落
+        page.evaluate("()=>{const b=document.querySelector('.look-fx');if(b)b.click();}")
+        page.keyboard.press("Escape")
+        page.reload(wait_until="load", timeout=120000)
+        page.wait_for_timeout(1400)
+        page.wait_for_function("window.__r38 && window.__r38.ver==='r38.0'", timeout=15000)
+        u10_persist = ev("""() => {const b=document.querySelector('.look-fx');return {flow:document.documentElement.getAttribute('data-flow'),ls:localStorage.getItem('nikki_flow'),checked:b&&b.getAttribute('aria-checked'),display:getComputedStyle(document.getElementById('r58-flow')).display};}""")
+        page.evaluate("()=>localStorage.setItem('nikki_flow','not-a-flow')")
+        page.reload(wait_until="load", timeout=120000)
+        page.wait_for_timeout(1400)
+        page.wait_for_function("window.__r38 && window.__r38.ver==='r38.0'", timeout=15000)
+        u10_fallback = ev("""() => {const b=document.querySelector('.look-fx');return {flow:document.documentElement.getAttribute('data-flow'),checked:b&&b.getAttribute('aria-checked'),display:getComputedStyle(document.getElementById('r58-flow')).display};}""")
+        L.check("U10 流光偏好刷新持久化 / 非法值回落关闭",
+                u10_persist["flow"] == "on" and u10_persist["ls"] == "on" and
+                u10_persist["checked"] == "true" and u10_persist["display"] == "block" and
+                u10_fallback["flow"] is None and u10_fallback["checked"] == "false" and
+                u10_fallback["display"] == "none",
+                "on 刷新保持；非法值回 off", f"persist={u10_persist} fallback={u10_fallback}")
+
+        # U11 流光开关 Space/Enter
+        page.click("#lp-nav .look-btn")
+        page.wait_for_timeout(120)
+        page.evaluate("()=>{const b=document.querySelector('.look-fx');if(b)b.focus();}")
+        page.keyboard.press("Space")
+        page.wait_for_timeout(100)
+        u11_space = ev("""() => {const b=document.querySelector('.look-fx');return {focus:document.activeElement===b,checked:b&&b.getAttribute('aria-checked'),display:getComputedStyle(document.getElementById('r58-flow')).display};}""")
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(100)
+        u11_enter = ev("""() => {const b=document.querySelector('.look-fx');return {focus:document.activeElement===b,checked:b&&b.getAttribute('aria-checked'),display:getComputedStyle(document.getElementById('r58-flow')).display};}""")
+        L.check("U11 流光开关 Space/Enter 切换", u11_space["focus"] and
+                u11_space["checked"] == "true" and u11_space["display"] == "block" and
+                u11_enter["focus"] and u11_enter["checked"] == "false" and
+                u11_enter["display"] == "none", "Space on / Enter off", f"space={u11_space} enter={u11_enter}")
+        page.evaluate("()=>{localStorage.removeItem('nikki_flow');window.__r38.set('neutral');}")
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(80)
+
+        # U12 存储不可用时当前会话仍同步
+        page.click("#lp-nav .look-btn")
+        page.wait_for_timeout(100)
+        page.evaluate("()=>{window.__origSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new Error('blocked');};}")
+        page.evaluate("()=>document.querySelector('.look-fx').click()")
+        page.wait_for_timeout(80)
+        u12_on = ev("""() => ({flow:document.documentElement.getAttribute('data-flow'),ls:localStorage.getItem('nikki_flow'),checked:document.querySelector('.look-fx').getAttribute('aria-checked'),display:getComputedStyle(document.getElementById('r58-flow')).display,hidden:document.getElementById('look-menu').hidden})""")
+        page.evaluate("()=>document.querySelector('.look-fx').click()")
+        page.wait_for_timeout(80)
+        u12_off = ev("""() => ({flow:document.documentElement.getAttribute('data-flow'),ls:localStorage.getItem('nikki_flow'),checked:document.querySelector('.look-fx').getAttribute('aria-checked'),display:getComputedStyle(document.getElementById('r58-flow')).display})""")
+        page.evaluate("()=>{Storage.prototype.setItem=window.__origSetItem;delete window.__origSetItem;}")
+        L.check("U12 存储不可用时流光当前会话仍同步", u12_on["flow"] == "on" and
+                u12_on["ls"] is None and u12_on["checked"] == "true" and
+                u12_on["display"] == "block" and not u12_on["hidden"] and
+                u12_off["flow"] is None and u12_off["ls"] is None and
+                u12_off["checked"] == "false" and u12_off["display"] == "none",
+                "on/off 属性、ARIA、display 同步；不写存储", f"on={u12_on} off={u12_off}")
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(80)
+
+        # U13 流光开关不改变彩色卡片材质
+        page.evaluate("()=>window.__r38.set('color')")
+        nav("#/m1")
+        u13_off = ev("""() => {const e=document.querySelector('.pagecard'),s=getComputedStyle(e);return {bg:s.backgroundColor,img:s.backgroundImage,shadow:s.boxShadow,backdrop:s.backdropFilter};}""")
+        page.click("#topbar .look-btn")
+        page.wait_for_timeout(100)
+        page.evaluate("()=>document.querySelector('.look-fx').click()")
+        page.wait_for_timeout(80)
+        u13_on = ev("""() => {const e=document.querySelector('.pagecard'),s=getComputedStyle(e);return {bg:s.backgroundColor,img:s.backgroundImage,shadow:s.boxShadow,backdrop:s.backdropFilter,flow:getComputedStyle(document.getElementById('r58-flow')).display,look:document.documentElement.getAttribute('data-look')};}""")
+        L.check("U13 流光开关不改变彩色卡片材质", u13_on["bg"] == u13_off["bg"] and
+                u13_on["img"] == u13_off["img"] and u13_on["shadow"] == u13_off["shadow"] and
+                u13_on["backdrop"] == u13_off["backdrop"] and u13_on["flow"] == "block" and
+                u13_on["look"] == "color", "卡片计算样式不变；color 保持", f"off={u13_off} on={u13_on}")
+        page.evaluate("()=>document.querySelector('.look-fx').click()")
+        page.keyboard.press("Escape")
+        page.evaluate("()=>window.__r38.set('neutral')")
+        nav("#/")
+        page.wait_for_timeout(80)
 
         # V1 neutral 表面
         set_theme("light"); set_look("neutral")
@@ -565,10 +676,12 @@ def main():
             rp.wait_for_timeout(600)
             rp.click("#topbar .look-btn")
             rp.wait_for_timeout(120)
-            rmv = rp.evaluate("""() => ({mq:matchMedia('(prefers-reduced-motion: reduce)').matches, menuAnim:getComputedStyle(document.getElementById('look-menu')).animationName, btn:getComputedStyle(document.querySelector('#topbar .look-btn')).transitionDuration, heroAnim:getComputedStyle(document.querySelector('.hero')).animationName})""")
+            rp.evaluate("()=>{const b=document.querySelector('.look-fx');if(b)b.click();}")
+            rmv = rp.evaluate("""() => ({mq:matchMedia('(prefers-reduced-motion: reduce)').matches, menuAnim:getComputedStyle(document.getElementById('look-menu')).animationName, btn:getComputedStyle(document.querySelector('#topbar .look-btn')).transitionDuration, heroAnim:getComputedStyle(document.querySelector('.hero')).animationName, flowDisplay:getComputedStyle(document.getElementById('r58-flow')).display, auroraAnim:getComputedStyle(document.getElementById('r58-flow'),'::before').animationName, sheenAnim:getComputedStyle(document.getElementById('r58-flow'),'::after').animationName})""")
             rm.close()
-            L.check("V9 prefers-reduced-motion 新层无动画", rmv["mq"] and rmv["menuAnim"] == "none" and rmv["heroAnim"] == "none",
-                    "mq=true; animation none", rmv)
+            L.check("V9 prefers-reduced-motion 新层无动画", rmv["mq"] and rmv["menuAnim"] == "none" and rmv["heroAnim"] == "none" and
+                    rmv["flowDisplay"] == "block" and rmv["auroraAnim"] == "none" and rmv["sheenAnim"] == "none",
+                    "mq=true; animation none；流光静态显示", rmv)
 
         # V10 降低透明度（本机恒 reduce）
         rt = browser.new_context(viewport={"width": 1440, "height": 900})

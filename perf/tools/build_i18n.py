@@ -248,8 +248,8 @@ def cmd_check() -> int:
         sizes[name] = len(hit[0].rstrip("\r")) if hit else -1
 
     print("keys=%d (MKT %d / BI %d) packs=%s data=%s" % (len(keys), len(mkt), len(bi), LANGS, sizes))
-    if sizes != {"tut": 21358276, "dev": 1545974}:
-        print("WARN 数据行长度与 R50 基线不同（若本轮确实动过数据行请更新本口径）：%s" % sizes)
+    if sizes != {"tut": 21357365, "dev": 1549081}:
+        print("WARN 数据行长度与 canonical content 生成基线不同（若本轮确实动过数据行请更新本口径）：%s" % sizes)
     if fail:
         print("FAIL %d 项：" % len(fail))
         for x in fail:
