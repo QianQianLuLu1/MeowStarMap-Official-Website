@@ -53,6 +53,11 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def write_text_crlf(path: Path, text: str) -> None:
+    normalized = text.replace("\r\n", "\n").replace("\n", "\r\n")
+    path.write_bytes(normalized.encode("utf-8"))
+
+
 def lazyify(html: str) -> str:
     def add(m):
         tag = m.group(0)
@@ -132,12 +137,10 @@ def main() -> int:
 
     tut_js = json.dumps(tut, ensure_ascii=False, separators=(",", ":"))
     tut_js = tut_js.replace("</script", "<\\/script").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    with open(DATA / "tutorial.js", "w", encoding="utf-8", newline="") as f:
-        f.write("window.__TUT__=" + tut_js + ";\n")
+    write_text_crlf(DATA / "tutorial.js", "window.__TUT__=" + tut_js + ";\n")
 
     dev_js = dev_text.replace("</script", "<\\/script")
-    with open(DATA / "dev-docs.js", "w", encoding="utf-8", newline="") as f:
-        f.write("window.__DEV__=" + dev_js + ";\n")
+    write_text_crlf(DATA / "dev-docs.js", "window.__DEV__=" + dev_js + ";\n")
 
     # ── shell 改造 ──
     shell = text
@@ -324,10 +327,10 @@ function ensureDev(){
         print("FAIL: 未找到内联 <style> 块，无法拆分 CSS")
         return 1
     css_text = m_css.group(1)
-    (SITE / "assets" / "site.css").write_bytes(css_text.encode("utf-8"))
+    write_text_crlf(SITE / "assets" / "site.css", css_text)
     shell = shell.replace(m_css.group(0), '<link rel="stylesheet" href="assets/site.css">', 1)
 
-    (SITE / "index.html").write_bytes(shell.encode("utf-8"))
+    write_text_crlf(SITE / "index.html", shell)
     (SITE / ".nojekyll").write_bytes(b"")
 
     # ── 自检 ──
@@ -389,8 +392,9 @@ function ensureDev(){
         "problems": problems,
     }
     REPORTS.mkdir(parents=True, exist_ok=True)
-    (REPORTS / "site-build.json").write_text(
-        json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8"
+    write_text_crlf(
+        REPORTS / "site-build.json",
+        json.dumps(meta, ensure_ascii=False, indent=2),
     )
 
     if problems:

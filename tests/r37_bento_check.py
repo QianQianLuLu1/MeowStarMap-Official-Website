@@ -325,6 +325,7 @@ def run():
                 page.emulate_media(color_scheme=theme)
                 for h in HASHES:
                     page.goto(URL + h, wait_until="load")
+                    page.reload(wait_until="load")
                     page.wait_for_timeout(1500)
                     cur[f"{theme}|{h}"] = page.evaluate(JS_FUNC)
             return cur

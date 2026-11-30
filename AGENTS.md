@@ -42,18 +42,21 @@
 
 ## 当前基线与仓库边界
 
-- 当前基线：**R59**。R56 起 `site/` 的样式表外置为 `assets/site.css`；R57 页脚备案号；R58–R59 的彩色视觉（背景流光 `#r58-flow` + 玻璃卡）只挂 `html[data-look="color"]`，中性/极简保持原样。站点本体为原生 HTML/CSS/JavaScript，无框架、无包管理器入口；Python/Node 仅用于构建、i18n 与验收工具链。
+- 当前基线：**R60**。R56 起 `site/` 的样式表外链为 `assets/site.css`；R57 页脚备案号；R58 背景流光 `#r58-flow` 由 `html[data-flow="on"]` 独立控制；R59 彩色卡片材质与玻璃效果仍只挂 `html[data-look="color"]`；R60 主页页脚为“产品、支持、资源、推荐、鸣谢”五栏，每栏三条，≤640px 保持两列且末栏通栏。源码中的 R61/R62 是 R59 合并前的卡片材质与玻璃子层标记，不代表独立发布基线。站点本体为原生 HTML/CSS/JavaScript，无框架、无包管理器入口；Python/Node 仅用于构建、i18n 与验收工具链。
 - 仓库根：`MeowStarMap-Official-Website/`。当前 `main` 的已提交 HEAD 与 `origin/main` 同步；工作树可能有未提交文档改动，以 `git status` 为准。
-- 单文件源：`Meow Star Map 官网.html`，当前 **25,219,808 B / 5,842 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图。
-- 多文件线上版：`site/index.html` **534,863 B（522.3 KiB）** + `site/assets/site.css` **890,319 B（869.5 KiB）**，由 `perf/tools/build_site.py` 从单文件源生成；教程/开发者数据与截图按路由加载。
+- 单文件源：`Meow Star Map 官网.html`，当前 **25,246,950 B / 5,869 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图。
+- 多文件线上版（Windows CRLF 工作树口径）：`site/index.html` **543,066 B（530.3 KiB）** + `site/assets/site.css` **904,934 B（883.7 KiB）**，首屏阻塞合计 **1,448,000 B（1.38 MiB）**；计入空闲预取的 `site/data/tutorial.js` 66,743 B 后为 **1,514,743 B（1.44 MiB）**。由 `perf/tools/build_site.py` 从单文件源生成；开发者文档与截图按路由加载。
 - 教程数据：9 模块、36 页、48 张图；开发者文档：12 板块、12 子分类、104 篇。
-- i18n：359 键（MKT 272 / BI 87）；营销侧 zh/en/fr/es/ru/ar，工作区侧 zh/en，开发者文档正文永久不译。
-- 本仓库现有 `.md` 共 **10 份**；临时计划、逐轮报告和一次性取证产物不入库。
+- i18n：369 键（MKT 282 / BI 87）；营销侧 zh/en/fr/es/ru/ar，工作区侧 zh/en，开发者文档正文永久不译。
+- 本仓库现有 `.md` 共 **11 份**（含 `CHANGELOG.md`）；临时计划、逐轮报告和一次性取证产物不入库。
 
 ## 目录、工具链与探针
 
 ```text
-Meow Star Map 官网.html  单文件站点源
+content/                 教程/开发者数据 canonical source
+  tutorial.json           9 模块 / 36 页 / 48 张图
+  dev-docs.json           12 板块 / 12 子分类 / 104 篇
+Meow Star Map 官网.html  单文件交付源（数据块由 build_content.py 注入）
 site/                    多文件线上版（build_site.py 生成）
   index.html              应用 shell；CSS 外链 assets/site.css，JS/字体/图标/词典内联
   assets/site.css         全站样式（字体子集与图标仍以 data: 内联在此文件）
@@ -68,12 +71,12 @@ locales/                 六语译文唯一编辑入口
   tutorial.en.json        教程英文包
   README.md              翻译流程与键归属
 perf/tools/              构建与取证脚本
-  build_i18n.py / build_site.py
+  build_content.py / build_i18n.py / build_site.py
   extract_shots.py / convert_shots.py / build_lossless.py / compare_shots.py / common.py
   smoke_site.mjs / interact_site.mjs / measure_network.mjs / shoot_compare.mjs
 perf/reports/            构建元数据、网络实测、截图差异、探针日志
-tests/                   9 支常驻探针 + 基线 JSON + 截图归档 + 校验报告
-AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LICENSE
+tests/                   常驻探针 + canonical 数据检查 + 基线 JSON + 截图归档
+AGENTS.md / README.md / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LICENSE
 .github/                  Issue / PR 模板
 ```
 
@@ -83,7 +86,7 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 |---|---|---|
 | 探针依赖 | `pip install playwright html5lib` + `playwright install chromium` | 9 支 Python 探针的第三方依赖；本仓库无锁文件 |
 | 构建依赖 | `pip install -r perf/requirements.txt` | Python 构建脚本仅依赖 Pillow |
-| Python | 3.12 实测基线 | `perf/` 类型注解要求 3.10+；`r51_i18n_check.py` 直跑需 3.13+，3.12 使用 `Path.open(newline="")` 兼容包装 |
+| Python | 3.13+（运行 r51） | `perf/` 类型注解要求 3.10+；`r51_i18n_check.py` 的 `Path.read_text(..., newline="")` 需 3.13+，3.12 不可直跑，仓库内无兼容包装 |
 | Node | 现代版本 | 用于 `node --check` 与 `.mjs` 取证脚本；无 `package.json`/锁文件 |
 
 探针一律 `python tests/<脚本>.py` 直跑，不建 venv。不得新增 npm scripts、Makefile 或平行工具入口。
@@ -92,6 +95,8 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 
 | 任务 | 命令 |
 |---|---|
+| 校验 canonical 数据与 HTML 数据块一致 | `python perf/tools/build_content.py --check` |
+| 注入 canonical 数据到单文件 | `python perf/tools/build_content.py --write` |
 | 校验译文/键表/零外链/build_site 锚点 | `python perf/tools/build_i18n.py --check` |
 | 刷新键表快照 | `python perf/tools/build_i18n.py --extract` |
 | 注入译文到单文件 | `python perf/tools/build_i18n.py --write` |
@@ -111,6 +116,7 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 | `tests/r45_theme_scope_check.py` | landing 暗底色彩作用域、AA、折叠配色入口 |
 | `tests/r51_i18n_check.py` | 六语 i18n 源码级/运行时级/溢出 |
 | `tests/r54_nav_actions_check.py` | 常驻导航七入口布局、间距、路由可达性 |
+| `tests/r60_footer_check.py` | 主页五栏页脚、链接/纯文本、六语 RTL、明暗主题、响应式与几何一致性 |
 
 `tests/i18n_pin.py` 是探针共用的语言钉住辅助模块。基线 JSON 与 `tests/*-shots/` 是有意入库的验收证据，勿删。
 
@@ -121,9 +127,9 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 | 区域 | 定位锚点 | 说明 |
 |---|---|---|
 | 头部防闪烁与图标 | `THEME:BEGIN` / `R43-ICON:BEGIN` | 主题首帧脚本 + 两枚 `data:` 图标 link |
-| 全量 CSS | `<style>` / `</style>` | 基础样式与 R18–R55 活动增量层 |
+| 全量 CSS | `<style>` / `</style>` | 基础样式与 R18–R59 基线覆盖的活动增量层；源码另保留 R61/R62 子层标记（已并入 R59） |
 | 一级导航 | `LP-NAV:BEGIN` | `.lp-brand` + `.lp-routes` + `.lp-actions` + GitHub 圆钮 |
-| 教程/开发者数据 | `#tut-data` / `#dev-data` | 两条巨型 JSON 数据行，严禁手改 |
+| 教程/开发者数据 | `content/tutorial.json` / `content/dev-docs.json`；生成锚点 `#tut-data` / `#dev-data` | canonical source 由 `build_content.py --write` 注入，数据块禁止手改 |
 | 六语词典 | `I18N-DATA:BEGIN` | 由 `build_i18n.py --write` 生成，勿手改 |
 | i18n 运行时 | `I18N:BEGIN` | i18next 23.16.8 UMD + `window.__i18n` + `T/TN` |
 | 动画运行时 | `MOTION:BEGIN` | GSAP 3.13.0 核心 + ScrollTrigger |
@@ -136,15 +142,19 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 | 外观与配色 | `R36-UI:BEGIN` / `R37-UI:BEGIN` / `R38-UI:BEGIN` / `R45-UI:BEGIN` | 配色主题、比例圆角、三态外观、折叠入口 |
 | 二级页与详情 | `R40-VIEW:BEGIN` / `R40-UI:BEGIN` / `R41-UI:BEGIN` | 二级页模板、导航高亮、卡片详情 |
 | 首页节奏与导航 | `R53-HOME-RHYTHM:BEGIN` / `R54:BEGIN` / `R55:BEGIN` | 首页排版、导航分组、七入口间距 |
+| 主页页脚 | `function lpFooterView()` / R53 landing `.lp-footnav` 规则 | 五栏内容、推荐出站链接、鸣谢纯文本与响应式网格 |
+| 彩色视觉 | `R58:BEGIN` / `R61:BEGIN` / `R62:BEGIN` | 流光由 data-flow 独立控制；玻璃卡仅 color 态；R61/R62 为合并前子层标记 |
 
 硬契约：
 
-- **单文件源零外部资源**：非 `data:` 的 `<link>`、`<script src>`、外链 img、`iframe`、`url(http)`、`@import` 恒为 0；图标 link 恰 2 枚且均 `data:`，`@font-face{` 恰 2 处且均 `data:`。
-- **两条巨型数据行严禁手改**：`#tut-data` 当前 21,358,276 字符，`#dev-data` 当前 1,545,974 字符。
+- **单文件源零外部资源**：非 `data:` 的 `<link>`、`<script src>`、外链 img、`iframe`、`url(http)`、CSS `@import` 规则恒为 0；图标 link 恰 2 枚且均 `data:`，`@font-face{` 恰 2 处且均 `data:`。全文 4 处 `@import` 文本均在开发者文档正文，不是活动 CSS 规则。
+- **两条巨型数据行禁止手改**：`content/tutorial.json` 与 `content/dev-docs.json` 是 canonical source；`#tut-data` / `#dev-data` 仅由 `python perf/tools/build_content.py --write` 注入。
+- **数据行长度是生成结果基线**：本轮生成后整行字符数为 `tut=21357365`、`dev=1549081`，仅供 `build_i18n.py` / r45 / r51 的块外防漂移守卫；canonical content 改动后先重新生成，再将实测值同步到这三处，不把长度当作内容真值。
+- **站点文本产物保持 CRLF**：`build_site.py` 统一输出 `index.html` / CSS / 数据脚本 / 构建报告；`tests/build_site_check.py` 锁定混合换行归一化与幂等写入。
 - **六语词典块勿手改**：译文改 `locales/*.json`，走 `build_i18n.py --extract/check/write` 单向流程。
 - **跨轮次选择器串不改名**：R21 `SEL`、R31A `TILT` 宿主串、GSAP 入场/clearProps 串等。
 - **HTML 注释内禁止连续双连字符**。
-- **新增可见中文必须重建 Noto Sans SC 子集**；当前工作树不含可复现的子集化脚本，不得引用 `.zcode/r36-font/`。需要新增字符时先在仓库外准备 fonttools/brotli 工具链并完成覆盖验证。
+- **新增可见中文必须重建 Noto Sans SC 子集**；当前工作树不含可复现的子集化脚本，不得引用 `.zcode/r36-font/`。需要新增字符时先在仓库外准备 fonttools/brotli 工具链并完成覆盖验证。R60 子集为 1462 码位，新增“篝”“馆”。
 - **Inter 子集当前 381 码位**；超出范围的西文、西里尔、阿拉伯文按字形回落系统字体。
 - **不得新增 npm/Make 平行入口**；不得把历史父仓库工具链写成本仓库可用命令。
 
@@ -203,44 +213,57 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 
 ## 响应式断点
 
-| 断点 | 用途 |
+| 断点 | 源码行为 |
 |---|---|
-| `≤1100px` | 开发者文档单列、TOC 隐藏 |
-| `≤960px` | 侧栏收起、封面网格 2 列；R53 平板 2 列 |
-| `≤900px` | landing 配色色点隐藏；769–900px 使用折叠圆钮 |
-| `≤768px` | landing hero 收紧；该档无 landing 配色入口 |
-| `≤767px` | R37 单列档复位 `grid-column:auto` |
-| `≤720px`（高度） | 矮视口首屏与留白压缩 |
-| `≤640px` | 隐藏重复下载按钮；R53 卡片单列；R54/R55 主动作按内容宽度 |
-| `≤600px` | 封面网格单列 |
-| `≤560px` | 顶栏紧凑、骨架单列、导航字号 12.5px |
-| `≤480px` | 窄屏补充压缩 |
-| `≤400px` | 导航 gap 4px、品牌 basis 104px |
-| `≥641px` | 主动作布局基线 |
-| `≥961px` | R53 大屏区块宽与导航留白 |
-| `≥1440px` | R37 四列 Bento |
-| `≥1920px` | 超宽屏补充 |
-| `prefers-reduced-motion` | 全局禁用动画 |
+| `1101–1365px` | 开发者文档单列；桌面 TOC 隐藏，移动 TOC 显示 |
+| `1024–1279px` | 侧栏宽 246px，`#app` 左留白 288px |
+| `961–1023px` | 侧栏宽 230px，`#app` 左留白 262px |
+| `768–1023px` | 文档单列/TOC 移动化；封面 2 列；触控目标与内边距调整 |
+| `≤1279px` | landing 导航链接 gap 22px |
+| `≤1100px` | 开发者文档单列；桌面 TOC 隐藏，移动 TOC 显示 |
+| `≤960px` | 侧栏改抽屉；封面/卡片网格 2 列；主内容内边距收紧 |
+| `769–900px` | landing 配色色点收起为折叠圆钮 |
+| `≤900px` | landing 配色色点隐藏 |
+| `≤768px` | landing hero/下载面板收紧；该档无 landing 配色入口 |
+| `≤767px` | 顶栏/主内容移动端压缩；R37 首项跨列复位；外观按钮只显示图标 |
+| `≤640px` | landing 统计/卡片网格单列；页脚两列且末栏通栏；隐藏重复下载按钮；导航主动作按内容宽度 |
+| `≤600px` | 封面网格与骨架单列 |
+| `≤560px` | 顶栏/导航紧凑，骨架单列，导航字号 12.5px |
+| `≤520px` | 页脚 ICP 备案号换行 |
+| `≤480px` | 关于板块窄屏压缩 |
+| `≤400px` | 导航 gap 4px、品牌 basis 104px；语言/外观悬浮按钮缩小 |
+| `≥641px` | 导航主动作等分布局基线；主页页脚五列 |
+| `≥961px` | landing 大屏导航/hero 留白 |
+| `≥1440px` | R37 封面 4 列；正文/内容宽度升档 |
+| `≥1920px` | 超宽屏宽度、字号、间距升档 |
+| `max-height:720px` | landing 首屏与页脚留白压缩 |
+| `prefers-reduced-motion` | 全局禁用或缩短动画 |
 | `prefers-reduced-transparency` | 玻璃层降级 |
 | `pointer:coarse` / `hover:hover` | 触屏与精确指针分支 |
 
-审计视口：390 / 768 / 1440 / 1920 / 2560px；R51/R54 另覆盖 360 / 640 / 641 / 850px 等宽度。
+以上区间规则会叠加生效，不是互斥选项。
+
+审计视口：现有自动探针覆盖 390 / 768 / 1440 / 1920 / 2560px；R51/R54 另覆盖 360 / 640 / 641 / 850px；R60 覆盖 360 / 390 / 640 / 641 / 768 / 850 / 1440 / 1920 / 2560px。源码断点边界还包括 520 / 900 / 960 / 1023 / 1100 / 1279 / 1365px，未自动覆盖项如需验收应手动或补探针，不宣称已自动覆盖。
 
 ## 注释对与安全回滚
 
 - 活动 CSS/JS 层尽量按 `RNN:BEGIN/END` 注释对组织，可独立回滚。
-- 非纯追加项必须保留逐字还原说明：R37 两处底色令牌、R43 六处图标、R44 下载卡单行替换、R54 `LP-NAV` 两个包裹 `div`。
+- 非纯追加项必须保留逐字还原说明：R37 两处底色令牌、R43 六处图标、R44 下载卡单行替换、R54 `LP-NAV` 两个包裹 `div`、R60 页脚三处结构/样式替换。
+- R60 回滚：`lpFooterView(expanded=false)` 恢复为无参数的三栏函数，`lpView()` 移除 `lpFooterView(true)` 的 `true`，`pgShell()` 继续使用默认三栏；删除新增三条链接、推荐/鸣谢两栏及九个 `foot.*` 键；landing `.lp-footnav` 恢复 `width:min(880px,100%);grid-template-columns:repeat(3,minmax(0,1fr))`，条目选择器恢复为 `a` 与 `a+a` 且移除共享颜色/换行声明；Noto 子集恢复 R59 的 1460 码位载荷；重建 i18n 与 `site/`。
 - R47–R50 为载荷型改动，无独立注释对；当前截图已是无损 WebP。
 - 当前工作树没有正式整文件快照目录；`.i18n-tmp/` 是被忽略的一次性工作区，不作为回滚依据。
 - 禁止使用“删除 `site/` 与 `perf/`”作为回滚方案；`perf/` 当前包含 i18n 与建站工具链。
 
 ## 验证状态与已知限制
 
-- `python perf/tools/build_i18n.py --check` 当前通过：359 键，MKT 272 / BI 87。
-- 归档结果：R54 导航矩阵单文件与 `site/` 各 2580 PASS；r37 F2 与 r39 T13 仍有已知失败/差异，不得概括为“全部通过”。
+- `python perf/tools/build_i18n.py --check` 当前通过：369 键，MKT 282 / BI 87。
+- R60：`r60_footer_check.py` 单文件源与 `site/` 各 289 PASS / 0 FAIL（含五个产品二级页原三栏回归）；24 个 inline script `node --check` 通过；Edge 157.0.4341.42 HTTP 实测桌面五列、移动两列且末栏通栏，console/pageerror/requestfailed 为 0；四个新增出站链接均返回 200；原件与剥离数据/字体载荷的结构副本 html5lib strict 均为 0 错误（25MB 原件未上传在线 W3C Nu）。
+- R60 归档结果：r37 34 PASS / 0 FAIL / 1 NOT-RUN；r38 35/0；r41 25/0；r42 39/0；r43 25/0/1 NOT-RUN；r45 72/0；R54 导航矩阵 2580/0。r37 主页正文长度基线因新增页脚文字由 664 更新为 716，旧值保留于 `tests/r37-baseline.pre-r60.json`。
+- r39 T8 为既有失败（会话备份同样复现），T13 通过；r51 当前 Python 3.12 环境为 NOT-RUN，不得概括为“全部通过”。
 - 4 个 `.mjs` 写死 `C:/Users/henji/.../playwright`，不可直接移植；本次只记录限制，不修代码。
 - `extract_shots.py` / `convert_shots.py` / `build_lossless.py` 是历史 PNG→WebP 基线工具，不能直接处理当前 WebP 源。
-- 当前机器 Python 3.12；r51 的 `Path.read_text(newline=...)` 需 3.13+，3.12 下用等价的 `Path.open(newline="")` 包装执行。
+- 当前机器 Python 3.12；r51 的 `Path.read_text(newline=...)` 需 3.13+，3.12 不可直跑，仓库内没有兼容包装。
+- R60 浏览器实测仅覆盖 Edge 157.0.4341.42；Chrome、Firefox、真实 Safari/iOS 未实测，不宣称已验证。
 - `≤768px` 无 landing 配色入口；极窄屏产品路由在 `.lp-routes` 内横滑。
 
 ## 文档清单与维护口径
@@ -249,6 +272,7 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 |---|---|---|
 | `AGENTS.md` | 当前约束、源码导航、路由、断点、回滚、验证状态 | 架构或契约变化时同步当前状态，不追加逐轮报告 |
 | `README.md` | 项目入口、运行、测试、构建、体积、授权 | 数值实测，命令与当前工具链一致 |
+| `CHANGELOG.md` | 基线 / 版本变化 | 只记录可验证的 R 基线变化，不追加逐轮报告 |
 | `CONTRIBUTING.md` | 贡献流程 | 与 AGENTS.md 当前约定同步 |
 | `SECURITY.md` | 安全披露 | 资源模型或部署边界变化时同步 |
 | `CODE_OF_CONDUCT.md` | 行为准则 | 极少变动 |
@@ -256,4 +280,4 @@ AGENTS.md / README.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md / LIC
 | `site/README.md` | 多文件版部署 | 重建后同步体积与产物 |
 | `.github/ISSUE_TEMPLATE/*.md`、`.github/PULL_REQUEST_TEMPLATE.md` | GitHub 协作模板 | 探针、契约或维护口径变化时同步 |
 
-新增文档门槛：临时计划、轮次报告、一次性取证脚本产物不入库；需要留证的结论写入当前文档或 `perf/reports/`。
+新增文档门槛：临时计划、轮次报告、一次性取证脚本产物不入库；需要留证的结论写入当前文档或 `perf/reports/`。`CHANGELOG.md` 用于记录固定 R 编号的基线变化。

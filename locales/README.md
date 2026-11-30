@@ -18,6 +18,9 @@
 ## 编辑流程（单向）
 
 ```bash
+# 0) 教程/开发者数据有改动时，先同步 canonical source
+python perf/tools/build_content.py --write
+python perf/tools/build_content.py --check
 # 1) 改译文
 vi locales/ui.fr.json
 # 2) 校验：分层 parity / 空值 / 非法字符 / 教程占位 / 零外链 / build_site 锚点
@@ -33,11 +36,11 @@ python perf/tools/build_site.py
 
 ## 键的两个归属（重要）
 
-键表共 **359 键**，按前缀分两层：
+键表共 **369 键**，按前缀分两层：
 
 | 层 | 前缀 | 键数 | 要求 |
 |---|---|---|---|
-| **MKT**（营销侧，6 语必填） | `about` `adv` `dl` `dt` `feat` `foot` `hero` `lang` `look` `nav` `palette` `pg` `stats` `theme` `title` `toast` | 272 | `ui.{en,fr,es,ru,ar}.json` 五个文件**键集合必须一致**；缺一即 `--check` 判 FAIL |
+| **MKT**（营销侧，6 语必填） | `about` `adv` `dl` `dt` `feat` `foot` `hero` `lang` `look` `nav` `palette` `pg` `stats` `theme` `title` `toast` | 282 | `ui.{en,fr,es,ru,ar}.json` 五个文件**键集合必须一致**；缺一即 `--check` 判 FAIL |
 | **BI**（工作区侧，只做中英） | `dev` `doc` `gate` `notice` `search` `top` `tut` | 87 | 这 7 个前缀的键**不允许**出现在 `ui.{fr,es,ru,ar}.json`，出现即判 FAIL，避免出现「半译」状态 |
 
 > 注：`cta.*` 不在当前键表中，相关文案归入 `pg.*` / `dt.*`；

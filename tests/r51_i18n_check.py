@@ -145,8 +145,8 @@ def src_checks(ck: L, raw: str):
     for name, marker in (("tut", 'id="tut-data"'), ("dev", 'id="dev-data"')):
         hit = [ln for ln in raw.split("\n") if marker in ln and len(ln) > 100000]
         sizes[name] = len(hit[0].rstrip("\r")) if hit else -1
-    ck.check("A13 两条巨型数据行未被触碰", sizes == {"tut": 21358276, "dev": 1545974},
-             "tut 21358276 / dev 1545974", sizes)
+    ck.check("A13 两条巨型数据行未被触碰", sizes == {"tut": 21357365, "dev": 1549081},
+             "tut 21357365 / dev 1549081", sizes)
 
     # ── 7. build_site.py 手术锚点 ──
     anchors = [

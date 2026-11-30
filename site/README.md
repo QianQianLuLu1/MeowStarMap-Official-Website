@@ -1,24 +1,25 @@
 # site/ — Meow Star Map 多文件版站点
 
 `perf/tools/build_site.py` 从根目录的 `Meow Star Map 官网.html`（无损 WebP + 六语词典版）生成。
-用于**线上部署**：落地页只加载约 1.36 MiB 的 shell（`index.html` + `assets/site.css`），教程图片与开发者文档按需加载。
+用于**线上部署**：落地页只加载约 1.38 MiB 的 shell（`index.html` + `assets/site.css`），教程图片与开发者文档按需加载。
 
 > 根目录的单文件版仍保留为「离线双击」交付形态；`site/` 是同一份站点的网络优化版。
 
-## 体积（20261126 实测）
+## 体积（Windows CRLF 工作树实测，2026-11-28）
 
 | 文件 | 原始 | gzip -9 | brotli q11 | 加载时机 |
 |---|---|---|---|---|
-| `index.html` | 534,863 B（522.3 KiB） | 185,446 | 160,363 | 首屏阻塞 |
-| `assets/site.css` | 890,319 B（869.5 KiB） | 564,908 | 540,881 | 首屏阻塞（与 index 并行，可独立缓存） |
-| `data/tutorial.js` | 69,450 B | 17,069 | 14,434 | 教程路由（空闲/悬停时预取） |
-| `data/dev-docs.js` | 2,088,814 B | 479,752 | 330,422 | 首次进入 `#/dev` |
+| `index.html` | 543,066 B（530.3 KiB） | 186,982 | 161,836 | 首屏阻塞 |
+| `assets/site.css` | 904,934 B（883.7 KiB） | 575,014 | 551,134 | 首屏阻塞（与 index 并行，可独立缓存） |
+| `data/tutorial.js` | 66,743 B（65.2 KiB） | 17,015 | 14,367 | 教程路由（空闲/悬停时预取） |
+| `data/dev-docs.js` | 2,095,892 B（2.00 MiB） | 480,742 | 331,093 | 首次进入 `#/dev` |
 | `assets/shots/*.webp`（48 张） | 15,991,294 B | — | — | 每页 1–3 张，`loading="lazy"` |
-| `assets/about-wx.jpg` | 238,007 B | 199,337 | 194,831 | 打开「关于 → 微信」时懒加载 |
+| `assets/about-wx.jpg` | 238,007 B（232.4 KiB） | 199,337 | 194,831 | 打开「关于 → 微信」时懒加载 |
 
-首屏传输（本地 HTTP、无压缩）：`index.html` + `assets/site.css` + 空闲预取的 `tutorial.js` = **1,494,632 B（1.43 MiB）**；
-原单文件版是 **25,219,808 B（24.05 MiB）**，相差约 **17×**。若只算首屏阻塞资源，则为 1,425,182 B（1.36 MiB）。
-单文件版压缩后 gzip-9 为 17,619,361 B、brotli q11 为 17,177,073 B（base64 + WebP 熵高，收益有限）。
+首屏阻塞（本地 HTTP、无压缩）：`index.html` + `assets/site.css` = **1,448,000 B（1.38 MiB）**；
+若计入空闲预取的 `tutorial.js`，首屏窗口合计 **1,514,743 B（1.44 MiB）**。
+原单文件版是 **25,246,950 B（24.08 MiB）**，与含预取口径相差约 **17×**。
+单文件版压缩后 gzip-9 为 17,632,604 B、brotli q11 为 17,191,102 B（base64 + WebP 熵高，收益有限）。
 
 ## 运行
 
@@ -35,24 +36,24 @@ python -m http.server 8080
 
 ## 部署建议
 
-- 开 gzip 或 brotli（`index.html`+`site.css` 1.36 MiB → 约 0.72/0.67 MiB；`dev-docs.js` 2.09 MB → 0.32–0.45 MB）。
-- 缓存：`assets/*` 内容随图片更新才变，建议 `Cache-Control: public, max-age=604800`；
-  `index.html` 与 `data/*` 建议较短缓存或 `no-cache`（文件名未带内容哈希）。
-- 服务器需要能返回 `.woff2`、`.webp` 的正确 MIME（`font/woff2`、`image/webp`）；
-  字体与图标其实是内联的，正常静态服务器无需额外配置。
+- 开 gzip 或 brotli：首屏阻塞 1,448,000 B → gzip-9 761,996 B（约 0.73 MiB）/ brotli q11 712,970 B（约 0.68 MiB）；`dev-docs.js` 2,095,892 B → 480,742 / 331,093 B。
+- 缓存：`assets/shots/*` 内容随截图更新，`assets/site.css` 内容随样式更新；文件名均未带内容哈希，部署时应让 `index.html` 与 `assets/site.css` 同步失效。`data/*` 建议较短缓存或 `no-cache`。
+- 服务器需要能返回 `.webp` 的正确 MIME（`image/webp`）；字体与图标以 `data:` 内联，无独立 `.woff2` 请求。
 - `.nojekyll` 已放置：GitHub Pages 部署时不会走 Jekyll 处理。
 
 ## 结构
 
 ```
 site/
-  index.html            单页应用 shell（CSS/JS/字体/图标/六语词典内联）
+  index.html            单页应用 shell（CSS 外链 assets/site.css；JS/字体/图标/六语词典内联）
+  assets/site.css       全站样式（字体子集与图标仍以 data: 内联）
   data/tutorial.js      window.__TUT__ = {...}   教程数据（图片为相对路径）
   data/dev-docs.js      window.__DEV__  = {...}  开发者文档
   assets/shots/*.webp   48 张 1400×900 截图（无损 WebP，逐像素等同原 PNG）
   assets/about-wx.jpg   关于板块微信二维码
+  README.md             本文件
   .nojekyll
 ```
 
-在仓库根目录重新生成：`python perf/tools/build_site.py`（数据、图片、图标、词典均由单文件版重建）。
+在仓库根目录重新生成：`python perf/tools/build_site.py`（数据、CSS、图片、图标、词典均由单文件版重建）。
 若改动了译文，**先**跑 `python perf/tools/build_i18n.py --write` 注入单文件，**再**跑本脚本，否则 `site/` 会缺词典。

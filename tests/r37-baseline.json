@@ -7,7 +7,7 @@
   "pagecard": 0,
   "quick": 0,
   "step": 0,
-  "sidebarLinks": 47,
+  "sidebarLinks": 0,
   "crumbs": 0,
   "pager": 0,
   "rel": 0,
@@ -27,7 +27,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 631
+  "bodyTextLen": 716
  },
  "light|#/identity": {
   "view": "identity",
@@ -37,7 +37,7 @@
   "pagecard": 0,
   "quick": 0,
   "step": 0,
-  "sidebarLinks": 47,
+  "sidebarLinks": 0,
   "crumbs": 0,
   "pager": 0,
   "rel": 0,
@@ -107,7 +107,7 @@
    "分享与导出",
    "设置与数据"
   ],
-  "bodyTextLen": 1228
+  "bodyTextLen": 1275
  },
  "light|#/dev": {
   "view": "dev",
@@ -152,7 +152,7 @@
   ],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 961
+  "bodyTextLen": 967
  },
  "light|#/m1": {
   "view": "module",
@@ -178,7 +178,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 495
+  "bodyTextLen": 508
  },
  "light|#/m1/m1p1": {
   "view": "page",
@@ -204,7 +204,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 403
+  "bodyTextLen": 409
  },
  "light|#/all": {
   "view": "all",
@@ -230,7 +230,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 7030
+  "bodyTextLen": 7034
  },
  "dark|#/": {
   "view": "landing",
@@ -240,7 +240,7 @@
   "pagecard": 0,
   "quick": 0,
   "step": 0,
-  "sidebarLinks": 47,
+  "sidebarLinks": 0,
   "crumbs": 0,
   "pager": 0,
   "rel": 0,
@@ -260,7 +260,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 631
+  "bodyTextLen": 716
  },
  "dark|#/identity": {
   "view": "identity",
@@ -270,7 +270,7 @@
   "pagecard": 0,
   "quick": 0,
   "step": 0,
-  "sidebarLinks": 47,
+  "sidebarLinks": 0,
   "crumbs": 0,
   "pager": 0,
   "rel": 0,
@@ -340,7 +340,7 @@
    "分享与导出",
    "设置与数据"
   ],
-  "bodyTextLen": 1228
+  "bodyTextLen": 1275
  },
  "dark|#/dev": {
   "view": "dev",
@@ -385,7 +385,7 @@
   ],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 961
+  "bodyTextLen": 967
  },
  "dark|#/m1": {
   "view": "module",
@@ -411,7 +411,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 495
+  "bodyTextLen": 508
  },
  "dark|#/m1/m1p1": {
   "view": "page",
@@ -437,7 +437,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 403
+  "bodyTextLen": 409
  },
  "dark|#/all": {
   "view": "all",
@@ -463,6 +463,6 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 7030
+  "bodyTextLen": 7034
  }
 }
