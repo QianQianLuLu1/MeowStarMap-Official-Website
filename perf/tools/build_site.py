@@ -330,6 +330,10 @@ function ensureDev(){
     write_text_crlf(SITE / "assets" / "site.css", css_text)
     shell = shell.replace(m_css.group(0), '<link rel="stylesheet" href="assets/site.css">', 1)
 
+    # 11.1) 两周年庆入口：单文件源指向 `site/anniversary.html`（仓库根 file:// 直接可点），
+    #      多文件版的 index.html 就位于 site/ 根，改成同级 `anniversary.html`。
+    shell = shell.replace('href="site/anniversary.html"', 'href="anniversary.html"', 1)
+
     write_text_crlf(SITE / "index.html", shell)
     (SITE / ".nojekyll").write_bytes(b"")
 

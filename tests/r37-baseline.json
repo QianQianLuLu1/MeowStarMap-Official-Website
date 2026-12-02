@@ -27,7 +27,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 716
+  "bodyTextLen": 722
  },
  "light|#/identity": {
   "view": "identity",
@@ -260,7 +260,7 @@
   "modNames": [],
   "imgSrcPrefix": [],
   "imgAlts": [],
-  "bodyTextLen": 716
+  "bodyTextLen": 722
  },
  "dark|#/identity": {
   "view": "identity",

@@ -44,10 +44,10 @@
 
 - 当前基线：**R60**。R56 起 `site/` 的样式表外链为 `assets/site.css`；R57 页脚备案号；R58 背景流光 `#r58-flow` 由 `html[data-flow="on"]` 独立控制；R59 彩色卡片材质与玻璃效果仍只挂 `html[data-look="color"]`；R60 主页页脚为“产品、支持、资源、推荐、鸣谢”五栏，每栏三条，≤640px 保持两列且末栏通栏。源码中的 R61/R62 是 R59 合并前的卡片材质与玻璃子层标记，不代表独立发布基线。站点本体为原生 HTML/CSS/JavaScript，无框架、无包管理器入口；Python/Node 仅用于构建、i18n 与验收工具链。
 - 仓库根：`MeowStarMap-Official-Website/`。当前 `main` 的已提交 HEAD 与 `origin/main` 同步；工作树可能有未提交文档改动，以 `git status` 为准。
-- 单文件源：`Meow Star Map 官网.html`，当前 **25,260,301 B / 6,096 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图（唯一外部请求为百度统计脚本，见硬契约例外）。
-- 多文件线上版（Windows CRLF 工作树口径）：`site/index.html` **555,536 B（542.5 KiB）** + `site/assets/site.css` **905,815 B（884.6 KiB）**，首屏阻塞合计 **1,461,351 B（1.39 MiB）**；计入空闲预取的 `site/data/tutorial.js` 66,743 B 后为 **1,528,094 B（1.46 MiB）**。由 `perf/tools/build_site.py` 从单文件源生成；开发者文档与截图按路由加载。
+- 单文件源：`Meow Star Map 官网.html`，当前 **25,260,373 B / 6,097 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图（唯一外部请求为百度统计脚本，见硬契约例外）。
+- 多文件线上版（Windows CRLF 工作树口径）：`site/index.html` **556,307 B（543.3 KiB）** + `site/assets/site.css` **905,111 B（883.9 KiB）**，首屏阻塞合计 **1,461,418 B（1.39 MiB）**；计入空闲预取的 `site/data/tutorial.js` 66,743 B 后为 **1,528,161 B（1.46 MiB）**。由 `perf/tools/build_site.py` 从单文件源生成（`site/anniversary.html` 为手工放置的独立静态页，不参与生成）；开发者文档与截图按路由加载。
 - 教程数据：9 模块、36 页、48 张图；开发者文档：12 板块、12 子分类、104 篇。
-- i18n：369 键（MKT 282 / BI 87）；营销侧 zh/en/fr/es/ru/ar，工作区侧 zh/en，开发者文档正文永久不译。
+- i18n：370 键（MKT 283 / BI 87）；营销侧 zh/en/fr/es/ru/ar，工作区侧 zh/en，开发者文档正文永久不译。
 - 本仓库现有 `.md` 共 **11 份**（含 `CHANGELOG.md`）；临时计划、逐轮报告和一次性取证产物不入库。
 
 ## 目录、工具链与探针
@@ -64,6 +64,7 @@ site/                    多文件线上版（build_site.py 生成）
   data/dev-docs.js        开发者文档数据
   assets/shots/*.webp     48 张 1400×900 无损 WebP
   assets/about-wx.jpg     微信二维码
+  anniversary.html        两周年庆独立静态页（手工放置，单文件自包含，不参与 build_site 生成）
   .nojekyll / README.md
 locales/                 六语译文唯一编辑入口
   ui.zh.json              键表快照（build_i18n.py --extract 生成，勿手改）
@@ -155,7 +156,7 @@ AGENTS.md / README.md / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_C
 - **六语词典块勿手改**：译文改 `locales/*.json`，走 `build_i18n.py --extract/check/write` 单向流程。
 - **跨轮次选择器串不改名**：R21 `SEL`、R31A `TILT` 宿主串、GSAP 入场/clearProps 串等。
 - **HTML 注释内禁止连续双连字符**。
-- **新增可见中文必须重建 Noto Sans SC 子集**；当前工作树不含可复现的子集化脚本，不得引用 `.zcode/r36-font/`。需要新增字符时先在仓库外准备 fonttools/brotli 工具链并完成覆盖验证。R60 子集为 1462 码位，新增“篝”“馆”。
+- **新增可见中文必须重建 Noto Sans SC 子集**；当前工作树不含可复现的子集化脚本，不得引用 `.zcode/r36-font/`。需要新增字符时先在仓库外准备 fonttools/brotli 工具链并完成覆盖验证。当前子集为 **1463 码位**（R60 的 1462 + 两周年庆按钮的「庆」），重建设备与命令见本轮记录：`fonttools+brotli`，用 `python -m fontTools.subset NotoSansSC-VF.ttf --unicodes=<现有 cmap + 新字> --flavor=woff2 --layout-features=*`，保留 `wght` 轴。
 - **Inter 子集当前 381 码位**；超出范围的西文、西里尔、阿拉伯文按字形回落系统字体。
 - **不得新增 npm/Make 平行入口**；不得把历史父仓库工具链写成本仓库可用命令。
 
@@ -257,9 +258,10 @@ AGENTS.md / README.md / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_C
 
 ## 验证状态与已知限制
 
-- `python perf/tools/build_i18n.py --check` 当前通过：369 键，MKT 282 / BI 87。
+- `python perf/tools/build_i18n.py --check` 当前通过：370 键，MKT 283 / BI 87。
 - R60：`r60_footer_check.py` 单文件源与 `site/` 各 289 PASS / 0 FAIL（含五个产品二级页原三栏回归）；24 个 inline script `node --check` 通过；Edge 157.0.4341.42 HTTP 实测桌面五列、移动两列且末栏通栏，console/pageerror/requestfailed 为 0；四个新增出站链接均返回 200；原件与剥离数据/字体载荷的结构副本 html5lib strict 均为 0 错误（25MB 原件未上传在线 W3C Nu）。
-- 最新实测（2026-12-02，含百度统计例外）：r37 **35 PASS / 0 FAIL / 1 NOT-RUN**（新增 S5d 外部脚本钉子）；r38 **33 PASS / 1 FAIL（U5 菜单滚动关闭）/ 1 NOT-RUN**——该 U5 为既有失败，`git stash` 掉本轮改动后同样复现，与统计脚本无关；r42 39/0；r43 25/0/1；r45 72/0；r51 NOT-RUN（Python 3.12 无 `newline=` 参数）。R60 归档时的 r37 34/0/1、r38 35/0 为当时读数，r37 主页正文长度基线 716 仍锚在 `tests/r37-baseline.pre-r60.json`。
+- 最新实测（2026-12-02，含百度统计例外与两周年庆入口）：r37 **35 PASS / 0 FAIL / 1 NOT-RUN**（新增 S5d 外部脚本钉子；landing `bodyTextLen` 基线 716 → **722**，已在 `tests/r37-baseline.json` 更新，旧值留在 `tests/r37-baseline.pre-r60.json`）；r38 **33 PASS / 1 FAIL（U5 菜单滚动关闭）/ 1 NOT-RUN**——该 U5 为既有失败，`git stash` 掉相关改动后同样复现；r42 39/0；r43 25/0/1；r45 72/0；r60 289/0；r51 NOT-RUN（Python 3.12 无 `newline=` 参数）。
+- 两周年庆入口实测（Chromium，2026-12-02）：`site/index.html` 与仓库根单文件源点「进入两周年庆」均跳到 `anniversary.html` / `site/anniversary.html`，落地标题「祝苏暖暖生日快乐」，console/pageerror 均为 0；HTTP 与 `file://` 两种打开方式都验证过。该页唯一外部请求是它自带的 favicon `data:`，无第三方资源。
 - r39 T8 为既有失败（会话备份同样复现），T13 通过；r51 当前 Python 3.12 环境为 NOT-RUN，不得概括为“全部通过”。
 - 4 个 `.mjs` 写死 `C:/Users/henji/.../playwright`，不可直接移植；本次只记录限制，不修代码。
 - `extract_shots.py` / `convert_shots.py` / `build_lossless.py` 是历史 PNG→WebP 基线工具，不能直接处理当前 WebP 源。
