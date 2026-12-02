@@ -194,10 +194,16 @@ def static_checks(L):
 
     # R43 口径：favicon / apple-touch-icon 以 <link href="data:"> 内联，属自包含资源而非外链，
     # 故 link 标记只计「href 非 data:」者。base64 字母表不含 > 与引号，前瞻不会被载荷截断。
+    # 唯一获准的外部脚本：百度统计（AGENTS.md 硬契约例外，host 固定 hm.baidu.com）。
+    ANALYTICS_JS = "hm.baidu.com/hm.js"
+    ANALYTICS_SITE_ID = "40a483c3be263a530cc85b93c7b007c1"
+    src_http = list(re.finditer(r"""\bsrc\s*=\s*['"]https?://""", stripped))
+    analytics_src = [m for m in src_http
+                     if ANALYTICS_JS in stripped[m.start():m.start() + 160]]
     markup = {"external <link": cr(r"""<link\b(?![^>]*href=["']data:)"""),
               "<script src": cr(r"<script[^>]*\bsrc\s*="), "<iframe": cr(r"<iframe")}
     textlev = {"@import": cs(r"@import"), "url(http": cs(r"url\(\s*['\"]?http"),
-               'src="http': cs(r"""\bsrc\s*=\s*['"]https?://""")}
+               'src="http': len(src_http) - len(analytics_src)}
     L.check("S5 零外链不变量 · 标记级", all(v == 0 for v in markup.values()), "全部 0", markup)
     icon_links = re.findall(r"""<link\b[^>]*href=["']data:image/""", raw)
     L.check("S5c 图标 link 恰 2 枚且均为 data: 内联（R43）", len(icon_links) == 2,
@@ -205,6 +211,10 @@ def static_checks(L):
     L.check("S5a 零外链不变量 · 文本级（已剥离巨型数据行）", all(v == 0 for v in textlev.values()),
             "全部 0", textlev,
             "全文直算 @import 会得 4：均在 L1667 dev-data 文档正文的 CSS 讲解文本内，非真声明")
+    L.check("S5d 外部脚本仅百度统计 1 处且 host/站点 ID 固定", len(analytics_src) == 1
+            and raw.count(ANALYTICS_SITE_ID) == 1,
+            "1 处 hm.baidu.com + 站点 ID 1 处",
+            f"analytics={len(analytics_src)} id={raw.count(ANALYTICS_SITE_ID)}")
     L.check("S5b @font-face 计数保持 2（均 data:；口径须带花括号且用全文）", cr(r"@font-face\s*\{") == 2,
             "2", cr(r"@font-face\s*\{"),
             "裸 grep '@font-face' 得 3：R36 注释文本含该词，非真实声明")

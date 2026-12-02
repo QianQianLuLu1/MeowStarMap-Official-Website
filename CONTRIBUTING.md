@@ -11,7 +11,7 @@
 
 ## 硬契约（探针守护，违反即回归失败）
 
-- **零外链资源**：`<link>`（非 `data:`）/ `<script src>` / 外链 img / `iframe` / `url(http)` / CSS `@import` 规则恒为 0；图标 link 恰 2 枚且均 `data:`，`@font-face{` 恰 2 处且均 `data:`。全文 4 处 `@import` 文本均在开发者文档正文，不是活动 CSS 规则。单文件源不新增外部资源；`site/assets/` 仅由 `build_site.py` 从内联源生成。
+- **零外链资源**：`<link>`（非 `data:`）/ `<script src>` / 外链 img / `iframe` / `url(http)` / CSS `@import` 规则恒为 0；图标 link 恰 2 枚且均 `data:`，`@font-face{` 恰 2 处且均 `data:`。全文 4 处 `@import` 文本均在开发者文档正文，不是活动 CSS 规则。单文件源不新增外部资源；`site/assets/` 仅由 `build_site.py` 从内联源生成。唯一例外是已获批准的百度统计脚本（`hm.baidu.com/hm.js`，见 `AGENTS.md` 硬契约第二条），由 r37 的 S5d 钉死 host 与站点 ID；其他任何新外链仍需先改契约再引入。
 - **两条巨型数据行禁止手改**：`content/tutorial.json` 与 `content/dev-docs.json` 是 canonical source；`#tut-data` / `#dev-data` 仅由 `python perf/tools/build_content.py --write` 注入。
 - **文本产物保持 CRLF**：`build_site.py` 统一输出站点 HTML/CSS/数据脚本与构建报告；`tests/build_site_check.py` 锁定混合换行归一化与幂等写入。
 - **六语词典块勿手改**：`#i18n-en/fr/es/ru/ar` 与 `#i18n-tut-en` 由 `python perf/tools/build_i18n.py --write` 生成；译文改 `locales/*.json`，走 [locales/README.md](locales/README.md) 的单向流程。

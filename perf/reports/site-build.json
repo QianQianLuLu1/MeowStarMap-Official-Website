@@ -1,11 +1,11 @@
 {
-  "built_at": "2026-11-30T00:43:42+08:00",
+  "built_at": "2026-12-02T14:09:39+08:00",
   "source": {
     "file": "Meow Star Map 官网.html",
-    "bytes": 25259884
+    "bytes": 25260301
   },
   "sizes": {
-    "index.html": 555119,
+    "index.html": 555536,
     "assets/site.css": 905815,
     "data/tutorial.js": 66743,
     "data/dev-docs.js": 2095892,
