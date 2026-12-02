@@ -10,15 +10,15 @@
 | 文件 | 原始 | gzip -9 | brotli q11 | 加载时机 |
 |---|---|---|---|---|
 | `index.html` | 556,307 B（543.3 KiB） | 189,960 | 163,865 | 首屏阻塞 |
-| `assets/site.css` | 905,111 B（883.9 KiB） | 574,556 | 550,804 | 首屏阻塞（与 index 并行，可独立缓存） |
+| `assets/site.css` | 906,614 B（885.4 KiB） | 575,024 | 552,068 | 首屏阻塞（与 index 并行，可独立缓存） |
 | `data/tutorial.js` | 66,743 B（65.2 KiB） | 17,015 | 14,367 | 教程路由（空闲/悬停时预取） |
 | `data/dev-docs.js` | 2,095,892 B（2.00 MiB） | 480,742 | 331,093 | 首次进入 `#/dev` |
 | `assets/shots/*.webp`（48 张） | 15,991,294 B | — | — | 每页 1–3 张，`loading="lazy"` |
 | `assets/about-wx.jpg` | 238,007 B（232.4 KiB） | 199,337 | 194,831 | 打开「关于 → 微信」时懒加载 |
 
-首屏阻塞（本地 HTTP、无压缩）：`index.html` + `assets/site.css` = **1,461,418 B（1.39 MiB）**；
-若计入空闲预取的 `tutorial.js`，首屏窗口合计 **1,528,161 B（1.46 MiB）**。
-原单文件版是 **25,260,373 B（24.09 MiB）**，与含预取口径相差约 **17×**。
+首屏阻塞（本地 HTTP、无压缩）：`index.html` + `assets/site.css` = **1,462,921 B（1.40 MiB）**；
+若计入空闲预取的 `tutorial.js`，首屏窗口合计 **1,529,664 B（1.46 MiB）**。
+原单文件版是 **25,261,876 B（24.09 MiB）**，与含预取口径相差约 **17×**。
 单文件版压缩后 gzip-9 为 17,632,604 B、brotli q11 为 17,191,102 B（base64 + WebP 熵高，收益有限）。
 
 ## 运行
@@ -36,7 +36,7 @@ python -m http.server 8080
 
 ## 部署建议
 
-- 开 gzip 或 brotli：首屏阻塞 1,461,418 B → gzip-9 764,516 B（约 0.73 MiB）/ brotli q11 714,669 B（约 0.68 MiB）；`dev-docs.js` 2,095,892 B → 480,742 / 331,093 B。
+- 开 gzip 或 brotli：首屏阻塞 1,462,921 B → gzip-9 764,984 B（约 0.73 MiB）/ brotli q11 715,933 B（约 0.68 MiB）；`dev-docs.js` 2,095,892 B → 480,742 / 331,093 B。
 - 缓存：`assets/shots/*` 内容随截图更新，`assets/site.css` 内容随样式更新；文件名均未带内容哈希，部署时应让 `index.html` 与 `assets/site.css` 同步失效。`data/*` 建议较短缓存或 `no-cache`。
 - 服务器需要能返回 `.webp` 的正确 MIME（`image/webp`）；字体与图标以 `data:` 内联，无独立 `.woff2` 请求。
 - `.nojekyll` 已放置：GitHub Pages 部署时不会走 Jekyll 处理。

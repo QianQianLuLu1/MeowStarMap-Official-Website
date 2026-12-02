@@ -5,7 +5,7 @@
 > **当前基线 R60（20261128）**：在保留单文件自包含交付的同时，提供多文件线上版、六语国际化与主页五栏页脚。
 >
 > - **单文件版** `Meow Star Map 官网.html`：**25,246,950 B（24.08 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典与 i18next 23.16.8 运行时（MIT）。
-> - **多文件版** [`site/`](site/)：首屏阻塞 **1,461,418 B（1.39 MiB）**（Windows CRLF 工作树口径：`site/index.html` 556,307 B + `site/assets/site.css` 905,111 B），教程数据、开发者文档、48 张截图按需加载。若计入空闲预取的 `site/data/tutorial.js` 66,743 B，则首屏窗口合计 **1,528,161 B（1.46 MiB）**。
+> - **多文件版** [`site/`](site/)：首屏阻塞 **1,462,921 B（1.40 MiB）**（Windows CRLF 工作树口径：`site/index.html` 556,307 B + `site/assets/site.css` 906,614 B），教程数据、开发者文档、48 张截图按需加载。若计入空闲预取的 `site/data/tutorial.js` 66,743 B，则首屏窗口合计 **1,529,664 B（1.46 MiB）**。
 > - **六语 i18n**（zh / en / fr / es / ru / ar）：译文唯一编辑入口是 [`locales/`](locales/README.md)，由 `perf/tools/build_i18n.py` 单向注入。
 >
 > 当前开发约束、源码锚点与验证状态见 [AGENTS.md](AGENTS.md)；版本与基线变化见 [CHANGELOG.md](CHANGELOG.md)。
@@ -17,7 +17,7 @@
 
 ## 项目是什么
 
-站点交付源文件是 `Meow Star Map 官网.html`，包含全部 HTML/CSS/JS、六语词典、字体子集、图标和截图；教程与开发者数据的 canonical source 为 `content/tutorial.json` 与 `content/dev-docs.json`，由 `perf/tools/build_content.py` 注入 HTML 数据块。站点本体无前端构建工具或框架；构建与测试工具链见下文。单文件版资源以 `data:` 内联，唯一外部请求是百度统计脚本（`https://hm.baidu.com/hm.js?40a483c3be263a530cc85b93c7b007c1`，离线或被拦截时静默失败，不影响功能）。当前为 **25,260,373 B / 6,097 个 CRLF 换行**。
+站点交付源文件是 `Meow Star Map 官网.html`，包含全部 HTML/CSS/JS、六语词典、字体子集、图标和截图；教程与开发者数据的 canonical source 为 `content/tutorial.json` 与 `content/dev-docs.json`，由 `perf/tools/build_content.py` 注入 HTML 数据块。站点本体无前端构建工具或框架；构建与测试工具链见下文。单文件版资源以 `data:` 内联，唯一外部请求是百度统计脚本（`https://hm.baidu.com/hm.js?40a483c3be263a530cc85b93c7b007c1`，离线或被拦截时静默失败，不影响功能）。当前为 **25,261,876 B / 6,108 个 CRLF 换行**。
 
 `site/` 是同一份站点的**多文件线上版**（由 `perf/tools/build_site.py` 生成）：首屏阻塞资源为 **1.38 MiB**（`index.html` + `assets/site.css`）；若计入空闲预取的教程数据，则首屏窗口合计 **1.44 MiB**。教程数据、48 张截图、开发者文档拆成独立文件按需加载。单文件版仍保留作为离线交付。
 

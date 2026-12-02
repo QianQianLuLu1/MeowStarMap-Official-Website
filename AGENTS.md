@@ -44,8 +44,8 @@
 
 - 当前基线：**R60**。R56 起 `site/` 的样式表外链为 `assets/site.css`；R57 页脚备案号；R58 背景流光 `#r58-flow` 由 `html[data-flow="on"]` 独立控制；R59 彩色卡片材质与玻璃效果仍只挂 `html[data-look="color"]`；R60 主页页脚为“产品、支持、资源、推荐、鸣谢”五栏，每栏三条，≤640px 保持两列且末栏通栏。源码中的 R61/R62 是 R59 合并前的卡片材质与玻璃子层标记，不代表独立发布基线。站点本体为原生 HTML/CSS/JavaScript，无框架、无包管理器入口；Python/Node 仅用于构建、i18n 与验收工具链。
 - 仓库根：`MeowStarMap-Official-Website/`。当前 `main` 的已提交 HEAD 与 `origin/main` 同步；工作树可能有未提交文档改动，以 `git status` 为准。
-- 单文件源：`Meow Star Map 官网.html`，当前 **25,260,373 B / 6,097 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图（唯一外部请求为百度统计脚本，见硬契约例外）。
-- 多文件线上版（Windows CRLF 工作树口径）：`site/index.html` **556,307 B（543.3 KiB）** + `site/assets/site.css` **905,111 B（883.9 KiB）**，首屏阻塞合计 **1,461,418 B（1.39 MiB）**；计入空闲预取的 `site/data/tutorial.js` 66,743 B 后为 **1,528,161 B（1.46 MiB）**。由 `perf/tools/build_site.py` 从单文件源生成（`site/anniversary.html` 为手工放置的独立静态页，不参与生成）；开发者文档与截图按路由加载。
+- 单文件源：`Meow Star Map 官网.html`，当前 **25,261,876 B / 6,108 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图（唯一外部请求为百度统计脚本，见硬契约例外）。
+- 多文件线上版（Windows CRLF 工作树口径）：`site/index.html` **556,307 B（543.3 KiB）** + `site/assets/site.css` **906,614 B（885.4 KiB）**，首屏阻塞合计 **1,462,921 B（1.40 MiB）**；计入空闲预取的 `site/data/tutorial.js` 66,743 B 后为 **1,529,664 B（1.46 MiB）**。由 `perf/tools/build_site.py` 从单文件源生成（`site/anniversary.html` 为手工放置的独立静态页，不参与生成）；开发者文档与截图按路由加载。
 - 教程数据：9 模块、36 页、48 张图；开发者文档：12 板块、12 子分类、104 篇。
 - i18n：370 键（MKT 283 / BI 87）；营销侧 zh/en/fr/es/ru/ar，工作区侧 zh/en，开发者文档正文永久不译。
 - 本仓库现有 `.md` 共 **11 份**（含 `CHANGELOG.md`）；临时计划、逐轮报告和一次性取证产物不入库。
@@ -145,6 +145,7 @@ AGENTS.md / README.md / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_C
 | 首页节奏与导航 | `R53-HOME-RHYTHM:BEGIN` / `R54:BEGIN` / `R55:BEGIN` | 首页排版、导航分组、七入口间距 |
 | 主页页脚 | `function lpFooterView()` / R53 landing `.lp-footnav` 规则 | 五栏内容、推荐出站链接、鸣谢纯文本与响应式网格 |
 | 彩色视觉 | `R58:BEGIN` / `R61:BEGIN` / `R62:BEGIN` | 流光由 data-flow 独立控制；玻璃卡仅 color 态；R61/R62 为合并前子层标记 |
+| 两周年庆入口 | `R63:BEGIN` / `R63:END`（样式表末尾）/ `a.lp-cta-anniv`（lpView） | 粉→杏→金节庆渐变 + `#4a1030` 文字；`!important` 覆写 R26–R55 增量层对 `.lp-cta` 的暗态/landing 主题覆写 |
 
 硬契约：
 

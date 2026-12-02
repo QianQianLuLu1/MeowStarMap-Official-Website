@@ -2810,6 +2810,17 @@ html[data-page-hidden] *,html[data-page-hidden] *::before,html[data-page-hidden]
   #atmos i,.r31-tilt,html[data-flow="on"] #r58-flow::before{will-change:auto}
 }
 /* ═══════ GPU-MOTION:END ═══════ */
+/* ═══════ R63:BEGIN 两周年庆按钮主题色（20261202）
+   无限暖暖节庆色：粉→杏→金渐变 + 深梅色文字（粉端 7.0:1、杏端 9.6:1、金端 11.6:1，均 ≥4.5）。
+   放在样式表末尾并用 !important：R26–R55 的增量层会对 .lp-cta 追加暗态/landing 主题覆写，
+   而这些层在本块之后，普通优先级会被盖掉（实测 dark+energy 下文字被改成 #e8ecf4）。
+   回滚 = 删除本注释对内容 + 删除 lpView() 里的 lp-cta-anniv 链接 ═══════ */
+.lp-cta.lp-cta-anniv{background-image:linear-gradient(135deg,#ff8fb8 0%,#ffc48a 58%,#ffe08a 100%)!important;color:#4a1030!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),0 2px 10px rgba(255,143,184,.28)!important;font-weight:600}
+.lp-cta.lp-cta-anniv svg{color:#7a1f45!important}
+.lp-cta.lp-cta-anniv:hover,.lp-cta.lp-cta-anniv:focus-visible{background-image:linear-gradient(135deg,#ff9fc2 0%,#ffcf9d 58%,#ffe79c 100%)!important;color:#3a0a24!important;opacity:1!important}
+html[data-theme="dark"] .lp-cta.lp-cta-anniv{background-image:linear-gradient(135deg,#ff8fb8 0%,#ffc48a 58%,#ffe08a 100%)!important;color:#4a1030!important}
+html[data-theme="dark"] .lp-cta.lp-cta-anniv:hover,html[data-theme="dark"] .lp-cta.lp-cta-anniv:focus-visible{background-image:linear-gradient(135deg,#ff9fc2 0%,#ffcf9d 58%,#ffe79c 100%)!important;color:#3a0a24!important;opacity:1!important}
+/* ═══════ R63:END ═══════ */
 </style>
 </head>
 <body data-view="home">
