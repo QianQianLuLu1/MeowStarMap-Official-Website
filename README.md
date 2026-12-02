@@ -5,7 +5,7 @@
 > **当前基线 R60（20261128）**：在保留单文件自包含交付的同时，提供多文件线上版、六语国际化与主页五栏页脚。
 >
 > - **单文件版** `Meow Star Map 官网.html`：**25,246,950 B（24.08 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典与 i18next 23.16.8 运行时（MIT）。
-> - **多文件版** [`site/`](site/)：首屏阻塞 **1,448,000 B（1.38 MiB）**（Windows CRLF 工作树口径：`site/index.html` 543,066 B + `site/assets/site.css` 904,934 B），教程数据、开发者文档、48 张截图按需加载。若计入空闲预取的 `site/data/tutorial.js` 66,743 B，则首屏窗口合计 **1,514,743 B（1.44 MiB）**。
+> - **多文件版** [`site/`](site/)：首屏阻塞 **1,461,351 B（1.39 MiB）**（Windows CRLF 工作树口径：`site/index.html` 555,536 B + `site/assets/site.css` 905,815 B），教程数据、开发者文档、48 张截图按需加载。若计入空闲预取的 `site/data/tutorial.js` 66,743 B，则首屏窗口合计 **1,528,094 B（1.46 MiB）**。
 > - **六语 i18n**（zh / en / fr / es / ru / ar）：译文唯一编辑入口是 [`locales/`](locales/README.md)，由 `perf/tools/build_i18n.py` 单向注入。
 >
 > 当前开发约束、源码锚点与验证状态见 [AGENTS.md](AGENTS.md)；版本与基线变化见 [CHANGELOG.md](CHANGELOG.md)。
@@ -17,7 +17,7 @@
 
 ## 项目是什么
 
-站点交付源文件是 `Meow Star Map 官网.html`，包含全部 HTML/CSS/JS、六语词典、字体子集、图标和截图；教程与开发者数据的 canonical source 为 `content/tutorial.json` 与 `content/dev-docs.json`，由 `perf/tools/build_content.py` 注入 HTML 数据块。站点本体无前端构建工具或框架；构建与测试工具链见下文。单文件版资源以 `data:` 内联，零外部资源请求。当前为 **25,246,950 B / 5,869 个 CRLF 换行**。
+站点交付源文件是 `Meow Star Map 官网.html`，包含全部 HTML/CSS/JS、六语词典、字体子集、图标和截图；教程与开发者数据的 canonical source 为 `content/tutorial.json` 与 `content/dev-docs.json`，由 `perf/tools/build_content.py` 注入 HTML 数据块。站点本体无前端构建工具或框架；构建与测试工具链见下文。单文件版资源以 `data:` 内联，唯一外部请求是百度统计脚本（`https://hm.baidu.com/hm.js?40a483c3be263a530cc85b93c7b007c1`，离线或被拦截时静默失败，不影响功能）。当前为 **25,260,301 B / 6,096 个 CRLF 换行**。
 
 `site/` 是同一份站点的**多文件线上版**（由 `perf/tools/build_site.py` 生成）：首屏阻塞资源为 **1.38 MiB**（`index.html` + `assets/site.css`）；若计入空闲预取的教程数据，则首屏窗口合计 **1.44 MiB**。教程数据、48 张截图、开发者文档拆成独立文件按需加载。单文件版仍保留作为离线交付。
 
@@ -121,7 +121,7 @@ python tests/build_site_check.py            # 校验 CRLF 写入
 改动本站前请先读 [AGENTS.md](AGENTS.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)。核心契约：
 
 - **单文件自包含**：不新增外部资源文件与外链资源（`<link>`（非 `data:`）/ `<script src>` / 外链 img / `iframe` / `url(http)` / CSS `@import` 规则恒为 0，探针守护）。
-- **零外链不变量**：同上；图标 link 恰 2 枚且均 `data:`，`@font-face{` 恰 2 处且均 `data:`（注意裸词 `@font-face` 全文会出现 3 次——第 3 次在 R36 注释文本里，探针按 `@font-face{` 计数）。全文另有 4 处 `@import` 文本，均位于开发者文档正文，不是活动 CSS 规则。
+- **零外链不变量**：同上；图标 link 恰 2 枚且均 `data:`，`@font-face{` 恰 2 处且均 `data:`（注意裸词 `@font-face` 全文会出现 3 次——第 3 次在 R36 注释文本里，探针按 `@font-face{` 计数）。全文另有 4 处 `@import` 文本，均位于开发者文档正文，不是活动 CSS 规则。唯一例外是百度统计脚本（见 `AGENTS.md` 硬契约），r37 的 S5d 正向钉住其 host 与站点 ID。
 - **两条巨型数据行禁止手改**：`content/tutorial.json` / `content/dev-docs.json` 是 canonical source；`#tut-data` / `#dev-data` 仅由 `build_content.py --write` 注入。`#tut-data` 内 48 张截图为无损 WebP；`#i18n-*` 词典块由 `build_i18n.py` 维护、勿手改。
 - **注释对回滚机制**：活动 CSS/JS 层尽量按 `RNN:BEGIN/END` 注释对组织；载荷型改动无独立注释对。定位一律用 grep 锚点，具体还原要求见 AGENTS.md 当前回滚表。
 - **中文字体子集**：内嵌 Noto Sans SC 按站点字符子集化，**新增可见中文文案须再子集化**（见 AGENTS.md「源码导航与硬契约」）；新增西文/西里尔/阿拉伯文超出 Inter 子集（381 码位）时按字形回落系统字体。

@@ -44,8 +44,8 @@
 
 - 当前基线：**R60**。R56 起 `site/` 的样式表外链为 `assets/site.css`；R57 页脚备案号；R58 背景流光 `#r58-flow` 由 `html[data-flow="on"]` 独立控制；R59 彩色卡片材质与玻璃效果仍只挂 `html[data-look="color"]`；R60 主页页脚为“产品、支持、资源、推荐、鸣谢”五栏，每栏三条，≤640px 保持两列且末栏通栏。源码中的 R61/R62 是 R59 合并前的卡片材质与玻璃子层标记，不代表独立发布基线。站点本体为原生 HTML/CSS/JavaScript，无框架、无包管理器入口；Python/Node 仅用于构建、i18n 与验收工具链。
 - 仓库根：`MeowStarMap-Official-Website/`。当前 `main` 的已提交 HEAD 与 `origin/main` 同步；工作树可能有未提交文档改动，以 `git status` 为准。
-- 单文件源：`Meow Star Map 官网.html`，当前 **25,246,950 B / 5,869 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图。
-- 多文件线上版（Windows CRLF 工作树口径）：`site/index.html` **543,066 B（530.3 KiB）** + `site/assets/site.css` **904,934 B（883.7 KiB）**，首屏阻塞合计 **1,448,000 B（1.38 MiB）**；计入空闲预取的 `site/data/tutorial.js` 66,743 B 后为 **1,514,743 B（1.44 MiB）**。由 `perf/tools/build_site.py` 从单文件源生成；开发者文档与截图按路由加载。
+- 单文件源：`Meow Star Map 官网.html`，当前 **25,260,301 B / 6,096 个 CRLF 换行**，内嵌全部 HTML/CSS/JS、教程与开发者数据、六语词典、字体子集、图标和 48 张无损 WebP 截图（唯一外部请求为百度统计脚本，见硬契约例外）。
+- 多文件线上版（Windows CRLF 工作树口径）：`site/index.html` **555,536 B（542.5 KiB）** + `site/assets/site.css` **905,815 B（884.6 KiB）**，首屏阻塞合计 **1,461,351 B（1.39 MiB）**；计入空闲预取的 `site/data/tutorial.js` 66,743 B 后为 **1,528,094 B（1.46 MiB）**。由 `perf/tools/build_site.py` 从单文件源生成；开发者文档与截图按路由加载。
 - 教程数据：9 模块、36 页、48 张图；开发者文档：12 板块、12 子分类、104 篇。
 - i18n：369 键（MKT 282 / BI 87）；营销侧 zh/en/fr/es/ru/ar，工作区侧 zh/en，开发者文档正文永久不译。
 - 本仓库现有 `.md` 共 **11 份**（含 `CHANGELOG.md`）；临时计划、逐轮报告和一次性取证产物不入库。
@@ -148,6 +148,7 @@ AGENTS.md / README.md / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_C
 硬契约：
 
 - **单文件源零外部资源**：非 `data:` 的 `<link>`、`<script src>`、外链 img、`iframe`、`url(http)`、CSS `@import` 规则恒为 0；图标 link 恰 2 枚且均 `data:`，`@font-face{` 恰 2 处且均 `data:`。全文 4 处 `@import` 文本均在开发者文档正文，不是活动 CSS 规则。
+- **唯一获准的外部脚本：百度统计**（用户批准，2026-12-02）：`https://hm.baidu.com/hm.js?40a483c3be263a530cc85b93c7b007c1`，以 `document.createElement('script')` 动态注入，位于 `</body>` 前；离线、被墙或被拦截时静默失败，不影响任何功能；除该 host 外任何新外链仍须按「先修订硬契约 + 明确 URL/版本/离线影响」流程批准。`tests/r37_bento_check.py` 的 S5a 对 `src="http` 扣除这一处，S5d 正向钉死 host 与站点 ID 各 1 处。
 - **两条巨型数据行禁止手改**：`content/tutorial.json` 与 `content/dev-docs.json` 是 canonical source；`#tut-data` / `#dev-data` 仅由 `python perf/tools/build_content.py --write` 注入。
 - **数据行长度是生成结果基线**：本轮生成后整行字符数为 `tut=21357365`、`dev=1549081`，仅供 `build_i18n.py` / r45 / r51 的块外防漂移守卫；canonical content 改动后先重新生成，再将实测值同步到这三处，不把长度当作内容真值。
 - **站点文本产物保持 CRLF**：`build_site.py` 统一输出 `index.html` / CSS / 数据脚本 / 构建报告；`tests/build_site_check.py` 锁定混合换行归一化与幂等写入。
@@ -258,7 +259,7 @@ AGENTS.md / README.md / CHANGELOG.md / CONTRIBUTING.md / SECURITY.md / CODE_OF_C
 
 - `python perf/tools/build_i18n.py --check` 当前通过：369 键，MKT 282 / BI 87。
 - R60：`r60_footer_check.py` 单文件源与 `site/` 各 289 PASS / 0 FAIL（含五个产品二级页原三栏回归）；24 个 inline script `node --check` 通过；Edge 157.0.4341.42 HTTP 实测桌面五列、移动两列且末栏通栏，console/pageerror/requestfailed 为 0；四个新增出站链接均返回 200；原件与剥离数据/字体载荷的结构副本 html5lib strict 均为 0 错误（25MB 原件未上传在线 W3C Nu）。
-- R60 归档结果：r37 34 PASS / 0 FAIL / 1 NOT-RUN；r38 35/0；r41 25/0；r42 39/0；r43 25/0/1 NOT-RUN；r45 72/0；R54 导航矩阵 2580/0。r37 主页正文长度基线因新增页脚文字由 664 更新为 716，旧值保留于 `tests/r37-baseline.pre-r60.json`。
+- 最新实测（2026-12-02，含百度统计例外）：r37 **35 PASS / 0 FAIL / 1 NOT-RUN**（新增 S5d 外部脚本钉子）；r38 **33 PASS / 1 FAIL（U5 菜单滚动关闭）/ 1 NOT-RUN**——该 U5 为既有失败，`git stash` 掉本轮改动后同样复现，与统计脚本无关；r42 39/0；r43 25/0/1；r45 72/0；r51 NOT-RUN（Python 3.12 无 `newline=` 参数）。R60 归档时的 r37 34/0/1、r38 35/0 为当时读数，r37 主页正文长度基线 716 仍锚在 `tests/r37-baseline.pre-r60.json`。
 - r39 T8 为既有失败（会话备份同样复现），T13 通过；r51 当前 Python 3.12 环境为 NOT-RUN，不得概括为“全部通过”。
 - 4 个 `.mjs` 写死 `C:/Users/henji/.../playwright`，不可直接移植；本次只记录限制，不修代码。
 - `extract_shots.py` / `convert_shots.py` / `build_lossless.py` 是历史 PNG→WebP 基线工具，不能直接处理当前 WebP 源。
