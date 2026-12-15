@@ -6,7 +6,7 @@
   "cats": 5,
   "groups": 2,
   "docs": 17,
-  "words": 11368,
+  "words": 13268,
   "mermaid": 3
  },
  "cats": [
@@ -305,7 +305,7 @@
    "title": "插件包与 manifest",
    "desc": "插件 zip 结构、manifest 必填字段、权限与插槽声明。",
    "source": "docs/PLUGIN-DEVELOPMENT.md",
-   "words": 773,
+   "words": 1226,
    "mermaid": 0,
    "toc": [
     {
@@ -329,14 +329,14 @@
      "id": "安装与升级"
     }
    ],
-   "html": "<h2 id=\"包结构\">包结构</h2><figure class=\"d-codebox\"><figcaption>💻 Text · 5 行</figcaption><pre class=\"d-code\"><code>my-plugin.zip\n  manifest.json     插件清单（必须位于包根）\n  renderer.js       渲染层入口（IIFE）\n  background.js     hybrid / main-process 入口\n  assets/           图标与静态资源</code></pre></figure><h2 id=\"manifest关键字段\">manifest 关键字段</h2><ul><li><code>id</code> / <code>name</code> / <code>version</code>：安装与升级依据，<code>version</code> 用于版本门控升级。</li><li><code>kind</code>：第三方固定 <code>extension</code>；<code>type</code>：<code>renderer</code> | <code>hybrid</code> | <code>main-process</code>。</li><li><code>entry</code> / <code>background</code>：入口文件；后两者类型必须提供 <code>background</code>。</li><li><code>permissions</code>：<code>net.request</code>、<code>net.listen</code>、<code>library.read</code>、<code>library.write</code>、<code>library.delete</code>、<code>files.read</code>、<code>files.write</code>、<code>handlers.call</code>。</li><li><code>slots</code>：声明的贡献位，如 <code>page</code>、<code>gallery.view</code>、<code>settings.section</code>、<code>page.widget</code>、<code>media.actions</code>。</li><li><code>menu</code>：页面级菜单元数据（parent / label / order / hidden），由宿主解析。</li></ul><h2 id=\"约束\">约束</h2><ul><li>manifest 使用 <code>.strict()</code> 校验，未知字段会被拒绝。</li><li>未声明的权限、插槽或菜单不会生效；安装时向用户展示权限清单并确认。</li><li>页面与视图 id 禁止 <code>core:</code> 前缀；React 与 jsx-runtime 不得打包进插件。</li></ul><h2 id=\"安装与升级\">安装与升级</h2><p>安装由宿主完成：解包、校验、写入 <code>registry.json</code>、按声明授予权限。升级按 manifest <code>version</code> 门控；卸载时宿主清理插件目录、密钥与网络授权。</p>"
+   "html": "<h2 id=\"包结构\">包结构</h2><figure class=\"d-codebox\"><figcaption>💻 Text · 5 行</figcaption><pre class=\"d-code\"><code>my-plugin.zip\n  manifest.json     插件清单（zip 根目录，或唯一的顶层目录）\n  dist/index.js     渲染层入口（IIFE，路径由 manifest.entry 指定）\n  background.js     hybrid / main-process 后台入口\n  assets/           图标与静态资源</code></pre></figure><h2 id=\"manifest关键字段\">manifest 关键字段</h2><ul><li><code>name</code> / <code>version</code> / <code>kind</code>：安装与升级依据；第三方 <code>kind</code> 固定 <code>extension</code>，只允许更高版本覆盖安装。</li><li><code>type</code>：<code>renderer</code> | <code>hybrid</code> | <code>main-process</code>；后两者必须提供 <code>background</code>（<code>entry</code> + <code>mode</code>）。</li><li><code>entry</code> / <code>icon</code> / <code>engines.meowStarMap</code>：入口相对路径、插件图标与宿主版本门控。</li><li><code>permissions</code>：<code>net.request</code>、<code>net.listen</code>、<code>net.ws</code>、<code>net.probe</code>、<code>net.p2p</code>、<code>library.read</code>、<code>library.write</code>、<code>library.delete</code>、<code>library.import</code>、<code>files.read</code>、<code>files.write</code>、<code>handlers.call</code>。</li><li><code>network</code> / <code>listeners</code>：固定域名与请求方法；受管 WSS 需 <code>network.ws: true</code>，入站服务用 <code>listeners</code> 声明 id / 端口 / bind / tls。</li><li><code>slots</code>：<code>page</code>、<code>gallery.view</code>、<code>settings.section</code>、<code>page.widget</code>、<code>media.actions</code>、<code>main.handlers</code>（后者仅后台插件可声明）。</li><li><code>updateProviders</code> / <code>signatures</code>：自托管更新源与作者 / 市场 Ed25519 签名。</li></ul><h2 id=\"约束\">约束</h2><ul><li>manifest 使用 <code>.strict()</code> 校验，未知字段会被拒绝；包内只能有一份 <code>manifest.json</code>。</li><li><code>entry</code>、<code>background.entry</code> 与声明了的 <code>icon</code> 必须存在；路径禁止绝对路径、盘符、反斜杠与 <code>..</code>。</li><li>未声明的权限或插槽不会生效；页面与视图 id 禁止 <code>core:</code> 前缀；React 与 jsx-runtime 不得打包进插件。</li><li>页面菜单不在 manifest 中声明：由 <code>registerPage</code> 的 <code>menu</code> 元数据交给宿主解析。</li></ul><h2 id=\"安装与升级\">安装与升级</h2><p>安装由宿主完成：校验 zip（≤ 20MB、解压 ≤ 100MB、条目 ≤ 1000）、验签、解包到 <code>userData/plugins/&lt;插件名&gt;</code>、写入 <code>registry.json</code>。与内置插件重名或重复安装相同 / 更低版本会被拒绝；覆盖升级保留 <code>ctx.storage</code>、<code>ctx.files</code>、网络授权与密钥。卸载时宿主清理插件目录、密钥、网络授权与插件身份。</p>"
   },
   "doc009": {
    "id": "doc009",
    "title": "渲染层插件开发",
    "desc": "IIFE 构建、activate 注册、插槽 UI 与主题适配。",
    "source": "docs/PLUGIN-DEVELOPMENT.md · plugins/hello-plugin",
-   "words": 719,
+   "words": 1271,
    "mermaid": 0,
    "toc": [
     {
@@ -360,14 +360,14 @@
      "id": "主题与风格"
     }
    ],
-   "html": "<h2 id=\"构建约定\">构建约定</h2><ul><li>产物为 IIFE，全局名 <code>MSM_PLUGIN</code>，入口导出 <code>activate(ctx)</code>。</li><li>React 与 jsx-runtime 由宿主 <code>MSM_HOST</code> 注入，不打进插件包。</li><li>推荐 rollup / esbuild 单入口构建；样式只使用语义令牌。</li></ul><h2 id=\"最小示例\">最小示例</h2><figure class=\"d-codebox\"><figcaption>💻 JavaScript · 10 行</figcaption><pre class=\"d-code\"><code>export function activate(ctx) {\n  ctx.ui.registerPage({\n    id: &#x27;my-plugin:home&#x27;,\n    title: &#x27;我的插件&#x27;,\n    menu: { label: &#x27;我的插件&#x27;, order: 50 },\n    render() {\n      return ctx.ui.h(&#x27;div&#x27;, { className: &#x27;text-ink&#x27; }, &#x27;Hello, 喵星图&#x27;);\n    },\n  });\n}</code></pre></figure><h2 id=\"界面接入方式\">界面接入方式</h2><ul><li>独立页面：<code>ui.registerPage</code> + <code>menu</code> 元数据，菜单由宿主生成。</li><li>工具型插件：<code>media.actions</code> + <code>ui.openOverlay</code>，不占菜单、不注入 DOM 伪造入口。</li><li>嵌入宿主页面：<code>page.widget</code> 声明插槽并指定 <code>pageId</code>。</li><li>设置项：<code>settings.section</code>；参数用 <code>ctx.storage</code> 持久化。</li></ul><h2 id=\"主题与风格\">主题与风格</h2><p>颜色只用 <code>text-ink</code>、<code>bg-surface</code>、<code>border-line</code> 等语义令牌，必须同时适配日间与夜间主题；硬编码颜色会破坏主题切换。滚动、加载等长时间操作使用宿主提供的进度与任务 UI。</p>"
+   "html": "<h2 id=\"构建约定\">构建约定</h2><ul><li>产物为 IIFE，全局名 <code>MSM_PLUGIN</code>，入口导出 <code>activate(ctx)</code>。</li><li>React 与 jsx-runtime 由宿主 <code>MSM_HOST</code> 注入（<code>MSM_HOST.React</code> / <code>MSM_HOST.jsxRuntime</code>），不打进插件包。</li><li>推荐 rollup / esbuild 单入口构建；样式只使用语义令牌。</li></ul><h2 id=\"最小示例\">最小示例</h2><figure class=\"d-codebox\"><figcaption>💻 JavaScript · 10 行</figcaption><pre class=\"d-code\"><code>import { createElement } from 'react'\n\nexport function activate(ctx) {\n  ctx.registerPage({\n    id: 'my-plugin:home',\n    title: '我的插件',\n    menu: { label: '我的插件', order: 50, icon: 'store' },\n    component: () =&gt; createElement('div', { className: 'text-ink' }, 'Hello, 喵星图'),\n  })\n}</code></pre></figure><p><code>registerPage</code> 是宿主注入的顶层方法；<code>ctx.ui</code> 只有 <code>openOverlay</code> / <code>closeOverlay</code> / <code>openMediaDetail</code> / <code>motion</code>，没有 <code>registerPage</code> 或 <code>h</code>，界面用 React（由 <code>MSM_HOST</code> 注入）。</p><h2 id=\"界面接入方式\">界面接入方式</h2><ul><li>独立页面：<code>ctx.registerPage</code> + <code>menu</code> 元数据（parent / label / icon / order / hidden），菜单由宿主生成。</li><li>工具型插件：<code>media.actions</code> + <code>ctx.ui.openOverlay</code>，不占菜单、不注入 DOM 伪造入口。</li><li>媒体动作同时注入单图详情浮层与图库多选栏：批量动作需声明 <code>minFiles</code> / <code>maxFiles</code>，<code>run(files)</code> 收到全部选中项；未声明 <code>maxFiles</code> 时默认 1，不会出现在多选栏。</li><li>图库布局：<code>gallery.view</code> 的组件会收到 <code>selection</code>，可直接复用宿主的多选状态。</li><li>嵌入宿主页面：<code>page.widget</code> 声明插槽并指定 <code>pageId</code>（如 <code>core:sync</code>、<code>core:settings.plugins</code>）。</li><li>设置项：<code>settings.section</code>；参数用 <code>ctx.storage</code> 持久化。</li><li>私有缓存图片：<code>ctx.files</code> 写入后可用 <code>plugin://&lt;插件&gt;/__files__/&lt;路径&gt;</code> 直接展示（仅 webp / png / jpg / jpeg）。</li></ul><h2 id=\"主题与风格\">主题与风格</h2><p>颜色只用 <code>text-ink</code>、<code>bg-surface</code>、<code>border-line</code> 等语义令牌，必须同时适配日间与夜间主题；硬编码颜色会破坏主题切换。页面入场、浮层开合与任务进度外框由宿主管理，插件自绘内容用只读 <code>ctx.ui.motion</code> 跟随「自动 / 完整 / 精简 / 关闭」与五组开关；长时间操作使用宿主提供的进度与任务 UI。</p>"
   },
   "doc010": {
    "id": "doc010",
    "title": "后台插件：hybrid 与 main-process",
    "desc": "后台入口、ctx 能力、handlers RPC、事件、任务与服务监听。",
    "source": "docs/PLUGIN-DEVELOPMENT.md",
-   "words": 460,
+   "words": 924,
    "mermaid": 0,
    "toc": [
     {
@@ -386,14 +386,14 @@
      "id": "约束"
     }
    ],
-   "html": "<h2 id=\"两种后台形态\">两种后台形态</h2><ul><li><code>hybrid</code>：既有渲染层页面，又有主进程后台逻辑，适合同步、解码等需要界面的插件。</li><li><code>main-process</code>：无界面或只提供工具能力，适合本地服务、批量处理。</li></ul><p>两者都只提供 <code>activate</code> / <code>deactivate</code> 入口，所有能力经宿主注入的 <code>ctx</code> 暴露。</p><h2 id=\"ctx能力\">ctx 能力</h2><ul><li><code>ctx.handlers</code>：注册 RPC <code>handlers.call</code>，供本插件渲染层或其他声明了权限的插件调用。</li><li><code>ctx.events</code>：订阅宿主事件（图库变更、任务状态等）。</li><li><code>ctx.task</code>：登记可取消的后台任务，宿主统一展示进度。</li><li><code>ctx.net.serve()</code>：按 manifest <code>listeners</code> 声明启动本地服务；不允许自行 <code>listen</code> 端口。</li><li><code>ctx.storage</code>：插件私有持久化存储。</li></ul><h2 id=\"约束\">约束</h2><ul><li>不得自行 spawn 常驻进程；job / scheduled / service 三类进程由宿主管理。</li><li>本地服务需使用宿主签发的本地证书身份，浏览器经本地 CA 信任；网络授权与密钥由宿主托管。</li><li>卸载时宿主清理后台进程、端口、密钥与授权记录。</li></ul>"
+   "html": "<h2 id=\"两种后台形态\">两种后台形态</h2><ul><li><code>hybrid</code>：渲染层 UI + 宿主托管的后台进程，适合同步、解码等需要界面的插件。</li><li><code>main-process</code>：无渲染入口，只提供 handler / 监听 / 定时任务，运行在与 hybrid 同类的共享 <code>utilityProcess</code> 中。</li></ul><p>两者都只提供 <code>activate</code> / <code>deactivate</code> 入口，后台代码不在 Electron 主进程内，能力一律经宿主注入的 <code>ctx</code> 暴露；进程生命周期、崩溃重启与存储 / 网络 / 媒体库 RPC 归宿主。</p><h2 id=\"ctx能力\">ctx 能力</h2><ul><li><code>ctx.handlers</code>：<code>register(name, fn)</code> 注册 RPC，供本插件渲染层 <code>ctx.handlers.call</code> 调用，或其他插件经 <code>callOther</code> 调用（需 <code>handlers.call</code> 权限）；入参与返回值各 ≤ 1MB，30s 超时。</li><li><code>ctx.events</code>：<strong>后台推送到本插件渲染层</strong>——后台 <code>emit(name, payload)</code>，渲染层用 <code>ctx.events.on(name, listener)</code> 订阅（≤ 256KB，跨插件不互通）。</li><li><code>ctx.task</code>：上报长任务进度（<code>report</code>）并接收用户取消（<code>onCancel</code> / <code>isCancelled</code>）。</li><li><code>ctx.net.serve()</code>：按 manifest <code>listeners</code> 声明启动 HTTPS + WS 监听，多 Listener 用 <code>id</code> 区分；不允许自行监听端口。</li><li><code>ctx.net.ws</code> / <code>ctx.net.probe</code>：受管 WSS 连接与只读网络探测。</li><li><code>ctx.identity</code>：每插件 Ed25519 身份，<code>summary()</code> 取公钥与指纹、<code>sign(purpose, dataBase64)</code> 签名；私钥不可导出，卸载时清除。</li><li><code>ctx.storage</code> / <code>ctx.files</code> / <code>ctx.tls.identity()</code>：私有存储、私有文件目录与 TLS 证书身份。</li></ul><h2 id=\"约束\">约束</h2><ul><li>不得自行 spawn 常驻进程或直接 <code>https.createServer</code>；job / scheduled / service 三类进程由宿主管理。</li><li>本地服务使用宿主签发的证书身份（<code>sync</code> 自签或 <code>browser</code> 本地 CA）；网络授权与密钥由宿主托管。</li><li>卸载时宿主清理后台进程、端口、密钥、授权记录与插件身份。</li></ul>"
   },
   "doc011": {
    "id": "doc011",
    "title": "网络、密钥与签名",
    "desc": "net:request 白名单、密钥托管、Ed25519 作者签名与市场安装。",
    "source": "docs/PLUGIN-DEVELOPMENT.md",
-   "words": 504,
+   "words": 935,
    "mermaid": 0,
    "toc": [
     {
@@ -412,7 +412,7 @@
      "id": "发布流程"
     }
    ],
-   "html": "<h2 id=\"联网必须经宿主\">联网必须经宿主</h2><p>插件联网必须走主进程 <code>net:request</code>，不得放开渲染层 CSP 或直连外网。manifest 声明目标域名后，安装时由用户确认授权；宿主负责请求转发、超时和错误归一化。</p><ul><li><code>net.request</code>：普通请求；支持按域名与路径前缀限定。</li><li><code>userEndpoint</code> / <code>probe</code>：自定义服务地址与连通性探测，用于同步、更新源等插件。</li><li>密钥不写入插件包：敏感配置存宿主密钥库，按插件隔离。</li></ul><h2 id=\"双签名模型\">双签名模型</h2><ul><li>作者签名（Ed25519）：插件作者对产物签名，宿主可固定作者公钥，保证升级来源一致。</li><li>市场签名（Ed25519）：市场对上架包签名，客户端校验包未被篡改。</li><li>两者独立：自托管插件可只有作者签名；市场安装同时校验市场签名。</li></ul><h2 id=\"发布流程\">发布流程</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 3 行</figcaption><pre class=\"d-code\"><code>npm run build\nnode scripts/sign-plugin.mjs --key author-key.json --dir dist/my-plugin\n# 将 zip 与签名提交到插件市场，或放入自托管更新目录</code></pre></figure><p>安装时宿主先验签再解包；签名校验失败直接拒绝。作者公钥固定后，更换密钥需要用户显式清除 <code>author-keys.json</code> 并重启。</p>"
+   "html": "<h2 id=\"联网必须经宿主\">联网必须经宿主</h2><p>插件联网必须走主进程 <code>net:request</code>，不得放开渲染层 CSP 或直连外网。manifest 声明目标域名后，安装时由用户确认授权；宿主负责请求转发、超时和错误归一化。</p><ul><li><code>net.request</code>：普通请求；<code>network.hosts</code> 只写主机名（固定域名仅 443），<code>methods</code> 限定方法，请求体 5MB / 响应体 20MB 是硬上限。</li><li><code>userEndpoint</code> / <code>probe</code>：用户自填端点先探测可达再放行；<code>probe</code> 为只读「测试连接」路径，不携带凭据。</li><li><code>net.ws</code>：受管 WSS，需声明 <code>net.ws</code> 且 <code>network.ws: true</code>，只连 <code>hosts</code> 内的 <code>wss://</code>；宿主退避重连、每插件 ≤ 2 条连接、单条消息 ≤ 1MB。</li><li><code>net.probe</code>：只读网络探测（NAT 类型、出口、IPv6、UDP 可达性、上行预算与用量），带缓存，失败返回降级结果。</li><li><code>net.p2p</code>：渲染层受管 DataChannel，首次使用弹窗授权，上传按预算确认。</li><li>密钥不写入插件包：敏感配置存宿主密钥库（safeStorage，只写不读），按插件隔离。</li></ul><h2 id=\"双签名模型\">双签名模型</h2><ul><li>作者签名（Ed25519）：插件作者对产物签名，宿主按插件名固定作者公钥，保证升级来源一致。</li><li>市场签名（Ed25519）：市场对上架包签名，客户端用构建期内置公钥校验包未被篡改。</li><li>两者独立：自托管插件可只有作者签名；市场安装同时校验市场签名。</li></ul><h2 id=\"发布流程\">发布流程</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 3 行</figcaption><pre class=\"d-code\"><code>node scripts/sign-plugin.mjs --gen-key my-key.pem        # 生成 Ed25519 私钥\nnode scripts/sign-plugin.mjs &lt;插件目录&gt; --key my-key.pem  # 写入作者签名\nnode scripts/sign-plugin.mjs &lt;插件目录&gt; --key my-key.pem --kid msm --market-key market.pem</code></pre></figure><p>安装时宿主先验签再解包；签名无效直接拒绝，未签名插件仍可安装并在管理页标注「未签名」。作者公钥在首次安装时按插件名固定，同名插件换钥会被拒绝，自行托管时务必长期保存私钥；声明了市场签名但宿主未配置公钥同样拒绝。</p>"
   },
   "doc012": {
    "id": "doc012",
