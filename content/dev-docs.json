@@ -1,12 +1,12 @@
 {
  "version": "3.0.0",
- "builtAt": "2026-12-11",
+ "builtAt": "2026-12-15",
  "root": "MeowStarMap (3.0)",
  "stats": {
   "cats": 5,
   "groups": 2,
   "docs": 17,
-  "words": 9797,
+  "words": 10598,
   "mermaid": 3
  },
  "cats": [
@@ -98,7 +98,7 @@
    "title": "3.0 项目概览",
    "desc": "喵星图 3.0 的定位、能力边界、插件化架构与数据边界。",
    "source": "README.md · AGENTS.md",
-   "words": 563,
+   "words": 701,
    "mermaid": 0,
    "toc": [
     {
@@ -122,14 +122,14 @@
      "id": "与2.x的关系"
     }
    ],
-   "html": "<h2 id=\"项目定位\">项目定位</h2><p>Meow Star Map（喵星图）是面向《无限暖暖》玩家的 Windows 桌面本地相册管理工具。3.0 是一次完整重写：新的三进程架构、全新的界面与交互，以及以插件为核心的扩展体系。内置能力覆盖<strong>扫描、浏览、分类、游戏档案、本地同步、回收站与设置</strong>；图片解码、足迹地图、相机工坊、年度报告、插件市场等由插件提供。</p><p>用户媒体与图库数据全部保存在本地。3.0 目前仅提供中文界面，外观支持日间与夜间主题。</p><h2 id=\"能力边界\">能力边界</h2><p>以下能力在官网产品介绍中标注为「规划中」，后续将以插件形式提供，不属于 3.0 宿主内置功能：</p><ul><li>图片编辑（调整、曲线、HSL、视频调速）</li><li>重复照片检测</li><li>分享 / 局域网相册 / 备份</li><li>共鸣录（抽卡记录与衣橱）</li><li>多语言界面</li></ul><p>当前已发布的插件包括：插件市场、自定义更新源、宿主检查、离线解码、足迹地图、大喵相机工坊、年度报告与 NikkiSync 同步。</p><h2 id=\"数据与联网边界\">数据与联网边界</h2><ul><li>图库索引与元数据保存在本地 SQLite，不上传。</li><li>插件联网必须经主进程 <code>net:request</code>，域名白名单由宿主在安装时确认。</li><li>匿名启动统计可在设置中关闭；安装器异常上报仅用于改进安装流程。</li></ul><h2 id=\"与2.x的关系\">与 2.x 的关系</h2><p>2.x 已结束维护，仓库中的 <code>legacy/</code> 仅作冻结参考且只读。3.0 是正常的大版本升级：数据可经「设置 → 导入」迁移，插件接口不保证兼容 2.x。</p>"
+   "html": "<h2 id=\"项目定位\">项目定位</h2><p>Meow Star Map（喵星图）是面向《无限暖暖》玩家的 Windows 桌面本地相册管理工具。3.0 是一次完整重写：新的三进程架构、全新的界面与交互，以及以插件为核心的扩展体系。内置能力覆盖<strong>扫描、浏览、分类、游戏档案、本地同步、回收站、设置与照片参数解码</strong>；足迹地图、相机工坊、年度报告、插件市场等由插件提供。</p><p>内置插件由宿主静态装配（默认 UI <code>meow-star-map.core-ui</code> 与解码器 <code>nikki.decoder</code>），随包发行，不可安装同名包、不可禁用或卸载。用户媒体与图库数据全部保存在本地。3.0 目前仅提供中文界面，外观支持日间与夜间主题。</p><h2 id=\"能力边界\">能力边界</h2><p>以下能力在官网产品介绍中标注为「规划中」，后续将以插件形式提供，不属于 3.0 宿主内置功能：</p><ul><li>图片编辑（调整、曲线、HSL、视频调速）</li><li>重复照片检测</li><li>分享 / 局域网相册 / 备份</li><li>共鸣录（抽卡记录与衣橱）</li><li>多语言界面</li></ul><p>当前已发布的扩展插件包括：插件市场、自定义更新源、宿主检查、足迹地图、大喵相机工坊、年度报告与 NikkiSync 同步；离线解码器已转为内置插件，不再作为扩展插件分发。</p><h2 id=\"数据与联网边界\">数据与联网边界</h2><ul><li>图库索引与元数据保存在本地 SQLite，不上传。</li><li>插件联网必须经主进程 <code>net:request</code>，域名白名单由宿主在安装时确认。</li><li>匿名启动统计可用 <code>MSM_TELEMETRY_DISABLED=1</code> 关闭；安装器异常上报仅用于改进安装流程。</li></ul><h2 id=\"与2.x的关系\">与 2.x 的关系</h2><p>2.x 已结束维护，仓库中的 <code>legacy/</code> 仅作冻结参考且只读，3.0 稳定后整体删除。3.0 是正常的大版本升级：数据可经「设置 → 导入」迁移，插件接口不保证兼容 2.x。</p>"
   },
   "doc002": {
    "id": "doc002",
    "title": "仓库结构与技术栈",
    "desc": "客户端、插件、安装器与文档目录，以及 3.0 使用的技术栈。",
    "source": "docs/DEVELOPMENT.md",
-   "words": 806,
+   "words": 1045,
    "mermaid": 0,
    "toc": [
     {
@@ -148,14 +148,14 @@
      "id": "仓库边界"
     }
    ],
-   "html": "<h2 id=\"目录结构\">目录结构</h2><figure class=\"d-codebox\"><figcaption>💻 Text · 10 行</figcaption><pre class=\"d-code\"><code>meow-star-map/\n  src/main/          主进程：数据库、扫描、媒体、更新、插件宿主、日志、埋点\n  src/preload/       contextBridge 桥\n  src/renderer/      界面外壳与内置页面\n  src/shared/        契约（zod）、插件内核、插件 SDK、主题注册表\n  plugins-builtin/   内置 UI 插件（core-ui）\n  plugins/           外部插件参考实现（市场、解码、地图、工坊、报告、同步…）\n  installer/         Tauri v2 安装器（独立构建）\ndocs/                DEVELOPMENT / PLUGIN-DEVELOPMENT / HOST-CAPABILITIES\nlegacy/              2.x 冻结代码，只读</code></pre></figure><h2 id=\"技术栈\">技术栈</h2><ul><li>Electron 41 + electron-vite（main / preload / renderer 三进程）</li><li>React 19 + TypeScript + Tailwind（语义令牌主题）</li><li>zod：全部 IPC 契约与插件 manifest 校验</li><li>better-sqlite3：本地图库索引；sharp：缩略图与图像处理</li><li>Tauri v2（Rust）：Windows 安装器</li></ul><h2 id=\"仓库边界\">仓库边界</h2><p>管理后台与插件平台位于独立私有仓库 <code>MeowStarMap-Admin</code>，不在客户端仓库内。插件市场以外部插件形式接入，宿主只负责安装、授权与卸载清理。</p><p>宿主架构代码（<code>src/main</code>、<code>src/preload</code>、renderer 外壳、<code>src/shared</code> 契约与插件内核、内置 core-ui）仅由架构维护者修改；新增能力优先按插件实现，确需宿主扩展时先提交 issue 说明方案。</p>"
+   "html": "<h2 id=\"目录结构\">目录结构</h2><figure class=\"d-codebox\"><figcaption>💻 Text · 10 行</figcaption><pre class=\"d-code\"><code>meow-star-map/\n  src/main/          主进程：数据库、扫描、媒体、更新、插件宿主、日志、埋点\n  src/preload/       contextBridge 桥\n  src/renderer/      界面外壳与内置页面\n  src/shared/        契约（zod）、插件内核、插件 SDK、主题注册表\n  plugins-builtin/   内置 core-ui 默认界面插件（静态装配，不可禁用）\n  plugins/           外部插件参考实现与内置解码器源码（市场、地图、工坊、报告、同步…）\n  installer/         Tauri v2 安装器（独立构建）\ndocs/                DEVELOPMENT / PLUGIN-DEVELOPMENT / HOST-CAPABILITIES / UI-MOTION\nlegacy/              2.x 冻结代码，只读</code></pre></figure><p><code>npm run build:builtin</code> 把 <code>plugins/nikki-decoder-plugin</code> 组装成运行时目录 <code>build/builtin-plugins/nikki.decoder</code>（入口与原生依赖平铺），打包时复制为 <code>resources/builtin-plugins/</code>，由宿主静态装配、随包发行。</p><h2 id=\"技术栈\">技术栈</h2><ul><li>Electron 41 + electron-vite（main / preload / renderer 三进程）</li><li>React 19 + TypeScript + Tailwind（语义令牌主题）</li><li>zod：全部 IPC 契约与插件 manifest 校验</li><li>better-sqlite3：本地图库索引；sharp：缩略图与图像处理</li><li>electron-builder（应用打包）+ Tauri v2（Rust，Windows 安装器）</li></ul><h2 id=\"仓库边界\">仓库边界</h2><p>管理后台与插件平台位于独立私有仓库 <code>MeowStarMap-Admin</code>，不在客户端仓库内。插件市场以外部插件形式接入，宿主只负责安装、授权与卸载清理。</p><p>宿主架构代码（<code>src/main</code>、<code>src/preload</code>、renderer 外壳、<code>src/shared</code> 契约与插件内核、内置 core-ui）仅由架构维护者修改；新增能力优先按插件实现，确需宿主扩展时先提交 issue 说明方案。</p>"
   },
   "doc003": {
    "id": "doc003",
    "title": "本地开发与常用命令",
    "desc": "环境准备、启动调试、插件开发联调与提交前验证。",
    "source": "docs/DEVELOPMENT.md · AGENTS.md",
-   "words": 811,
+   "words": 1235,
    "mermaid": 0,
    "toc": [
     {
@@ -179,7 +179,7 @@
      "id": "提交前验证"
     }
    ],
-   "html": "<h2 id=\"环境准备\">环境准备</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 4 行</figcaption><pre class=\"d-code\"><code>cd meow-star-map\nnpm install\nnpm run rebuild:electron   # 首次安装或升级 Electron 后重建原生模块\nnpm run dev                # 启动 main / preload / renderer</code></pre></figure><p>开发环境（未打包运行）启动时会自动把本仓库 <code>plugins/</code> 下已构建的扩展插件同步安装进 dev userData 并注册，跳过 <code>hello-plugin</code> 示例与 <code>com.example.*</code>。示例插件按需手动安装。</p><h2 id=\"常用命令\">常用命令</h2><ul><li><code>npm run typecheck</code> / <code>npm run lint</code> / <code>npm test</code>：客户端全量检查。</li><li><code>npm run build</code>：构建三进程产物；<code>npm run preview</code> 预览。</li><li><code>npm run dist:win</code>：生成 Windows 发布包（需构建期提供埋点端点）。</li><li><code>cd installer && npm run dev / build</code>：安装器开发与构建；Rust 侧跑 <code>cargo test</code> 与 <code>cargo fmt --check</code>。</li></ul><h2 id=\"插件联调\">插件联调</h2><p>插件产物为 IIFE，入口导出 <code>activate(ctx)</code>；React 与 jsx-runtime 由宿主 <code>MSM_HOST</code> 注入，不得打进插件包。修改插件后重新构建，宿主重启时按版本同步。</p><h2 id=\"提交前验证\">提交前验证</h2><ul><li>客户端改动：<code>npm run typecheck</code>、<code>npm run lint</code>、<code>npm test</code>。</li><li>安装器改动：<code>cargo test</code>、<code>cargo fmt --check</code>，前端跑 build。</li><li>插件改动：客户端全量检查 + 插件 build；清单由 <code>manifest.test.ts</code> 校验。</li></ul><p>仓库 <code>pre-commit</code> 默认调用同级 <code>MeowStarMap-Gates</code> 做文档链接检查与暂存区验证；缺门禁仓时会被阻断，不要用 <code>--no-verify</code> 绕过。</p>"
+   "html": "<h2 id=\"环境准备\">环境准备</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 4 行</figcaption><pre class=\"d-code\"><code>cd meow-star-map\nnpm install\nnpm run rebuild:electron   # 首次安装或升级 Electron 后重建原生模块\nnpm run dev                # 启动 main / preload / renderer</code></pre></figure><p>开发环境（未打包运行）的 userData 为 <code>%APPDATA%/meow-star-map-dev</code>，与正式版隔离；默认单实例，需要本机多开调试（如互传 / 同步）时设 <code>MSM_ALLOW_MULTI_INSTANCE=1</code>。</p><p>启动时会把本仓库 <code>plugins/</code> 下已有 manifest 与构建产物（<code>dist/</code>）的扩展插件同步安装进 dev userData 并注册，跳过 <code>hello-plugin</code> 示例、<code>com.example.*</code> 与内置插件（<code>meow-star-map.core-ui</code>、<code>nikki.decoder</code> 由宿主直接装配，不拷进注册表）。仓库外手动安装的插件不受影响；插件代码改动后重启 dev 即可加载新产物。</p><h2 id=\"常用命令\">常用命令</h2><ul><li><code>npm run typecheck</code> / <code>npm run lint</code> / <code>npm test</code>：客户端全量检查。</li><li><code>npm run build</code>：构建三进程产物；<code>npm run preview</code> 用构建产物启动预览。</li><li><code>npm run build:builtin</code>：组装内置插件运行时目录（解码器 esbuild + 平铺依赖）。</li><li><code>npm run dev-cert -- [--no-install|--reset]</code>：生成开发机 localhost TLS 证书（Dev CA + 叶子证书）。</li><li><code>npm run dist:win</code>：原生模块 → build → build:builtin → electron-builder --dir → Tauri 安装器与更新元数据（需构建期提供埋点端点）。</li><li><code>cd installer && npm run dev / build</code>：安装器开发与构建；Rust 侧跑 <code>cargo test</code> 与 <code>cargo fmt --check</code>。</li></ul><h2 id=\"插件联调\">插件联调</h2><p>插件产物为 IIFE，入口导出 <code>activate(ctx)</code>；React 与 jsx-runtime 由宿主 <code>MSM_HOST</code> 注入，不得打进插件包。修改插件后重新构建，宿主重启时按版本同步。</p><h2 id=\"提交前验证\">提交前验证</h2><ul><li>客户端改动：<code>npm run typecheck</code>、<code>npm run lint</code>、<code>npm test</code>。</li><li>安装器改动：<code>cargo test</code>、<code>cargo fmt --check</code>，前端跑 build。</li><li>插件改动：客户端全量检查 + 插件 build；清单由 <code>manifest.test.ts</code> 校验。</li></ul><p>仓库 <code>pre-commit</code> 默认调用同级 <code>MeowStarMap-Gates</code> 做文档链接检查与暂存区验证；缺门禁仓时会被阻断，不要用 <code>--no-verify</code> 绕过。</p>"
   },
   "doc004": {
    "id": "doc004",
