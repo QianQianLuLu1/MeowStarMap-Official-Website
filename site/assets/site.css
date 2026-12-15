@@ -1685,9 +1685,9 @@ body[data-view="home"] .wrap-home,body[data-view="dev"] .wrap-dev{background:var
 html[data-theme="dark"] body[data-view="home"] .wrap-home,html[data-theme="dark"] body[data-view="dev"] .wrap-dev{background:var(--bg)}
 }
 /* ═══════ R37:END ═══════ */
-/* ═══════ R38:BEGIN 全站 Apple 收官 + 三态外观（20261027）═══════
+/* ═══════ R38:BEGIN 全站 Apple 收官 + 两态外观（20261027）═══════
    作用域：非 landing 全站表面 + landing 的排版/按钮/AA 收口 + 右上角外观菜单。
-   neutral 为默认；color 恢复原有彩色氛围；plain 去色。状态优先级：
+   color 为默认（原有彩色氛围）；plain 去色。状态优先级：
    data-theme（明暗） > data-look（色彩处理） > lp-theme（仅 landing）。
    回滚 = 删除本注释对 + R38-UI 注释对 + 还原 html 的 data-look 与 head 主题脚本两处。
    R38 新规则零 hex；hex 仅允许出现在下方 :root 的 token 定义。
@@ -1752,12 +1752,10 @@ html[data-theme="dark"] .lp-theme-slim{--lp-title-grad:linear-gradient(90deg,var
 .dev-stats .stat b{font-family:var(--font-en,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);font-weight:600;font-variant-numeric:tabular-nums}
 
 /* ── 页面环境与装饰层 ── */
-html[data-look="neutral"] body:not([data-view="landing"])::before{background:linear-gradient(180deg,var(--color-neutral-1) 0%,var(--color-neutral-2) 100%)}
-html[data-theme="dark"][data-look="neutral"] body:not([data-view="landing"])::before{background:var(--bg)}
 html[data-look="plain"]:not([data-theme="dark"]) body:not([data-view="landing"])::before{background:var(--color-neutral-1)}
 html[data-theme="dark"][data-look="plain"] body:not([data-view="landing"])::before{background:var(--bg)}
-html[data-look="neutral"] body::after,html[data-look="plain"] body::after{display:none}
-html[data-look="neutral"] #bg-blobs,html[data-look="neutral"] #atmos,html[data-look="plain"] #bg-blobs,html[data-look="plain"] #atmos{display:none}
+html[data-look="plain"] body::after{display:none}
+html[data-look="plain"] #bg-blobs,html[data-look="plain"] #atmos{display:none}
 html[data-look="plain"] ::selection{background:var(--tx);color:var(--card)}
 
 /* ── 教程首页 hero ── */
@@ -1869,7 +1867,6 @@ html[data-theme="dark"] .look-btn{color:var(--color-neutral-1)}
 .look-btn:hover{border-color:var(--ac)}
 .look-btn svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .look-btn-dot{width:8px;height:8px;border-radius:50%;flex:none;border:1px solid var(--bd);background:var(--color-neutral-2)}
-html[data-look="neutral"] .look-btn-dot{background:linear-gradient(90deg,var(--color-neutral-1) 50%,var(--color-neutral-3) 50%)}
 html[data-look="color"] .look-btn-dot{background:linear-gradient(90deg,var(--color-stage-1),var(--color-stage-3),var(--color-stage-4))}
 html[data-look="plain"] .look-btn-dot{background:var(--color-neutral-1)}
 html[data-theme="dark"][data-look="plain"] .look-btn-dot{background:var(--color-neutral-3)}
@@ -1884,7 +1881,6 @@ html[data-theme="dark"][data-look="plain"] .look-btn-dot{background:var(--color-
 .look-opt b{display:block;font-size:var(--type-small,.875rem);font-weight:600;line-height:1.3}
 .look-opt i{display:block;font-style:normal;font-size:var(--type-caption,.8125rem);line-height:1.5}
 .look-sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--bd);background:var(--color-neutral-2)}
-.look-sw-neutral{background:linear-gradient(90deg,var(--color-neutral-1) 50%,var(--color-neutral-3) 50%)}
 .look-sw-color{background:linear-gradient(90deg,var(--color-stage-1),var(--color-stage-3),var(--color-stage-4))}
 .look-sw-plain{background:var(--color-neutral-1)}
 html[data-theme="dark"] .look-sw-plain{background:var(--color-neutral-3)}
@@ -2681,7 +2677,7 @@ html[data-theme="dark"] #r58-flow::after{
   #r58-flow::after{animation:none;background-position:50% 0}}
 html[data-flow="on"] #r58-flow{display:block}
 /* ═══════ R61:BEGIN 卡片材质（仅 data-look=color）═══════ */
-/* 中性黑白与极简全白保持原样（纯白卡 + --bd 描边），只有「彩色氛围」才换成
+/* 极简全白保持原样（纯白卡 + --bd 描边），只有「彩色氛围」才换成
    半透明玻璃感卡面：背景透明 + 白渐变 + 半透明白边 + 内高光 + 紫调柔影。
    圆角不动（R37 的 --r-bento 按卡尺寸动态给）。 */
 html[data-look="color"] .ms-card,
