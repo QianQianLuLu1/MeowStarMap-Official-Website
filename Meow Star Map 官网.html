@@ -296,9 +296,8 @@ body[data-view="dev"] .sb-pages a.active::before{background:var(--dvc)}
 .dev-plan li{margin:8px 0}
 .dev-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:34px}
 .dev-actions .alllink{font-size:14px;padding:8px 16px}
-/* 视图切换入场动画 + 低动效降级 */
-#app>.wrap,#app>.allwrap,#app>.gate,#app>.lp-root{animation:viewIn .3s var(--ease) both}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 视图切换入场：R64 起改由 R64-SPATIAL-UI 以「触发元素矩形」为锚点缩放，
+   不再播放无空间来源的 viewIn 位移淡入；低动效降级规则保留 */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -405,16 +404,7 @@ body[data-view="dev"] .mc-emoji,body[data-view="dev"] .q-emoji,body[data-view="d
 .ms-cover{overflow:hidden}
 .ms-cover img{transition:transform .5s var(--ease)}
 .ms-card:hover .ms-cover img{transform:scale(1.045)}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.cover-grid .ms-card{animation:cardIn .5s var(--ease) both}
-.cover-grid .ms-card:nth-child(2){animation-delay:.04s}
-.cover-grid .ms-card:nth-child(3){animation-delay:.08s}
-.cover-grid .ms-card:nth-child(4){animation-delay:.12s}
-.cover-grid .ms-card:nth-child(5){animation-delay:.16s}
-.cover-grid .ms-card:nth-child(6){animation-delay:.2s}
-.cover-grid .ms-card:nth-child(7){animation-delay:.24s}
-.cover-grid .ms-card:nth-child(8){animation-delay:.28s}
-.cover-grid .ms-card:nth-child(9){animation-delay:.32s}
+/* R64：删除 cardIn 逐卡入场（无空间锚点的凭空淡入）；卡片随所属页面一起做锚点缩放 */
 .ms-desc{margin-top:7px}
 .ms-count{margin-top:11px}
 /* P3 液态玻璃精修：边缘高光 / 液态渐变（仅玻璃可用时生效，不破坏 @supports 回退）/ 焦点柔光圈 */
@@ -540,8 +530,7 @@ body[data-view="home"] .hero,body[data-view="dev"] .dev-hero{background:linear-g
   #bg-blobs{display:none}
 }
 /* ── P12 微交互补全：全部仅 transform/opacity 驱动（不触发布局），prefers-reduced-motion 全局规则自动使其静止 ── */
-@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-#searchdrop{animation:dropIn .18s var(--ease) both}
+/* R64：删除 dropIn 无锚点入场（搜索下拉当前未挂载；如启用由 R64 锚定到输入框） */
 #searchdrop .sr{transition:background-color .15s var(--ease),transform .15s var(--ease)}
 #searchdrop .sr:hover{transform:translateX(2px)}
 .sb-home,.sb-all,.sb-modlink,.sb-pages a{transition:background-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
@@ -1166,8 +1155,7 @@ body[data-view="identity"] #app>.gate{margin-top:auto;margin-bottom:auto}
 .about-pop-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:8px;color:var(--tx);font-size:13.8px;font-weight:500;text-align:left;text-decoration:none}
 .about-pop-item:hover{background:var(--ac-soft);text-decoration:none}
 .about-pop-item .ab-go{font-size:11px;color:var(--mut)}
-@keyframes aboutPopIn{from{opacity:0;transform:translateX(-50%) translateY(6px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-.about-pop.is-open{animation:aboutPopIn .18s var(--ease)}
+/* R64：删除 aboutPopIn 无锚点入场，改由 R64-SPATIAL-UI 从 #about-qq-btn 矩形缩放 */
 
 /* ── 微信二维码弹窗 ── */
 #about-wx{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:var(--sp-4)}
@@ -1284,12 +1272,7 @@ body[data-view="landing"] #lp-nav{display:flex;position:fixed;top:0;left:0;right
 /* 滚动淡入：默认可见；g-ok 门控下先隐后现（JS 在同一同步任务内挂 IO，无闪烁） */
 .g-ok .lp-fade{opacity:0;transform:translateY(20px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
 .g-ok .lp-fade.is-in{opacity:1;transform:none}
-/* hero 交错入场（纯 CSS，每次进入 landing 播放一次） */
-.g-ok .lp-hero>*{animation:lpRise .8s var(--ease) both}
-.g-ok .lp-hero>*:nth-child(2){animation-delay:.08s}
-.g-ok .lp-hero>*:nth-child(3){animation-delay:.16s}
-.g-ok .lp-hero>*:nth-child(4){animation-delay:.26s}
-@keyframes lpRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+/* R64：删除 lpRise hero 交错入场（凭空升起）；landing 进入由页面锚点缩放承载 */
 /* 主题按钮（lp-nav 实例，无 id 以免与 #themebtn 重复） */
 #lp-nav .lp-themebtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:14.5px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;transition:border-color .2s var(--ease),transform .2s var(--ease)}
 #lp-nav .lp-themebtn:hover{border-color:var(--ac);transform:scale(1.06)}
@@ -1363,15 +1346,14 @@ html[data-theme="dark"] .lp-cta:hover{opacity:1;background:var(--ac-deep)}
 .lp-about{padding:16px 16px 4px}
 .lp-foot{padding:24px 20px 34px}
 /* R21.2 资源下载实心按钮（与 .lp-cta 同款令牌）+ 下拉面板 */
-.lp-cta-row{position:relative;z-index:31} /* 按钮行在 g-ok 下带 lpRise 填充动画形成层叠上下文，需整体抬到 about 卡之上，否则下拉面板被盖 */
+.lp-cta-row{position:relative;z-index:31} /* R64：按钮行需整体抬到 about 卡之上，否则下拉面板被盖 */
 .lp-dl-wrap{position:relative;display:inline-flex}
 .lp-dl-btn{display:inline-flex;align-items:center;gap:9px;padding:13px 30px;border:0;border-radius:var(--r-full);background:var(--ac);color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer;box-shadow:var(--sh-ac);transition:background .2s var(--ease)}
 .lp-dl-btn:hover{background:var(--ac-deep)}
 html[data-theme="dark"] .lp-dl-btn{color:#0f1420}
 .lp-dl-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);z-index:30;width:min(340px,calc(100vw - 32px));padding:8px;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);box-shadow:var(--sh-3);text-align:left}
 .lp-dl-menu[hidden]{display:none}
-.lp-dl-menu.is-open{animation:lpMenuIn .2s var(--ease)}
-@keyframes lpMenuIn{from{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
+/* R64：删除 lpMenuIn 无锚点入场，改由 R64-SPATIAL-UI 从 #lp-dl-btn 矩形缩放 */
 .lp-dl-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-md);color:var(--tx);text-decoration:none;transition:background .15s var(--ease)}
 .lp-dl-item:hover{background:var(--ac-soft)}
 .lp-dl-item:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
@@ -1460,15 +1442,8 @@ html[data-theme="dark"] #topbar[data-lg-tone="light"],html[data-theme="dark"] bo
 .crumbs a.r21-b,.page-body a.r21-b{display:inline-block}
 .doc-toc-m summary.r21-b{list-style-position:inside}
 /* ═══════ R27:END ═══════ */
-/* ═══ R28:BEGIN 面板流体变换层（20261003）：资源下载下拉「从哪里来回哪里去」 ═══
-   开启=自按钮矩形 FLIP 长出（GSAP power4.out .55s）；关闭=.r28-ghost 残影壳缩回按钮（power3.in .32s，不延迟 hidden 翻转）。
-   仅 transform/opacity/borderRadius 补间，零 layout；r28-on 由 R28-UI 在 GSAP 可用时挂 html，缺失则回退 lpMenuIn 现状。
-   残影壳 z-index:29 压在 .lp-cta-row(31) 之下，缩回时从按钮底下被吸收。
-   回滚 = 删除本注释对之间内容 + 删除 R28-UI 注释对 ═══ */
-.r28-on .lp-dl-menu.is-open{animation:none}
-.r28-ghost{position:fixed;z-index:29;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
-@media (prefers-reduced-motion: reduce){.r28-ghost{display:none!important}}
-/* ═══════ R28:END ═══════ */
+/* ═══ R28:RETIRED（20261215）资源下载下拉的 FLIP 变形层已并入 R64-SPATIAL，
+       GSAP 版 .r28-on/.r28-ghost 整层删除；R28-UI 同步移除。 ═══ */
 /* ═══ R29:BEGIN 面板液态玻璃层（20261003）：资源下载按钮浅蓝化 + 下拉面板液态玻璃 ═══
    按钮浅蓝 #8ecbff 底 + 深藏青 #0b2e4f 字（对比度 ≈7.9:1），hover #79bffb（≈7.0:1），亮暗主题同色；几何/图标零改动。
    面板玻璃复用 R26 设施：backdrop-filter 声明对（blur 在前、url(#lg-refract) 在后，不支持 url() 的引擎整条丢弃回退纯模糊）、
@@ -1511,7 +1486,7 @@ html[data-theme="dark"] .lp-dl-menu::after{opacity:.45}
 @keyframes r31spin{to{--r31-a:360deg}}
 /* ③ 底部呼吸弥散背光：filter 与 box-shadow 属性独立 → 与既有 hover 阴影叠加共存；
    drop-shadow 绘制在元素盒子之外，不受 .ms-card{overflow:hidden} 裁切；零新 DOM、不占伪元素。
-   注意：.cover-grid .ms-card 自带 cardIn 入场动画（L393，fill:both 会钉住 transform），
+   注意：R64 起 .cover-grid .ms-card 不再有 cardIn 入场动画（fill:both 钉住 transform 的历史冲突已消除），
    故此处按 L429（html.g-ok .cover-grid .ms-card{animation:none}）同特异度覆盖，GSAP 可用时无行为变化；
    无 GSAP 时以背光动画取代一次性入场（换来 transform 不被 fill 钉住，倾斜可用）。 */
 @keyframes r31breath{from{filter:drop-shadow(0 6px 14px rgba(var(--r31-glow,47,111,237),.14))}to{filter:drop-shadow(0 12px 26px rgba(var(--r31-glow,47,111,237),.26))}}
@@ -1523,13 +1498,10 @@ html[data-theme="dark"] .ms-card,html[data-theme="dark"] .mod-card,html[data-the
   }
 }
 @media (max-width:600px){@keyframes r31breath{from{filter:drop-shadow(0 5px 10px rgba(var(--r31-glow,47,111,237),.14))}to{filter:drop-shadow(0 9px 16px rgba(var(--r31-glow,47,111,237),.24))}}}
-/* ② Fluid Morph：残影壳 + 屏蔽关于面板既有入场动画（与 R28 口径一致）；.about-soc-btn 抬层使残影壳被按钮吸收 */
-.r31-ghost{position:fixed;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
-.r31-on .about-pop.is-open{animation:none}
+/* ② Fluid Morph（R31B）已并入 R64-SPATIAL：.r31-ghost/.r31-on 删除，仅保留按钮抬层 */
 .about-soc-btn{position:relative;z-index:72}
 /* 降级 */
-@media (prefers-reduced-motion:reduce){.r31-ghost{display:none!important}}
-@media print{.r31-ghost,.r31-ring{display:none!important}}
+@media print{.r31-ring{display:none!important}}
 /* ═══════ R31:END ═══════ */
 /* ═══════ R32:BEGIN GitHub 同步层（一级界面数据对齐 MeowStarMap README）· 2026-10-24 ═══════ */
 .ab-ic-gh{color:#111827}
@@ -2826,6 +2798,32 @@ html[data-page-hidden] *,html[data-page-hidden] *::before,html[data-page-hidden]
 html[data-theme="dark"] .lp-cta.lp-cta-anniv{background-image:linear-gradient(135deg,#ff8fb8 0%,#ffc48a 58%,#ffe08a 100%)!important;color:#4a1030!important}
 html[data-theme="dark"] .lp-cta.lp-cta-anniv:hover,html[data-theme="dark"] .lp-cta.lp-cta-anniv:focus-visible{background-image:linear-gradient(135deg,#ff9fc2 0%,#ffcf9d 58%,#ffe79c 100%)!important;color:#3a0a24!important;opacity:1!important}
 /* ═══════ R63:END ═══════ */
+/* ═══════ R64-SPATIAL:BEGIN iOS 空间一致性动效层（20261215）
+   原则：所有页面跳转与浮层/抽屉的打开都从触发元素矩形缩放至目标完整尺寸，关闭反向缩回同一矩形，
+   全程保持元素的空间连续性；时长 340ms 打开 / 320ms 关闭，曲线 ease-out-cubic（cubic-bezier(.215,.61,.355,1)）。
+   手势拖拽直接驱动同一组变换（位移 + 缩放 + 透明度跟随），松手按位移/速度判定回弹或逆向收起。
+   prefers-reduced-motion 下由 R64-SPATIAL-UI 直接瞬时切换，本层不产生任何中间态。
+   回滚 = 删除本注释对之间内容 + 删除 R64-SPATIAL-UI 注释对。 ═══════ */
+:root{--spatial-open:340ms;--spatial-close:320ms;--spatial-ease:cubic-bezier(.215,.61,.355,1)}
+/* 关闭残影壳：与目标元素同位置同尺寸，只补间 transform/opacity/border-radius（零 layout） */
+.ios-ghost{position:fixed;z-index:96;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;background-clip:padding-box}
+/* 可拖拽收起的目标：仅在手势期间抑制滚动/选中，避免与页面滚动冲突 */
+.spatial-drag{cursor:grab;touch-action:none}
+.spatial-drag.spatial-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+/* 主题按钮（明暗切换）锚点图标替换：旧图标以同尺寸幽灵层原位缩出 */
+#themebtn,.lp-themebtn{position:relative}
+.spatial-trigger-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;line-height:1;color:inherit;will-change:transform,opacity}
+/* 移动端抽屉：时长/曲线对齐 iOS 标准；横向手势可被 JS 接管（纵向仍可滚动） */
+@media (max-width:960px){
+  #sidebar{transition:transform var(--spatial-open) var(--spatial-ease),box-shadow var(--spatial-open) var(--spatial-ease);touch-action:pan-y}
+  body.sb-open #sidebar{will-change:transform}
+}
+@media (prefers-reduced-motion:reduce){
+  #sidebar{transition:none}
+  .ios-ghost{display:none!important}
+}
+@media print{.ios-ghost,.spatial-trigger-ghost{display:none!important}}
+/* ═══════ R64-SPATIAL:END ═══════ */
 </style>
 </head>
 <body data-view="home">
@@ -3347,7 +3345,7 @@ doc.addEventListener('focusout',function(e){
   var el=hostOf(e);if(!el||contains(el,e.relatedTarget))return;
   hint(el,el.getAttribute(ATTR)||'transform-opacity');
 },true);
-var ANIM={viewIn:'transform-opacity',dropIn:'transform-opacity',aboutPopIn:'transform-opacity',lpRise:'transform-opacity',lpMenuIn:'transform-opacity',r21Press:'transform',r21Pop:'transform',r21Rip:'transform-opacity'};
+var ANIM={r21Press:'transform',r21Pop:'transform',r21Rip:'transform-opacity'};
 doc.addEventListener('animationstart',function(e){var k=ANIM[e.animationName];if(k)hint(e.target,k,900)},true);
 doc.addEventListener('animationend',function(e){if(ANIM[e.animationName])clear(e.target)},true);
 doc.addEventListener('animationcancel',function(e){if(ANIM[e.animationName])clear(e.target)},true);
@@ -4190,8 +4188,14 @@ app.addEventListener('error',function(e){
   var t=e.target; if(t&&t.tagName==='IMG'){var sh=t.closest('.img-shell'); if(sh)sh.classList.add('is-err');}
 },true);
 
-document.getElementById('burger').addEventListener('click',function(){document.body.classList.toggle('sb-open');});
-document.getElementById('mask').addEventListener('click',function(){document.body.classList.remove('sb-open');});
+document.getElementById('burger').addEventListener('click',function(){
+  if(window.__spatial&&window.__spatial.toggleDrawer)window.__spatial.toggleDrawer();
+  else document.body.classList.toggle('sb-open');
+});
+document.getElementById('mask').addEventListener('click',function(){
+  if(window.__spatial&&window.__spatial.closeDrawer)window.__spatial.closeDrawer();
+  else document.body.classList.remove('sb-open');
+});
 
 /* ── R52：i18n 取用口。回滚 = 删除本段（含末尾 __i18n.boot() 一行） ──
    i18nTutApply 就地改写 DATA 的页面/模块字段：下游（侧栏、面包屑、翻页、搜索、连续阅读、
@@ -4911,108 +4915,8 @@ try{
 })();
 </script>
 <!-- R26-UI:END -->
-<!-- R28-UI:BEGIN（R28 面板流体变换：开启自按钮 FLIP 长出，关闭经 .r28-ghost 残影壳缩回按钮。
-     零侵入 R21 状态机：仅 MutationObserver 监听 #lp-dl-menu 的 hidden 翻转，hidden 时机不被延迟。
-     依赖 MOTION 块内嵌 GSAP 3.13.0 core，缺失时整块旁路（回退 lpMenuIn 现状）。
-     回滚 = 删除本注释对之间内容 + 删除 CSS R28 层） -->
-<script>
-(function(){
-"use strict";
-try{
-  if(!window.gsap)return;
-  var doc=document,docEl=doc.documentElement,appEl=doc.getElementById('app');
-  var rmq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
-  function reduced(){return !!(rmq&&rmq.matches)}
-  function hint(el,kind,ttl){if(window.__gpuMotion)window.__gpuMotion.hint(el,kind,ttl)}
-  function clearHint(el){if(window.__gpuMotion)window.__gpuMotion.clear(el)}
-  var __r28=window.__r28={ver:'r28.0',cfg:{durOpen:.55,durClose:.32,openOp:.55,closeOp:.5,itemY:10,itemSt:.05},stats:{morphOpen:0,ghost:0}};
-  var menu=null,btn=null,openT=null,ho=null,ghostEl=null,rectRaf=0,clamped=false,lastRect=null,lastStyles=null;
-  function rad(el){return getComputedStyle(el).borderRadius}
-  function capture(){ /* 面板打开期间缓存几何与壳样式（滚动/resize 刷新），供残影壳在 hidden 翻转后使用 */
-    lastRect=null;
-    if(!menu||menu.hidden||!btn||reduced()||doc.hidden)return;
-    lastRect=menu.getBoundingClientRect();
-    var cs=getComputedStyle(menu);
-    lastStyles={bg:cs.backgroundColor,bc:cs.borderTopColor,bw:cs.borderTopWidth,br:cs.borderRadius,sh:cs.boxShadow,btnBr:rad(btn),menuBr:cs.borderRadius};
-  }
-  function scheduleRect(){
-    if(rectRaf||reduced()||doc.hidden||!menu||menu.hidden)return;
-    rectRaf=requestAnimationFrame(function(){rectRaf=0;if(!reduced()&&!doc.hidden&&menu&&!menu.hidden)capture()});
-  }
-  function snapEnd(){ /* 开启补间被打断（中途关闭/resize）时清残留；尊重 R21 clampMenu 的内联态 */
-    if(openT){openT.kill();openT=null}
-    gsap.killTweensOf(menu?menu.querySelectorAll('.lp-dl-item'):[]);
-    if(!menu)return;
-    clearHint(menu);
-    if(menu.style.transform!=='none')menu.style.transform='';
-    menu.style.opacity='';menu.style.borderRadius='';
-    capture();
-  }
-  function playOpen(){
-    if(!btn||!menu||reduced()||doc.hidden)return;
-    if(openT)openT.kill();
-    var b=btn.getBoundingClientRect(),r=menu.getBoundingClientRect(),c=__r28.cfg;
-    clamped=(menu.style.transform==='none'); /* clampMenu 钳制时写 left/right:0 + transform:none */
-    var boxL=clamped?r.left:r.left+r.width/2; /* 基态 translateX(-50%) 的布局盒左缘还原 */
-    var tx=b.left-boxL,ty=b.top-r.top;
-    lastRect=r;
-    __r28.stats.morphOpen++;
-    openT=gsap.fromTo(menu,
-      {xPercent:clamped?0:-50,x:clamped?tx:tx+r.width/2,y:ty,scaleX:b.width/r.width,scaleY:b.height/r.height,transformOrigin:'0 0',opacity:c.openOp,borderRadius:lastStyles?lastStyles.btnBr:rad(btn)},
-      {xPercent:clamped?0:-50,x:0,y:0,scaleX:1,scaleY:1,opacity:1,borderRadius:rad(menu),duration:c.durOpen,ease:'power4.out',
-       clearProps:clamped?'opacity,borderRadius':'transform,opacity,borderRadius',
-       onComplete:function(){openT=null;clearHint(menu);capture()}});
-    var items=menu.querySelectorAll('.lp-dl-item');
-    if(items.length)gsap.fromTo(items,{y:c.itemY,opacity:0},{y:0,opacity:1,duration:.3,delay:.08,stagger:c.itemSt,ease:'power2.out',clearProps:'transform,opacity'});
-  }
-  function playClose(){
-    if(reduced()||doc.hidden)return;
-    if(openT){snapEnd();return} /* 开启中途关闭：瞬收（现状行为），残影壳无连续起点 */
-    if(!lastRect||!lastRect.width||!lastStyles||!btn)return;
-    var b=btn.getBoundingClientRect(),c=__r28.cfg,g=doc.createElement('div');
-    g.className='r28-ghost';g.setAttribute('aria-hidden','true');
-    g.style.cssText='left:'+lastRect.left+'px;top:'+lastRect.top+'px;width:'+lastRect.width+'px;height:'+lastRect.height+'px;background:'+lastStyles.bg+';border:'+lastStyles.bw+' solid '+lastStyles.bc+';border-radius:'+lastStyles.br+';box-shadow:'+lastStyles.sh;
-    ghostEl=g;doc.body.appendChild(g);
-    __r28.stats.ghost++;
-    gsap.fromTo(g,{x:0,y:0,scaleX:1,scaleY:1,opacity:1,borderRadius:lastStyles.menuBr},
-      {x:b.left-lastRect.left,y:b.top-lastRect.top,scaleX:b.width/lastRect.width,scaleY:b.height/lastRect.height,opacity:c.closeOp,borderRadius:lastStyles.btnBr,
-       duration:c.durClose,ease:'power3.in',onComplete:function(){clearHint(g);if(g.parentNode)g.parentNode.removeChild(g);if(ghostEl===g)ghostEl=null}});
-  }
-  function settleMotion(){
-    if(rectRaf){cancelAnimationFrame(rectRaf);rectRaf=0}
-    if(openT){openT.kill();openT=null}
-    gsap.killTweensOf(menu?menu.querySelectorAll('.lp-dl-item'):[]);
-    if(menu){clearHint(menu);menu.style.transform='';menu.style.opacity='';menu.style.borderRadius=''}
-    if(ghostEl){gsap.killTweensOf(ghostEl);clearHint(ghostEl);if(ghostEl.parentNode)ghostEl.parentNode.removeChild(ghostEl);ghostEl=null}
-  }
-  function bindHidden(m){
-    if(ho){ho.disconnect();ho=null}
-    if(!m||!window.MutationObserver)return;
-    ho=new MutationObserver(function(){try{
-      if(doc.hidden)return;
-      if(m.hidden){if(!reduced())playClose()}
-      else if(!reduced())playOpen();
-    }catch(e){}});
-    ho.observe(m,{attributes:true,attributeFilter:['hidden']});
-  }
-  function rebind(){ /* 路由重渲后重抓元素并重挂监听（R21 find() 先例）；顺带清理残影壳 */
-    settleMotion();
-    menu=doc.getElementById('lp-dl-menu');btn=doc.getElementById('lp-dl-btn');
-    openT=null;
-    capture();bindHidden(menu);
-  }
-  rebind();
-  if(window.MutationObserver&&appEl)new MutationObserver(function(){try{rebind()}catch(e){}}).observe(appEl,{childList:true});
-  window.addEventListener('scroll',scheduleRect,{passive:true});
-  window.addEventListener('resize',function(){try{if(doc.hidden)return;if(openT)snapEnd();else scheduleRect()}catch(e){}},{passive:true});
-  function syncMotion(){if(reduced()||doc.hidden)settleMotion();else capture()}
-  try{if(rmq){if(rmq.addEventListener)rmq.addEventListener('change',syncMotion);else if(rmq.addListener)rmq.addListener(syncMotion)}}catch(e){}
-  doc.addEventListener('visibilitychange',syncMotion);
-  docEl.classList.add('r28-on');
-}catch(e){try{doc.documentElement.classList.remove('r28-on')}catch(_){}}
-})();
-</script>
-<!-- R28-UI:END -->
+<!-- R28-UI:RETIRED（20261215）资源下载下拉变形统一由 R64-SPATIAL-UI 接管：
+      打开自 #lp-dl-btn 矩形缩放，关闭经 .ios-ghost 残影壳缩回，含手势拖拽收起。 -->
 <!-- R29-UI:BEGIN（R29 面板液态玻璃：边缘高光随滚动位移（lg-x 变量）+ 面板下方内容亮度自适应（data-lg-tone，滞回 0.45/0.55）。
      克隆 R26-UI 机制换宿主 #lp-dl-menu；开启瞬间 R28 FLIP 中段几何非静止，先只更新 lg-x，0.55s 补间结束后（680ms）补采静止位 tone；
      回滚 = 删除本注释对之间内容） -->
@@ -5032,7 +4936,7 @@ try{
       var els=doc.elementsFromPoint(x,y);
       for(var i=0;i<els.length;i++){
         var el=els[i];
-        if(el===menu||menu.contains(el)||(el.classList&&el.classList.contains('r28-ghost')))continue;
+        if(el===menu||menu.contains(el)||(el.classList&&el.classList.contains('ios-ghost')))continue;
         var cs;
         try{cs=getComputedStyle(el)}catch(err){continue}
         var bc=cs.backgroundColor,c=chan(bc);
@@ -5242,141 +5146,8 @@ try{
 })();
 </script>
 <!-- R31A-UI:END -->
-<!-- R31B-UI:BEGIN（R31 关于板块 Fluid Morph：按钮 → 弹窗面板「尺寸 + 圆角」高阻尼流体形态变换。
-     宿主 ①「关于」QQ 图标 #about-qq-btn → #about-qq-panel（.about-pop，居中基态 translateX(-50%)，与 lp-dl-menu 同构）
-     宿主 ②「关于」微信图标 #about-wx-btn → .about-wx-dialog（#about-wx 仅作 hidden 宿主被观察；遮罩单独淡入）
-     零侵入 ABOUT-UI 状态机：仅 MutationObserver 监听宿主 hidden 翻转，hidden 时机零延迟；关闭经 .r31-ghost 残影壳缩回按钮。
-     复用 R28 的几何对位 / 残影壳 / rebind 范式（R28 未改动）；依赖 MOTION 块内嵌 GSAP，缺失时整块旁路（回退 aboutPopIn）。
-     回滚 = 删除本注释对之间内容 + 删除 CSS R31 层） -->
-<script>
-(function(){
-"use strict";
-try{
-  if(!window.gsap)return;
-  var doc=document,docEl=doc.documentElement,appEl=doc.getElementById('app');
-  var rmq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
-  function reduced(){return !!(rmq&&rmq.matches)}
-  function hint(el,kind,ttl){if(window.__gpuMotion)window.__gpuMotion.hint(el,kind,ttl)}
-  function clearHint(el){if(window.__gpuMotion)window.__gpuMotion.clear(el)}
-  var __r31=window.__r31=window.__r31||{ver:'r31.0',cfg:{},stats:{}};
-  __r31.ver='r31.0';
-  __r31.cfg.morph={durOpen:.52,durClose:.32,openOp:.55,closeOp:.5,easeOpen:'expo.out',easeClose:'power3.in',itemY:8,itemSt:.05};
-  __r31.stats.morphQq=0;__r31.stats.morphWx=0;__r31.stats.ghost=0;
-  var M=__r31.cfg.morph;
-  function rad(el){return el?getComputedStyle(el).borderRadius:'0px'}
-  function makeMorph(cfg){
-    var panel=null,target=null,btn=null,openT=null,ho=null,ghostEl=null,rectRaf=0,lastRect=null,lastStyles=null,clamped=false;
-    function getTarget(){return cfg.mode==='dialog'?(panel?panel.querySelector('.about-wx-dialog'):null):panel}
-    function capture(){
-      lastRect=null;
-      if(!panel||panel.hidden||!btn||reduced()||doc.hidden)return;
-      var t=getTarget();if(!t)return;
-      var r=t.getBoundingClientRect();if(!r.width||!r.height)return;
-      lastRect=r;
-      var cs=getComputedStyle(t);
-      lastStyles={bg:cs.backgroundColor,bc:cs.borderTopColor,bw:cs.borderTopWidth,br:cs.borderRadius,sh:cs.boxShadow,tBr:cs.borderRadius,bBr:rad(btn)};
-    }
-    function scheduleRect(){
-      if(rectRaf||reduced()||doc.hidden||!panel||panel.hidden)return;
-      rectRaf=requestAnimationFrame(function(){rectRaf=0;if(!reduced()&&!doc.hidden&&panel&&!panel.hidden)capture()});
-    }
-    function snapEnd(){
-      if(openT){openT.kill();openT=null}
-      var t=getTarget();
-      if(t){
-        gsap.killTweensOf(t);clearHint(t);
-        if(t.style.transform!=='none')t.style.transform='';t.style.opacity='';t.style.borderRadius='';
-        var its=cfg.items?t.querySelectorAll(cfg.items):null;
-        if(its&&its.length)gsap.killTweensOf(its);
-      }
-      if(cfg.mask){var mk=panel&&panel.querySelector(cfg.mask);if(mk){gsap.killTweensOf(mk);clearHint(mk);mk.style.opacity=''}}
-      capture();
-    }
-    function playOpen(){
-      if(!btn||!panel||reduced()||doc.hidden)return;
-      var t=getTarget();if(!t)return;
-      if(openT)openT.kill();
-      hint(t,'transform-opacity',900);
-      var b=btn.getBoundingClientRect(),r=t.getBoundingClientRect();
-      if(!r.width||!r.height)return;
-      lastRect=r;
-      var br0=rad(btn),br1=rad(t);
-      if(cfg.mode==='menu'){
-        clamped=(t.style.transform==='none');
-        var boxL=clamped?r.left:r.left+r.width/2;
-        var tx=b.left-boxL,ty=b.top-r.top;
-        openT=gsap.fromTo(t,
-          {xPercent:clamped?0:-50,x:clamped?tx:tx+r.width/2,y:ty,scaleX:b.width/r.width,scaleY:b.height/r.height,transformOrigin:'0 0',opacity:M.openOp,borderRadius:br0},
-          {xPercent:clamped?0:-50,x:0,y:0,scaleX:1,scaleY:1,opacity:1,borderRadius:br1,duration:M.durOpen,ease:M.easeOpen,
-           clearProps:clamped?'opacity,borderRadius':'transform,opacity,borderRadius',onComplete:function(){openT=null;clearHint(t);capture()}});
-      }else{
-        openT=gsap.fromTo(t,
-          {x:b.left-r.left,y:b.top-r.top,scaleX:b.width/r.width,scaleY:b.height/r.height,transformOrigin:'0 0',opacity:M.openOp,borderRadius:br0},
-          {x:0,y:0,scaleX:1,scaleY:1,opacity:1,borderRadius:br1,duration:M.durOpen,ease:M.easeOpen,
-           clearProps:'transform,opacity,borderRadius',onComplete:function(){openT=null;clearHint(t);capture()}});
-      }
-      var items=cfg.items?t.querySelectorAll(cfg.items):null;
-      if(items&&items.length){
-        for(var ii=0;ii<items.length;ii++)hint(items[ii],'transform-opacity',800);
-        gsap.fromTo(items,{y:M.itemY,opacity:0},{y:0,opacity:1,duration:.3,delay:.12,stagger:M.itemSt,ease:'power2.out',clearProps:'transform,opacity'});
-      }
-      if(cfg.mask){var mk=panel.querySelector(cfg.mask);if(mk){hint(mk,'opacity',600);gsap.fromTo(mk,{opacity:0},{opacity:1,duration:.3,ease:'power2.out',clearProps:'opacity'})}}
-      if(cfg.stat)__r31.stats[cfg.stat]++;
-    }
-    function playClose(){
-      if(reduced()||doc.hidden)return;
-      if(openT){snapEnd();return}
-      if(!lastRect||!lastRect.width||!lastStyles||!btn)return;
-      var b=btn.getBoundingClientRect(),g=doc.createElement('div');
-      g.className='r31-ghost';g.setAttribute('aria-hidden','true');
-      g.style.cssText='left:'+lastRect.left+'px;top:'+lastRect.top+'px;width:'+lastRect.width+'px;height:'+lastRect.height+'px;background:'+lastStyles.bg+';border:'+lastStyles.bw+' solid '+lastStyles.bc+';border-radius:'+lastStyles.br+';box-shadow:'+lastStyles.sh+';z-index:'+cfg.z;
-      ghostEl=g;doc.body.appendChild(g);
-      __r31.stats.ghost++;
-      gsap.fromTo(g,{x:0,y:0,scaleX:1,scaleY:1,opacity:1,borderRadius:lastStyles.tBr},
-        {x:b.left-lastRect.left,y:b.top-lastRect.top,scaleX:b.width/lastRect.width,scaleY:b.height/lastRect.height,opacity:M.closeOp,borderRadius:lastStyles.bBr,
-         duration:M.durClose,ease:M.easeClose,onComplete:function(){clearHint(g);if(g.parentNode)g.parentNode.removeChild(g);if(ghostEl===g)ghostEl=null}});
-    }
-    function settleMotion(){
-      if(rectRaf){cancelAnimationFrame(rectRaf);rectRaf=0}
-      snapEnd();
-      if(ghostEl){gsap.killTweensOf(ghostEl);clearHint(ghostEl);if(ghostEl.parentNode)ghostEl.parentNode.removeChild(ghostEl);ghostEl=null}
-    }
-    function bindHidden(){
-      if(ho){ho.disconnect();ho=null}
-      panel=cfg.panel();btn=cfg.btn();
-      if(!panel||!window.MutationObserver)return;
-      ho=new MutationObserver(function(){try{
-        if(doc.hidden)return;
-        if(panel.hidden){if(!reduced())playClose()}
-        else if(!reduced())playOpen();
-      }catch(e){}});
-      ho.observe(panel,{attributes:true,attributeFilter:['hidden']});
-    }
-    function rebind(){
-      settleMotion();
-      openT=null;bindHidden();capture();
-    }
-    rebind();
-    return {rebind:rebind,scheduleRect:scheduleRect,capture:capture,settle:settleMotion};
-  }
-  var mQq=makeMorph({mode:'menu',panel:function(){return doc.getElementById('about-qq-panel')},btn:function(){return doc.getElementById('about-qq-btn')},items:'.about-pop-item',stat:'morphQq',z:71});
-  var mWx=makeMorph({mode:'dialog',panel:function(){return doc.getElementById('about-wx')},btn:function(){return doc.getElementById('about-wx-btn')},mask:'.about-wx-mask',items:'.about-wx-img,.about-wx-cap',stat:'morphWx',z:91});
-  function rebindAll(){try{mQq.rebind();mWx.rebind()}catch(e){}}
-  if(window.MutationObserver&&appEl)new MutationObserver(function(){rebindAll()}).observe(appEl,{childList:true});
-  window.addEventListener('scroll',function(){if(doc.hidden)return;try{mQq.scheduleRect();mWx.scheduleRect()}catch(e){}},{passive:true});
-  window.addEventListener('resize',function(){if(doc.hidden)return;try{mQq.scheduleRect();mWx.scheduleRect()}catch(e){}},{passive:true});
-  function syncMotion(){
-    if(reduced()||doc.hidden){try{mQq.settle();mWx.settle()}catch(e){}}
-    else{try{mQq.capture();mWx.capture()}catch(e){}}
-  }
-  try{if(rmq){if(rmq.addEventListener)rmq.addEventListener('change',syncMotion);else if(rmq.addListener)rmq.addListener(syncMotion)}}catch(e){}
-  doc.addEventListener('visibilitychange',syncMotion);
-  docEl.classList.add('r31-on');
-  __r31.morphRebind=rebindAll;
-}catch(e){try{doc.documentElement.classList.remove('r31-on')}catch(_){}}
-})();
-</script>
-<!-- R31B-UI:END -->
+<!-- R31B-UI:RETIRED（20261215）关于面板（QQ 列表 / 微信二维码）的变形统一由 R64-SPATIAL-UI 接管：
+      打开自 #about-qq-btn / #about-wx-btn 矩形缩放，关闭经 .ios-ghost 缩回原按钮，含手势拖拽收起。 -->
 <!-- R36-UI:BEGIN（R36 landing 配色主题切换：四个色点写入 .lp-root 的 lp-theme-* 类并记忆于
      localStorage.nikki_lp_theme（新键，不触碰 nikki_theme/nikki_role）；仅视觉类切换、零业务逻辑；
      整体 try/catch，无 nav/无存储时静默回落模板默认 slim。回滚 = 删除本注释对之间内容
@@ -6052,6 +5823,576 @@ try{
 })();
 </script>
 <!-- R45-UI:END -->
+<!-- R64-SPATIAL-UI:BEGIN（iOS 空间一致性动效引擎 · 20261215）
+     统一接管四类过渡，全部以触发元素矩形为锚点，零改各状态机（只观察 hidden/class 翻转）：
+       ① 顶栏浮层：#look-menu（视觉风格）、#lang-menu（语言）、#lp-dl-menu（下载）、
+          #about-qq-panel、#about-wx（微信二维码）、#lp-nav .lp-thdots（窄屏配色）
+       ② 页面跳转：点击站内 #/ 链接后，新视图以该链接矩形为中心缩放展开；浏览器前进/后退无触发源时
+          按历史方向做边缘滑入（iOS push/pop），首屏不播放
+       ③ 移动端抽屉：#sidebar 自左缘滑出、#mask 同步淡入，支持横向拖拽跟随收起
+       ④ 主题按钮：#themebtn/.lp-themebtn 新旧图标在按钮原位交叉缩放
+     时长 340ms 打开 / 320ms 关闭，曲线 ease-out-cubic（cubic-bezier(.215,.61,.355,1)）。
+     几何：以元素自身 transform-origin（默认中心）为基准，起始矩阵 T·S·B（B 为元素既有 transform），
+     保证带 translateX(-50%) 基态的下拉面板也能精确对齐触发矩形，零位置偏移。
+     手势：位移+缩放+透明度实时跟随，松手按位移 88px 或速度 0.6px/ms 判定，达标逆向收起
+     （残影壳从当前可见矩形缩回触发元素），未达标 260ms 回弹。
+     prefers-reduced-motion 下全部瞬时切换。
+     回滚 = 删除本注释对之间内容 + 删除 CSS R64-SPATIAL 层 + 还原 R28-UI/R31B-UI（见上方 RETIRED 标记）。 -->
+<script>
+(function(){
+"use strict";
+try{
+  var doc=document,win=window;
+  if(!doc||!win||!win.requestAnimationFrame)return;
+  var OPEN=340,CLOSE=320,BACK=260,EASE='cubic-bezier(.215,.61,.355,1)',SWIPE=88,VEL=.6;
+  var rmq=win.matchMedia?win.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  function reduced(){return !!(rmq&&rmq.matches);}
+  function anim(el,keys,opt){
+    if(!el||reduced()||!el.animate)return null;
+    try{return el.animate(keys,opt);}catch(e){return null;}
+  }
+  function rectOf(el){
+    if(!el)return null;
+    var r;
+    try{r=el.getBoundingClientRect();}catch(e){return null;}
+    return (r&&r.width>1&&r.height>1)?r:null;
+  }
+  function px(v){return (Math.round(v*100)/100)+'px';}
+  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+  function hint(el,k,t){if(win.__gpuMotion)win.__gpuMotion.hint(el,k,t);}
+  function clearHint(el){if(win.__gpuMotion)win.__gpuMotion.clear(el);}
+  function radiusOf(el){try{var v=win.getComputedStyle(el).borderTopLeftRadius;return v||'14px';}catch(e){return '14px';}}
+  function styleOf(el){
+    var cs=win.getComputedStyle(el);
+    return {bg:cs.backgroundColor,bc:cs.borderTopColor,bw:cs.borderTopWidth,br:cs.borderTopLeftRadius,sh:cs.boxShadow==='none'?'0 0 0 rgba(0,0,0,0)':cs.boxShadow,bk:(cs.backdropFilter&&cs.backdropFilter!=='none')?cs.backdropFilter:''};
+  }
+  function matrixOf(str){
+    if(!win.DOMMatrix)return null;
+    try{return new DOMMatrix((!str||str==='none')?'':str);}catch(e){
+      try{return new DOMMatrix();}catch(e2){return null;}
+    }
+  }
+  function baseString(el){
+    var v='';
+    try{v=win.getComputedStyle(el).transform||'none';}catch(e){}
+    return (!v||v==='none')?'matrix(1, 0, 0, 1, 0, 0)':v;
+  }
+  function escClose(){
+    var ev;
+    try{ev=new KeyboardEvent('keydown',{key:'Escape',bubbles:true});}
+    catch(e){try{ev=doc.createEvent('Event');ev.initEvent('keydown',true,true);ev.key='Escape';}catch(e2){return;}}
+    try{doc.dispatchEvent(ev);}catch(e3){}
+  }
+  function suppressClick(){
+    var h=function(e){try{e.stopPropagation();e.preventDefault();}catch(x){}doc.removeEventListener('click',h,true);};
+    doc.addEventListener('click',h,true);
+    win.setTimeout(function(){doc.removeEventListener('click',h,true);},420);
+  }
+  var stats={open:0,close:0,gesture:0,route:0,theme:0};
+
+  /* ── 锚点缩放：打开（触发矩形 → 目标完整尺寸） ──
+     用矩阵 T·S·B 而非单个 translate/scale：带基态 transform 的面板（如 translateX(-50%)）也能精确对位 */
+  function zoomOpen(target,trigger){
+    var tr=rectOf(trigger),pr=rectOf(target);
+    if(!tr||!pr)return false;
+    var bw=baseString(target),bm=matrixOf(bw);
+    var bx=bm?bm.m41:0,by=bm?bm.m42:0;
+    var c0x=pr.left-bx+pr.width/2,c0y=pr.top-by+pr.height/2;
+    var tcx=tr.left+tr.width/2,tcy=tr.top+tr.height/2;
+    var sx=clamp(tr.width/pr.width,.04,1),sy=clamp(tr.height/pr.height,.04,1);
+    var from=bw,m=win.DOMMatrix?new DOMMatrix():null;
+    if(m&&bm){
+      m=m.translate(tcx-c0x-sx*bx,tcy-c0y-sy*by).scale(sx,sy).multiply(bm);
+      from=m.toString();
+    }
+    hint(target,'transform-opacity',OPEN+140);
+    var a=anim(target,[
+      {transform:from,opacity:.35,borderRadius:radiusOf(trigger)},
+      {transform:bw,opacity:1,borderRadius:radiusOf(target)}
+    ],{duration:OPEN,easing:EASE,fill:'both'});
+    stats.open++;
+    if(a&&a.addEventListener){
+      a.addEventListener('finish',function(){clearHint(target);try{a.cancel();}catch(e){}});
+      a.addEventListener('cancel',function(){clearHint(target);});
+    }
+    return a;
+  }
+
+  /* ── 锚点缩放：关闭（当前可见矩形 → 触发矩形，残影壳承载，hidden 翻转零延迟） ── */
+  function zoomClose(from,styles,trigger,triggerRadius){
+    if(reduced()||!from)return;
+    var tr=rectOf(trigger);
+    if(!tr)return;
+    var g=doc.createElement('div');
+    g.className='ios-ghost';g.setAttribute('aria-hidden','true');
+    g.style.cssText='left:'+px(from.left)+';top:'+px(from.top)+';width:'+px(from.width)+';height:'+px(from.height)
+      +';background:'+styles.bg+';border:'+styles.bw+' solid '+styles.bc+';border-radius:'+styles.br+';box-shadow:'+styles.sh;
+    if(styles.bk){g.style.backdropFilter=styles.bk;g.style.webkitBackdropFilter=styles.bk;}
+    doc.body.appendChild(g);
+    hint(g,'transform-opacity',CLOSE+120);
+    var sx=tr.width/from.width,sy=tr.height/from.height;
+    var a=anim(g,[
+      {transform:'translate(0px,0px) scale(1,1)',opacity:1,borderRadius:styles.br},
+      {transform:'translate('+px(tr.left-from.left)+','+px(tr.top-from.top)+') scale('+sx+','+sy+')',opacity:.28,borderRadius:triggerRadius||'999px'}
+    ],{duration:CLOSE,easing:EASE,fill:'both'});
+    stats.close++;
+    var done=function(){clearHint(g);if(g.parentNode)g.parentNode.removeChild(g);};
+    if(a&&a.addEventListener){a.addEventListener('finish',done);a.addEventListener('cancel',done);}
+    else done();
+  }
+
+  /* ── 浮层注册：观察 hidden / class 翻转，不改各状态机 ── */
+  var panels=[];
+  function q(sel){try{return doc.querySelector(sel);}catch(e){return null;}}
+  function isOpenNow(cfg,p){
+    if(cfg.isOpen)return !!cfg.isOpen(p);
+    return !p.hidden;
+  }
+  function targetOf(cfg){return cfg.target?cfg.p.querySelector(cfg.target):cfg.p;}
+  function resetPanel(cfg,t){
+    if(!t)return;
+    t.style.transform=(cfg&&cfg.baseInline!=null)?cfg.baseInline:'';
+    t.style.opacity='';
+    t.classList.remove('spatial-dragging');
+  }
+  function onPanelOpen(cfg){
+    var t=targetOf(cfg);
+    if(!t)return;
+    var trg=cfg.trigger()||cfg.triggerEl||null;
+    cfg.triggerEl=trg||null;
+    var pr=rectOf(t);
+    if(!pr)return;
+    cfg.rect=pr;
+    cfg.styles=styleOf(t);
+    cfg.targetEl=t;
+    cfg.triggerRadius=trg?radiusOf(trg):'999px';
+    cfg.baseInline=t.style.transform||'';
+    cfg.base=baseString(t);
+    cfg.dragging=false;
+    attachDrag(cfg,t);
+    if(cfg.anim){try{cfg.anim.cancel();}catch(e){}cfg.anim=null;}
+    cfg.anim=zoomOpen(t,trg);
+    if(cfg.mask){
+      var m=cfg.p.querySelector(cfg.mask);
+      if(m){var a=anim(m,[{opacity:0},{opacity:1}],{duration:OPEN,easing:EASE,fill:'both'});
+        if(a&&a.addEventListener)a.addEventListener('finish',function(){try{a.cancel();}catch(e){}});}
+    }
+  }
+  function onPanelClose(cfg){
+    var t=cfg.targetEl;
+    if(!t)return;
+    var r=cfg.pending||rectOf(t)||cfg.rect;
+    var st=cfg.styles||styleOf(t);
+    var trg=cfg.triggerEl;
+    cfg.pending=null;
+    cfg.dragging=false;
+    if(cfg.anim){try{cfg.anim.cancel();}catch(e){}cfg.anim=null;}
+    resetPanel(cfg,t);
+    if(r)zoomClose(r,st,trg,cfg.triggerRadius);
+    cfg.targetEl=null;
+    if(cfg.dragEl)cfg.dragEl.classList.remove('spatial-drag');
+  }
+  function bindPanel(cfg){
+    var p=cfg.panel();
+    if(!p)return;
+    if(cfg.p===p&&cfg.obs)return;
+    if(cfg.obs)cfg.obs.disconnect();
+    cfg.p=p;
+    cfg.was=isOpenNow(cfg,p);
+    cfg.obs=new MutationObserver(function(){
+      try{
+        var now=isOpenNow(cfg,cfg.p);
+        if(now===cfg.was)return;
+        cfg.was=now;
+        if(now)onPanelOpen(cfg);else onPanelClose(cfg);
+      }catch(e){}
+    });
+    cfg.obs.observe(p,{attributes:true,attributeFilter:['hidden','class']});
+  }
+  function refreshPanels(){
+    for(var i=0;i<panels.length;i++){
+      var c=panels[i];
+      if(!c.targetEl||c.dragging)continue;
+      if(c.anim&&c.anim.playState==='running')continue;
+      var r=rectOf(c.targetEl);
+      if(r&&!c.pending){c.rect=r;c.styles=styleOf(c.targetEl);c.base=baseString(c.targetEl);}
+      var t=c.trigger();
+      if(t)c.triggerEl=t;
+    }
+  }
+
+  /* ── 手势：位移 + 缩放 + 透明度实时跟随；松手回弹或逆向收起 ── */
+  function attachDrag(cfg,t){
+    if(cfg.dragEl===t)return;
+    if(cfg.dragEl&&cfg.detach)cfg.detach();
+    cfg.dragEl=t;
+    t.classList.add('spatial-drag');
+    var st=null;
+    function down(e){
+      if(reduced())return;
+      if(e.button!==undefined&&e.button!==0)return;
+      if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;
+      st={id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now(),active:false,lx:e.clientX,ly:e.clientY,lt:Date.now()};
+    }
+    function move(e){
+      if(!st||(e.pointerId!==undefined&&e.pointerId!==st.id))return;
+      var dx=e.clientX-st.x,dy=e.clientY-st.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(!st.active){
+        if(d<8)return;
+        st.active=true;
+        cfg.dragging=true;
+        stats.gesture++;
+        t.classList.add('spatial-dragging');
+        try{t.setPointerCapture(st.id);}catch(err){}
+      }
+      var pr=cfg.rect||rectOf(t),tr=cfg.triggerEl?rectOf(cfg.triggerEl):null;
+      if(!pr)return;
+      var p=clamp(d/170,0,1);
+      var sx=tr?clamp(tr.width/pr.width,.06,1):1,sy=tr?clamp(tr.height/pr.height,.06,1):1;
+      var bx=0,by=0,bm=matrixOf(cfg.base||'none');
+      if(bm){bx=bm.m41;by=bm.m42;}
+      var cx=pr.left-bx+pr.width/2,cy=pr.top-by+pr.height/2;
+      var ax=1-(1-sx)*p,ay=1-(1-sy)*p;
+      if(win.DOMMatrix&&bm){
+        var m=new DOMMatrix().translate(dx-(ax-1)*bx,dy-(ay-1)*by).scale(ax,ay).multiply(bm);
+        t.style.transform=m.toString();
+      }
+      t.style.opacity=String(1-.6*p);
+      st.dx=dx;st.dy=dy;st.d=d;st.lt=Date.now();
+      if(e.cancelable)try{e.preventDefault();}catch(err){}
+    }
+    function back(){
+      var a=anim(t,[
+        {transform:baseString(t),opacity:t.style.opacity||'1'},
+        {transform:cfg.base||'matrix(1, 0, 0, 1, 0, 0)',opacity:'1'}
+      ],{duration:BACK,easing:EASE,fill:'both'});
+      var done=function(){clearHint(t);resetPanel(cfg,t);cfg.dragging=false;};
+      if(a&&a.addEventListener){a.addEventListener('finish',done);a.addEventListener('cancel',done);}
+      else done();
+    }
+    function up(e){
+      if(!st||(e.pointerId!==undefined&&e.pointerId!==st.id))return;
+      var active=st.active,d=st.d||0,dt=Math.max(1,(st.lt||Date.now())-(st.t||Date.now()));
+      st=null;
+      t.classList.remove('spatial-dragging');
+      try{if(t.hasPointerCapture&&t.hasPointerCapture(e.pointerId))t.releasePointerCapture(e.pointerId);}catch(err){}
+      if(!active)return;
+      suppressClick();
+      var vel=d/dt;
+      if(d>SWIPE||vel>VEL){
+        cfg.pending=rectOf(t); /* hidden 翻转后元素已 display:none，必须先存可见矩形 */
+        cfg.close?cfg.close():escClose();
+      }else{
+        back();
+      }
+    }
+    function cancel(e){
+      if(!st)return;
+      var was=st.active;st=null;
+      t.classList.remove('spatial-dragging');
+      if(!was)return;
+      back();
+    }
+    t.addEventListener('pointerdown',down);
+    t.addEventListener('pointermove',move);
+    t.addEventListener('pointerup',up);
+    t.addEventListener('pointercancel',cancel);
+    cfg.detach=function(){
+      t.removeEventListener('pointerdown',down);
+      t.removeEventListener('pointermove',move);
+      t.removeEventListener('pointerup',up);
+      t.removeEventListener('pointercancel',cancel);
+      t.classList.remove('spatial-drag','spatial-dragging');
+      resetPanel(cfg,t);
+    };
+  }
+
+  /* ── 注册全部浮层（触发器在打开时解析；未挂载时静默跳过） ── */
+  var lastLangTrigger=null;
+  doc.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('.lang-btn'):null;
+    if(b)lastLangTrigger=b;
+  },true);
+  panels.push({id:'look-menu',panel:function(){return doc.getElementById('look-menu');},trigger:function(){return q('.look-btn[aria-expanded="true"]');}});
+  panels.push({id:'lang-menu',panel:function(){return doc.getElementById('lang-menu');},trigger:function(){return q('.lang-btn[aria-expanded="true"]')||lastLangTrigger;}});
+  panels.push({id:'lp-dl-menu',panel:function(){return doc.getElementById('lp-dl-menu');},trigger:function(){return doc.getElementById('lp-dl-btn');}});
+  panels.push({id:'about-qq-panel',panel:function(){return doc.getElementById('about-qq-panel');},trigger:function(){return doc.getElementById('about-qq-btn');}});
+  panels.push({id:'about-wx',panel:function(){return doc.getElementById('about-wx');},target:'.about-wx-dialog',mask:'.about-wx-mask',trigger:function(){return doc.getElementById('about-wx-btn');}});
+  panels.push({id:'lp-thdots',panel:function(){return q('#lp-nav .lp-thdots');},trigger:function(){return q('#lp-nav .lp-thdots-toggle');},isOpen:function(p){return p.classList.contains('is-open');}});
+  panels.forEach(bindPanel);
+  if(win.MutationObserver){
+    var appEl=doc.getElementById('app');
+    if(appEl)new MutationObserver(function(){try{panels.forEach(bindPanel);}catch(e){}}).observe(appEl,{childList:true,subtree:true});
+    /* #look-menu 由 R38 在 DOMContentLoaded 挂到 body，需监听 body 才能完成绑定 */
+    new MutationObserver(function(){try{panels.forEach(bindPanel);}catch(e){}}).observe(doc.body,{childList:true});
+  }
+  win.addEventListener('scroll',refreshPanels,{passive:true});
+  win.addEventListener('resize',refreshPanels,{passive:true});
+  if(rmq){try{if(rmq.addEventListener)rmq.addEventListener('change',refreshPanels);else if(rmq.addListener)rmq.addListener(refreshPanels);}catch(e){}}
+
+  /* ── 页面跳转：点击站内 #/ 链接时记录触发矩形，渲染后由该锚点缩放展开 ── */
+  var navAnchor=null;
+  doc.addEventListener('click',function(e){
+    var t=e.target&&e.target.closest?e.target.closest('a[href^="#/"]'):null;
+    if(!t)return;
+    /* 路由渲染会 scrollTo(0,0)：临时取消 html 平滑滚动，避免「回顶滚动」与缩放并行造成锚点漂移 */
+    try{
+      var rootEl=doc.documentElement;
+      rootEl.style.scrollBehavior='auto';
+      win.setTimeout(function(){rootEl.style.scrollBehavior='';},OPEN+160);
+    }catch(err){}
+    var r=rectOf(t);
+    /* 存文档坐标：渲染后 scrollTo(0,0) 会改变视口原点，用文档坐标换算可消除纵向偏移 */
+    if(r)navAnchor={rect:{left:r.left+(win.scrollX||0),top:r.top+(win.scrollY||0),width:r.width,height:r.height},at:Date.now()};
+  },true);
+  function pathOf(h){
+    var p=String(h||'#/').replace(/^#/,'');
+    var i=p.indexOf('@');
+    if(i>=0)p=p.slice(0,i);
+    return p||'/';
+  }
+  function depthOf(p){return p==='/'?0:p.split('/').filter(Boolean).length;}
+  /* 布局坐标（offsetTop/Left 链）：不受渲染瞬间的过渡/变换影响，用作锚点基准更稳 */
+  function docPos(el){
+    var x=0,y=0,n=el;
+    while(n){x+=n.offsetLeft||0;y+=n.offsetTop||0;n=n.offsetParent;}
+    return {x:x,y:y};
+  }
+  function routeHost(){
+    var app=doc.getElementById('app');
+    if(!app)return null;
+    for(var i=0;i<app.children.length;i++){
+      var c=app.children[i];
+      if(!c||c.nodeType!==1)continue;
+      var cn=typeof c.className==='string'?c.className:'';
+      if(cn.indexOf('skel')>-1)continue;
+      return c;
+    }
+    return null;
+  }
+  function routeIn(fromRect,depth,prevDepth){
+    if(reduced())return;
+    var host=routeHost();
+    if(!host)return;
+    if(doc.body.getAttribute('data-view')==='loading')return;
+    var R=rectOf(host);
+    if(!R)return;
+    hint(host,'transform-opacity',OPEN+140);
+    var a;
+    if(fromRect&&fromRect.width>1){
+      var vw=win.innerWidth||R.width;
+      var sc=clamp(fromRect.width/Math.min(R.width,vw),.3,.92);
+      /* 触发源可能位于内容盒之外（如左侧栏链接）：不裁剪 origin，让该点严格保持静止。
+         fromRect 为文档坐标，host 同步取 offset 链文档坐标，滚动/重排都不会引入偏移。 */
+      var hp=docPos(host);
+      var ox=fromRect.left+fromRect.width/2-hp.x;
+      var oy=fromRect.top+fromRect.height/2-hp.y;
+      host.style.transformOrigin=px(ox)+' '+px(oy);
+      a=anim(host,[{transform:'scale('+sc+')',opacity:.4},{transform:'scale(1)',opacity:1}],{duration:OPEN,easing:EASE,fill:'both'});
+    }else{
+      var dir=depth<prevDepth?-1:1;
+      a=anim(host,[{transform:'translateX('+px(dir*26)+')',opacity:.55},{transform:'translateX(0px)',opacity:1}],{duration:OPEN,easing:EASE,fill:'both'});
+    }
+    stats.route++;
+    var done=function(){clearHint(host);host.style.transformOrigin='';try{if(a)a.cancel();}catch(e){}};
+    if(a&&a.addEventListener){a.addEventListener('finish',done);a.addEventListener('cancel',done);}
+    else done();
+  }
+  var lastPath=pathOf(location.hash),lastDepth=depthOf(lastPath);
+  win.addEventListener('hashchange',function(){
+    var p=pathOf(location.hash);
+    if(p===lastPath)return;
+    var prev=lastDepth;
+    lastPath=p;lastDepth=depthOf(p);
+    var a=navAnchor;navAnchor=null;
+    var use=(a&&Date.now()-a.at<1500)?a.rect:null;
+    var d=lastDepth;
+    win.requestAnimationFrame(function(){routeIn(use,d,prev);});
+  });
+  /* 切语后整页重渲：同样从语言按钮锚点展开，避免内容凭空替换 */
+  doc.addEventListener('i18n:change',function(){
+    var b=lastLangTrigger;
+    if(!b)return;
+    var r=rectOf(b);
+    if(!r)return;
+    var box={left:r.left+(win.scrollX||0),top:r.top+(win.scrollY||0),width:r.width,height:r.height};
+    win.requestAnimationFrame(function(){routeIn(box,0,0);});
+  });
+
+  /* ── 移动端抽屉：左缘滑出 / 横向拖拽跟随收起 ── */
+  function isNarrow(){return win.matchMedia?win.matchMedia('(max-width:960px)').matches:(win.innerWidth||0)<=960;}
+  function isRTL(){return doc.documentElement.getAttribute('dir')==='rtl';}
+  function drawerEl(){return doc.getElementById('sidebar');}
+  function maskEl(){return doc.getElementById('mask');}
+  var drawerClosing=false,drawerAnim=null;
+  function openDrawer(){
+    var sb=drawerEl();
+    if(!sb)return;
+    /* 关闭动画未走完时再次点击：视为重新打开，取消关闭而不是吞掉这次点击 */
+    if(doc.body.classList.contains('sb-open')&&!drawerClosing)return;
+    drawerClosing=false;
+    if(drawerAnim){var da=drawerAnim;drawerAnim=null;try{da.cancel();}catch(e){}}
+    sb.style.transition='';sb.style.transform='';
+    doc.body.classList.add('sb-open');
+    var m=maskEl();
+    if(!reduced()&&m){
+      m.style.display='block';m.style.opacity='0';
+      var a=anim(m,[{opacity:0},{opacity:1}],{duration:OPEN,easing:EASE,fill:'both'});
+      if(a&&a.addEventListener)a.addEventListener('finish',function(){try{a.cancel();}catch(e){}m.style.opacity='';});
+    }
+    if(!sb.__spDragAttached)attachDrawerDrag(sb);
+  }
+  function closeDrawer(){
+    var sb=drawerEl();
+    if(!sb||!doc.body.classList.contains('sb-open')||drawerClosing)return;
+    drawerClosing=true;
+    var rtl=isRTL(),w=sb.offsetWidth||1;
+    var m=maskEl();
+    if(reduced()||!sb.animate){
+      doc.body.classList.remove('sb-open');drawerClosing=false;
+      if(m){m.style.display='';m.style.opacity='';m.style.pointerEvents='';}
+      sb.style.transition='';sb.style.transform='';sb.__spP=null;
+      return;
+    }
+    var from=(sb.__spP!=null)?(rtl?sb.__spP*100:-sb.__spP*100):0;
+    sb.style.transition='none';
+    var a=anim(sb,[{transform:'translateX('+px(from*w/100)+')'},{transform:'translateX('+px(rtl?w*1.05:-w*1.05)+')'}],{duration:CLOSE,easing:EASE,fill:'both'});
+    drawerAnim=a;
+    if(m){
+      var op=1;
+      try{op=parseFloat(win.getComputedStyle(m).opacity);}catch(e){}
+      if(isNaN(op))op=1;
+      m.style.display='block';
+      /* 淡出期间不再拦截点击：允许立刻点汉堡重新打开 */
+      m.style.pointerEvents='none';
+      anim(m,[{opacity:op},{opacity:0}],{duration:CLOSE,easing:EASE,fill:'both'});
+    }
+    var fin=function(){
+      if(!drawerClosing)return;
+      doc.body.classList.remove('sb-open');
+      sb.style.transition='';sb.__spP=null;
+      try{if(a)a.cancel();}catch(e){}
+      sb.style.transform='';
+      if(m){m.style.opacity='';m.style.display='';m.style.pointerEvents='';}
+      drawerClosing=false;drawerAnim=null;
+      clearHint(sb);
+    };
+    if(a&&a.addEventListener){a.addEventListener('finish',fin);a.addEventListener('cancel',fin);}
+    else fin();
+  }
+  function toggleDrawer(){
+    if(doc.body.classList.contains('sb-open')&&!drawerClosing)closeDrawer();else openDrawer();
+  }
+  function attachDrawerDrag(sb){
+    var st=null;
+    sb.__spDragAttached=true;
+    sb.addEventListener('pointerdown',function(e){
+      if(reduced()||!isNarrow()||!doc.body.classList.contains('sb-open'))return;
+      if(e.button!==undefined&&e.button!==0)return;
+      if(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))return;
+      st={x:e.clientX,y:e.clientY,active:false};
+    });
+    sb.addEventListener('pointermove',function(e){
+      if(!st)return;
+      var rtl=isRTL(),dx=e.clientX-st.x,out=rtl?dx:-dx;
+      if(!st.active){
+        if(out<6)return;
+        st.active=true;stats.gesture++;
+        try{sb.setPointerCapture(e.pointerId);}catch(err){}
+        sb.style.transition='none';
+      }
+      var w=sb.offsetWidth||1,p=clamp(out/w,0,1);
+      sb.__spP=p;
+      sb.style.transform='translateX('+px(rtl?p*w:-p*w)+')';
+      var m=maskEl();if(m)m.style.opacity=String(1-.75*p);
+      if(e.cancelable)try{e.preventDefault();}catch(err){}
+    });
+    function end(e){
+      if(!st)return;
+      var active=st.active;st=null;
+      try{if(sb.hasPointerCapture&&sb.hasPointerCapture(e.pointerId))sb.releasePointerCapture(e.pointerId);}catch(err){}
+      if(!active)return;
+      var p=sb.__spP||0;
+      if(p>.3)closeDrawer();
+      else{
+        sb.style.transition='';
+        var rtl=isRTL(),w=sb.offsetWidth||1;
+        var a=anim(sb,[{transform:'translateX('+px(rtl?p*w:-p*w)+')'},{transform:'translateX(0px)'}],{duration:BACK,easing:EASE,fill:'both'});
+        var done=function(){
+          sb.__spP=null;sb.style.transform='';sb.style.transition='';clearHint(sb);
+          var m=maskEl();if(m)m.style.opacity='';
+          try{if(a)a.cancel();}catch(err){}
+        };
+        if(a&&a.addEventListener){a.addEventListener('finish',done);a.addEventListener('cancel',done);}
+        else done();
+      }
+    }
+    sb.addEventListener('pointerup',end);
+    sb.addEventListener('pointercancel',end);
+  }
+
+  /* ── 主题按钮：新旧图标在原位交叉缩放（触发点即按钮自身） ── */
+  function bindTheme(btn){
+    if(!btn||btn.__spTheme)return;
+    btn.__spTheme=1;
+    btn.addEventListener('pointerdown',function(){
+      var gg=btn.querySelector('.spatial-trigger-ghost');
+      if(gg&&gg.parentNode)gg.parentNode.removeChild(gg);
+      btn.__spPrev=btn.textContent;
+    },true);
+    btn.addEventListener('click',function(){
+      var prev=btn.__spPrev,next=btn.textContent;
+      btn.__spPrev=null;
+      if(reduced()||!prev||prev===next)return;
+      stats.theme++;
+      var g=doc.createElement('span');
+      g.className='spatial-trigger-ghost';g.setAttribute('aria-hidden','true');g.textContent=prev;
+      btn.appendChild(g);
+      hint(g,'transform-opacity',CLOSE+120);
+      var ga=anim(g,[{scale:'1',opacity:1},{scale:'.3',opacity:0}],{duration:CLOSE,easing:EASE,fill:'both'});
+      var done=function(){clearHint(g);if(g.parentNode)g.parentNode.removeChild(g);};
+      if(ga&&ga.addEventListener){ga.addEventListener('finish',done);ga.addEventListener('cancel',done);}
+      else done();
+      anim(btn,[{scale:'.84'},{scale:'1'}],{duration:OPEN,easing:EASE});
+    });
+  }
+  function bindAllTheme(){
+    var list=doc.querySelectorAll('#themebtn,.lp-themebtn');
+    for(var i=0;i<list.length;i++)bindTheme(list[i]);
+  }
+  bindAllTheme();
+  /* 配色色点：点击反馈同样锚定在色点自身 */
+  doc.addEventListener('click',function(e){
+    var d=e.target&&e.target.closest?e.target.closest('#lp-nav .lp-thdot'):null;
+    if(!d||reduced())return;
+    anim(d,[{scale:'1'},{scale:'1.22'},{scale:'1'}],{duration:OPEN,easing:EASE});
+  },true);
+
+  /* 键盘关闭（Escape）时同步释放拖拽内联态，避免下次打开残留位移 */
+  doc.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'&&e.key!=='Esc')return;
+    for(var i=0;i<panels.length;i++){
+      var c=panels[i];
+      if(c.targetEl)resetPanel(c,c.targetEl);
+      c.dragging=false;
+    }
+  },true);
+
+  win.__spatial={
+    ver:'r64.0',
+    cfg:{open:OPEN,close:CLOSE,back:BACK,ease:EASE,swipe:SWIPE,velocity:VEL},
+    stats:stats,
+    openDrawer:openDrawer,
+    closeDrawer:closeDrawer,
+    toggleDrawer:toggleDrawer,
+    reduced:reduced,
+    refresh:refreshPanels
+  };
+}catch(e){}
+})();
+</script>
+<!-- R64-SPATIAL-UI:END -->
+
 <!-- 百度统计（站点访问统计；唯一获准的外部脚本，离线或被拦截时静默失败，不影响任何功能） -->
 <script>
 var _hmt = _hmt || [];
