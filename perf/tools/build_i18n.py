@@ -205,10 +205,14 @@ def cmd_check() -> int:
         for k in sorted(set(dups)):
             fail.append("ui.%s.json 重复键 %s（同名键会被静默覆盖）" % (lang, k))
         got = set(pack)
-        miss = mkt - got
+        # en 是工作区侧的唯一译文来源（fr/es/ru/ar 经 fallbackLng 回落英文），
+        # 因此 MKT + BI + TN 复数键都必须齐；其它语种只要求 MKT。
+        need = mkt | (bi | plural if lang == "en" else set())
+        miss = need - got
         extra = got - mkt - (bi if lang == "en" else set()) - (plural if lang == "en" else set())
         if miss:
-            fail.append("ui.%s.json 缺 MKT 键 %d 个，如 %s" % (lang, len(miss), sorted(miss)[:3]))
+            fail.append("ui.%s.json 缺 %d 键（%s），如 %s" % (
+                lang, len(miss), "MKT+BI+复数" if lang == "en" else "MKT", sorted(miss)[:3]))
         if extra:
             fail.append("ui.%s.json 有多余键 %d 个，如 %s" % (lang, len(extra), sorted(extra)[:3]))
         if lang != "en":
@@ -302,8 +306,10 @@ def cmd_check() -> int:
         sizes[name] = len(hit[0].rstrip("\r")) if hit else -1
 
     print("keys=%d (MKT %d / BI %d) packs=%s data=%s" % (len(keys), len(mkt), len(bi), LANGS, sizes))
+    bi_en = len(bi & set(load_locale("en")))
     print("完整度：" + " ".join("%s %d/%d%s" % (l, cover.get(l, 0), len(mkt),
-                                              " 100%" if cover.get(l, 0) == len(mkt) else "") for l in LANGS))
+                                              " 100%" if cover.get(l, 0) == len(mkt) else "") for l in LANGS)
+          + "；en BI %d/%d，复数键 %d/%d" % (bi_en, len(bi), len(plural & set(load_locale("en"))), len(plural)))
     if sizes != {"tut": 21357365, "dev": 52958}:
         print("WARN 数据行长度与 canonical content 生成基线不同（若本轮确实动过数据行请更新本口径）：%s" % sizes)
     if warn:

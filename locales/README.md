@@ -36,12 +36,12 @@ python perf/tools/build_site.py
 
 ## 键的两个归属（重要）
 
-键表共 **362 键**，按前缀分两层：
+键表共 **361 键**，按前缀分两层：
 
 | 层 | 前缀 | 键数 | 要求 |
 |---|---|---|---|
 | **MKT**（营销侧，6 语必填） | `about` `adv` `dl` `dt` `feat` `foot` `hero` `lang` `look` `nav` `palette` `pg` `stats` `theme` `title` `toast` | 281 | `ui.{en,fr,es,ru,ar}.json` 五个文件**键集合必须一致**；缺一即 `--check` 判 FAIL |
-| **BI**（工作区侧，只做中英） | `dev` `doc` `gate` `notice` `search` `top` `tut` | 81 | 这 7 个前缀的键**不允许**出现在 `ui.{fr,es,ru,ar}.json`，出现即判 FAIL，避免出现「半译」状态 |
+| **BI**（工作区侧，只做中英） | `dev` `doc` `gate` `notice` `search` `top` `tut` | 80 | 这 7 个前缀的键**不允许**出现在 `ui.{fr,es,ru,ar}.json`，出现即判 FAIL，避免出现「半译」状态 |
 
 > 注：`cta.*` 不在当前键表中，相关文案归入 `pg.*` / `dt.*`；
 > `title.*` 是 MKT 前缀，容易被误当成 BI，请勿混淆。
@@ -59,7 +59,7 @@ python perf/tools/build_site.py
 
 ## 校验口径（`--check` 逐项）
 
-1. **parity**：五个非中文包的键集合 = MKT 键集合；en 额外允许 BI 键与上述复数键。
+1. **parity**：五个非中文包的键集合 = MKT 键集合；en 必填 MKT + BI + 上述复数键（工作区侧回落英文，缺一即 FAIL）。
 2. **重复键**：同一文件内同名键出现两次即 FAIL（`json.load` 会静默覆盖，必须显式抓）。
 3. **空值 / 非法字符**：空串、`</script`、U+2028/2029、NUL、`undefined` 均 FAIL。
 4. **插值 parity**：译文里的 `{{x}}` 集合必须与中文默认值一致；多出未声明变量、漏掉已有变量都 FAIL。
