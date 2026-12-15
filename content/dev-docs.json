@@ -5,8 +5,8 @@
  "stats": {
   "cats": 6,
   "groups": 2,
-  "docs": 21,
-  "words": 25728,
+  "docs": 22,
+  "words": 27088,
   "mermaid": 3
  },
  "cats": [
@@ -96,12 +96,13 @@
    "id": "d-eng",
    "emoji": "🧪",
    "name": "工程与发布",
-   "desc": "测试、构建签名、更新与埋点。",
+   "desc": "测试、构建签名、更新、埋点与版本记录。",
    "kb": false,
    "pages": [
     "doc015",
     "doc016",
-    "doc017"
+    "doc017",
+    "doc022"
    ],
    "groups": []
   }
@@ -752,6 +753,37 @@
     }
    ],
    "html": "<p>仓库 <code>meow-star-map/plugins/</code> 下共有 9 个可参考的插件工程，覆盖无界面更新源、渲染层示例、hybrid 同步、主进程解码与大体积媒体工具。本篇按用途、入口与参考价值聚合，不逐篇建页；包格式与运行时 API 分别见「插件包与 manifest」「渲染层插件开发」「后台插件：hybrid 与 main-process」。</p><h2 id=\"插件分类\">插件分类</h2><ul><li><strong>内置插件</strong>：随包发行、由宿主静态装配，不可安装同名包、不可禁用或卸载。默认 UI <code>meow-star-map.core-ui</code> 与离线解码器 <code>nikki.decoder</code> 属于此类。</li><li><strong>官方扩展插件</strong>：从插件市场或本地 zip 安装，可在「插件管理」中启用、禁用与卸载；本篇列出其中 7 个。</li><li><strong>示例工程</strong>：<code>hello-plugin</code>，演示页面、侧边栏与图库视图注册，是第三方开发的第一份参考代码。</li></ul><h2 id=\"官方插件\">官方插件</h2><ul><li><strong>插件市场 <code>meow-star-map.plugin-market</code></strong>：浏览官方插件源、下载插件包，并通知宿主完成安装与更新。市场自身不写插件目录或注册表，宿主会重新解析清单、校验作者与市场签名，确认后落盘。联网域名固定为 <code>api.qianqianlulu.cn</code>（只读 GET），首次安装后需在插件管理授权。参考价值：渲染层插件如何与宿主配合完成安装与版本比对。</li><li><strong>自定义更新源 <code>meow-star-map.custom-update-source</code></strong>：不渲染界面，仅通过 <code>manifest.json</code> 声明一个可配置更新源；启用后「关于」页出现「自定义地址」，可填写 https 更新元数据地址。参考价值：最小清单型插件与 <code>userEndpoint</code> 的用法。</li><li><strong>宿主检查 <code>meow-star-map.host-doctor</code></strong>：检查 Windows 版本与激活状态、打包与 Authenticode 签名、<code>app.asar</code> 哈希、UI 异常、插件禁用原因与官方 API 可达性；结果按「正常 / 警告 / 异常」汇总，每项附解决方案并可一键复制文本报告，不修改宿主配置、不自动修复。参考价值：只读诊断与 <code>app:diagnostics</code> 契约。</li><li><strong>足迹地图 <code>nikki.map</code></strong>：在离线底图上渲染照片里的游戏世界坐标，使用 Leaflet 与官网同款 CRS，底图经只读 <code>plugin://nikki.map/assets/...</code> 按需加载，不联网、无瓦片失败；点击圆点弹出文件名、世界、坐标与游戏时间，可直接进入照片工坊。参考价值：离线大资源打包、<code>plugin://</code> 协议与世界归属推断。</li><li><strong>大喵相机工坊 <code>nikki.photostudio</code></strong>：按文件类型提供两个图库入口。选中图片出现「照片工坊」，左侧为拼图、水印、模板三步，右侧预览合成结果；选中视频出现「视频工坊」，把模板逐帧叠加到整段视频并导出 MP4（保留原声），首次导出按需下载 FFmpeg。工坊在独立原生窗口打开，宿主不允许弹窗时回退主窗口浮层；拍摄地点与相机参数来自内置解码器的跨插件调用。参考价值：<code>media.actions</code>、<code>ui.openOverlay</code>、独立窗口、<code>media:render-video</code> 与 <code>callOther</code>。</li><li><strong>年度报告 <code>nikki.report</code></strong>：侧边栏「年度报告」页，按年 / 月汇总出片量、环比、活跃天数、日均与收藏，含 12 个月趋势、场景 / 套装 / 相册 Top 5；数据来自 <code>media:list</code> 分页（500 / 页），不联网、不改库。参考价值：一级菜单页与分页统计。</li><li><strong>NikkiSync <code>nikkisync.companion</code></strong>：基于宿主 hybrid 能力的只读局域网同步，按 NikkiSync Protocol v1 提供一次性配对令牌、设备公钥入库、Ed25519 请求签名校验、资产列表与资源流、变更接口、JPEG 无损 EXIF 导出与 WSS 事件；TLS、监听端口、授权与防火墙由宿主负责。参考价值：hybrid 后台、<code>net.serve</code>、<code>ctx.storage</code> 以及渲染层与后台的 RPC / 事件桥。</li></ul><h2 id=\"示例与参考\">示例与参考</h2><ul><li><strong>hello-plugin <code>com.example.hello</code></strong>：最小可构建、可打包、可安装的第三方插件，演示 <code>registerPage</code> / <code>registerSidebarEntry</code> / <code>registerGalleryView</code>、通过 <code>ctx.invoke</code> 调用宿主契约、语义令牌样式与宿主注入 React；代码阅读顺序为 <code>src/index.jsx</code> 文件头、<code>HelloPage</code>、<code>HelloGalleryView</code>、<code>activate</code>。构建脚本用虚拟模块把 React 与 jsx-runtime 指向 <code>MSM_HOST</code>，产物为全局名 <code>MSM_PLUGIN</code> 的 IIFE。</li><li><strong>nikki-decoder-plugin <code>nikki.decoder</code></strong>：内置主进程插件，离线解码游戏照片参数，提供 <code>info</code>（DLL 自检）、<code>decode</code> 与 <code>decode-many</code>（≤ 200 个）；低清副本自动回退高清再解，返回拍摄时间、世界坐标、城市与地点、天气、拍照模式与相机参数，并复用宿主的 EXIF 口径。类型为 <code>main-process</code>、scheduled 模式，无页面入口，常驻但不出托盘。参考价值：主进程插件、原生库依赖与跨插件 <code>callOther</code>；仅支持 Windows x64，其他平台应降级到 EXIF / 文件时间。</li></ul><p>阅读顺序建议：先看 <code>hello-plugin</code> 的 <code>activate</code> 与构建脚本，再看 <code>nikkisync-plugin</code> 的后台分层（<code>router</code>、<code>auth</code>、<code>pairing</code>、<code>library</code>、<code>row-mappers</code>、<code>jpeg-export</code>），最后看解码器与相机工坊处理大资源、原生依赖与独立窗口的方式。</p><h2 id=\"安装与发布\">安装与发布</h2><ul><li>开发联调：各插件目录执行 <code>npm install</code> 后 <code>npm run build</code>；<code>hello-plugin</code> 另提供 <code>npm run watch</code>。开发环境的宿主会把本仓库已具备构建产物的扩展插件同步安装进 dev userData。</li><li>打包：<code>npm run pack</code> 产出 <code>release/*.zip</code>（清单 + 构建产物，坐标类插件包含离线底图）。作者签名用 <code>scripts/sign-plugin.mjs</code> 生成 Ed25519 签名，市场包还需市场签名。</li><li>安装：客户端「设置 → 插件管理 → 安装插件」选择 zip；同版本或未卸载的旧包会被拒绝，升级需先卸载或由市场按版本处理。</li><li>内置解码器由客户端根目录 <code>npm run build:builtin</code> 平铺到 <code>build/builtin-plugins/nikki.decoder</code>，再随安装包发行；其 <code>npm run pack</code> 仅用于历史 zip 产物。</li></ul>"
+  },
+  "doc022": {
+   "id": "doc022",
+   "title": "版本记录摘要",
+   "desc": "3.0 变化、2.x 关键节点与 CHANGELOG 收录口径。",
+   "source": "MeowStarMap · CHANGELOG.md",
+   "words": 1360,
+   "mermaid": 0,
+   "toc": [
+    {
+     "lv": 1,
+     "text": "当前版本",
+     "id": "当前版本"
+    },
+    {
+     "lv": 1,
+     "text": "3.0 主要变化",
+     "id": "主要变化"
+    },
+    {
+     "lv": 1,
+     "text": "2.x 关键节点",
+     "id": "2.x关键节点"
+    },
+    {
+     "lv": 1,
+     "text": "版本口径",
+     "id": "版本口径"
+    }
+   ],
+   "html": "<p>仓库 <code>CHANGELOG.md</code> 收录 1.0.0 至 3.0.0 共 18 个版本位、约 1300 行，其中 11 个版本位可回溯到具体提交。本篇只提炼关键节点与 3.0 变化；完整条目、提交明细与版本依据以原文件为准。</p><h2 id=\"当前版本\">当前版本</h2><ul><li>对外最新包为 <strong>3.0.0 beta</strong>，打包点 <code>d1bb16f</code>（2026-12-12）；<code>package.json</code> 与安装器版本号仍写 3.0.0。</li><li>3.0.0-beta 收录 2026-12-03 起重构后的 101 条提交：新增 48、修复 15、优化 1、重构 1、文档 23、其他 13。</li><li>3.0.0 为待发布段，区间固定为 <code>d1bb16f..main</code>，打包点之后的提交自动归入；仅改动日志文件的维护提交不计入。</li></ul><h2 id=\"主要变化\">3.0 主要变化</h2><ul><li><strong>插件平台化内核与全新 Shell</strong>：注册制插件加载、manifest 严格校验、插槽与菜单树由宿主解析，默认 UI 改为内置插件装配。</li><li><strong>自研 Tauri v2 安装器</strong>：代码签名与根证书导入、安装失败页、卸载向导与菜单图标接续发布链。</li><li><strong>插件生态成型</strong>：插件市场与宿主安装能力、按版本升级与可选图标、宿主检查、NikkiSync 同步参考实现与大喵相机工坊。</li><li><strong>网页媒体服务 Phase 1</strong>：本地 CA 与开发机 dev-cert、服务发现、缩略图缓存、多 Listener 与媒体写 wrapper。</li><li><strong>架构收口</strong>：仓库重组为 monorepo，管理后台拆分到独立私有仓库，2.x 代码冻结进只读 <code>legacy/</code>。</li><li><strong>交互与外观</strong>：沉浸玻璃外壳、日间 / 夜间主题与全局交互动效；图库虚拟化、惯性滚动与详情页重构。</li></ul><h2 id=\"2.x关键节点\">2.x 关键节点</h2><ul><li><strong>2.5.7</strong>（2026-11-21，2.x 最后一个正式版）：Tauri 自研安装器首次随包发行，AtomGit / GitHub 双更新源与 sha512 校验，安装目录三代白名单与旧代残留清理。</li><li><strong>2.5.6 与 2.5.6-beta</strong>：全屏预览与同步图库缺陷收口，新增完整搭配码面板。</li><li><strong>2.5.5-beta</strong>（2026-10-16）：NikkiSync 协议 v1 设备同步整装发布，设置页由 9 组 23 节精简为 8 组 17 节。</li><li><strong>2.5.3 与 2.5.2</strong>：共鸣录同步至游戏 2.10.1 并新增卡池心愿单；图库骨架屏、缩略图分级加载与「液态玻璃」外观。</li><li><strong>2.5.0</strong>（2026-09-06）：共鸣录实装（仅离线），新增 5 张共鸣表与 9 个经 zod 校验的 IPC 通道。</li><li><strong>2.3.x</strong>：媒体来源识别、游戏目录自动定位与全盘签名扫描，诊断包导出、崩溃可观测性与稳定性修复。</li><li><strong>2.2.0</strong>：分享系统重构（微信 / QQ / vivo 办公套件）、崩溃报告与日志管理、数据管理工具箱、视频 Range 播放。</li><li><strong>2.1.0</strong>：插件系统（pluggable-electron）、FlexSearch 全文搜索、自动与手动备份、经 koffi 调用 DLL 解密游戏参数。</li><li><strong>2.0.0 与 1.0.0</strong>：视频处理、水印、重复检测与多进程架构；相册核心功能、多级游戏目录定位与 Fluent Design 界面。</li></ul><h2 id=\"版本口径\">版本口径</h2><ul><li>提交数与日期以 tag、<code>chore(release)</code> / <code>release:</code> 提交、各 <code>package.json</code> 与 2.x 官方变更日志四方交叉核对。</li><li>1.0.0–2.3.5 早于本仓库 Git 历史（经历多次重写与导入），日期与亮点取自 2.x 官方变更日志，无逐条提交。</li><li>2.x 已停止维护，<code>legacy/</code> 只读且不再接收改动，3.0 稳定后整体删除；升级按「设置 → 导入」迁移数据，插件接口不保证兼容 2.x。</li></ul>"
   }
  }
 }
