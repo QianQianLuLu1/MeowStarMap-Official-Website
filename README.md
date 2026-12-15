@@ -103,7 +103,7 @@ python perf/tools/build_site.py             # 再生 site/
 ```
 content/                  教程/开发者数据 canonical source
   tutorial.json            9 模块 / 36 页 / 48 张图（入口下架，资产保留）
-  dev-docs.json            5 板块 / 2 子分类 / 17 篇（3.0 文档集）
+  dev-docs.json            6 板块 / 2 子分类 / 22 篇（3.0 文档集）
 Meow Star Map 官网.html   单文件交付源（数据块由 build_content.py 注入）
 site/                     多文件线上版（build_site.py 生成：外壳 + 按需加载的数据/图片 + 词典内联）
 locales/                  六语译文（唯一编辑入口：ui.{en,fr,es,ru,ar}.json + tutorial.en.json + ui.zh.json 键表快照）
