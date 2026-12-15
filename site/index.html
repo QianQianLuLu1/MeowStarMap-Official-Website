@@ -550,7 +550,9 @@ window.addEventListener('scroll',function(){
   closeMenu(false);
 },true);
 window.addEventListener('resize',function(){closeMenu(false);},{passive:true});
-window.addEventListener('hashchange',function(){closeMenu(false);fixDir();});
+/* hashchange 时路由视图尚未重渲，延后一拍再定方向：否则 ar 下进入工作区视图
+   （#app 该固定 dir=ltr）会漏判，句读跑到行首 */
+window.addEventListener('hashchange',function(){closeMenu(false);setTimeout(fixDir,0);});
 
 /* 工作区侧（身份门/教程族/开发者页框）只做中英：非中英语种给一行通告，避免读者困惑 */
 function bi(){return LANG!=='zh'&&LANG!=='en';}
