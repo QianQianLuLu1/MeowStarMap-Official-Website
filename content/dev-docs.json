@@ -6,7 +6,7 @@
   "cats": 5,
   "groups": 2,
   "docs": 17,
-  "words": 15137,
+  "words": 16010,
   "mermaid": 3
  },
  "cats": [
@@ -507,7 +507,7 @@
    "title": "测试与开发验证",
    "desc": "客户端与安装器的检查矩阵、插件清单校验和门禁流程。",
    "source": "docs/DEVELOPMENT.md · AGENTS.md",
-   "words": 443,
+   "words": 575,
    "mermaid": 0,
    "toc": [
     {
@@ -531,14 +531,14 @@
      "id": "门禁"
     }
    ],
-   "html": "<h2 id=\"客户端\">客户端</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 3 行</figcaption><pre class=\"d-code\"><code>npm run typecheck\nnpm run lint\nnpm test          # Vitest：契约、插件内核、同步、工具函数等</code></pre></figure><p>涉及界面或交互的改动应实际启动应用验证；无法启动验证时必须在交付说明中写明。</p><h2 id=\"安装器\">安装器</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 3 行</figcaption><pre class=\"d-code\"><code>cd installer\nnpm run build     # 前端产物\ncd src-tauri &amp;&amp; cargo test &amp;&amp; cargo fmt --check</code></pre></figure><h2 id=\"插件\">插件</h2><ul><li>客户端全量检查 + 插件自身 <code>npm run build</code>。</li><li>同步参考插件额外跑 <code>npm run typecheck</code> 与 <code>npm run smoke</code>。</li><li>每个插件的清单由 <code>manifest.test.ts</code> 校验字段与版本。</li></ul><h2 id=\"门禁\">门禁</h2><p>仓库 <code>pre-commit</code> 调用同级 <code>MeowStarMap-Gates</code>，执行文档链接检查与暂存区验证。先修根因，不使用 <code>--no-verify</code> 绕过；类型、测试或格式问题在提交前修复。</p>"
+   "html": "<h2 id=\"客户端\">客户端</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 3 行</figcaption><pre class=\"d-code\"><code>npm run typecheck\nnpm run lint\nnpm test          # Vitest：契约、插件内核、同步、工具函数等</code></pre></figure><p>涉及界面或交互的改动应实际启动应用验证；无法启动验证时必须在交付说明中写明。</p><h2 id=\"安装器\">安装器</h2><figure class=\"d-codebox\"><figcaption>💻 Bash · 3 行</figcaption><pre class=\"d-code\"><code>cd installer\nnpm run build     # 前端产物\ncd src-tauri &amp;&amp; cargo test &amp;&amp; cargo fmt --check</code></pre></figure><h2 id=\"插件\">插件</h2><ul><li>客户端全量检查 + 插件自身 <code>npm run build</code>。</li><li>同步参考插件额外跑 <code>npm run typecheck</code> 与 <code>npm run smoke</code>。</li><li>每个插件的清单由 <code>manifest.test.ts</code> 校验字段与版本。</li><li>内置解码器改动后跑 <code>npm run build:builtin</code>（需先在 <code>plugins/nikki-decoder-plugin</code> 执行 <code>npm install</code>）。</li></ul><h2 id=\"门禁\">门禁</h2><p>仓库 <code>pre-commit</code> 调用同级 <code>MeowStarMap-Gates</code>，执行文档链接检查与暂存区验证。只有架构开发者邮箱自动直通，其他贡献者必须检出同级门禁仓，缺仓或缺依赖直接阻断。先修根因，不使用 <code>--no-verify</code> 绕过；类型、测试或格式问题在提交前修复。</p>"
   },
   "doc016": {
    "id": "doc016",
    "title": "构建、安装器与自动更新",
    "desc": "发布包产物、代码签名、更新源与安装器行为。",
    "source": "docs/DEVELOPMENT.md · installer/README.md",
-   "words": 560,
+   "words": 1127,
    "mermaid": 0,
    "toc": [
     {
@@ -562,14 +562,14 @@
      "id": "安装器"
     }
    ],
-   "html": "<h2 id=\"构建发布包\">构建发布包</h2><p>客户端使用 electron-vite 构建三进程，再由 electron-builder 生成 Windows 安装包与更新元数据。构建期必须注入埋点端点：</p><figure class=\"d-codebox\"><figcaption>💻 Bash · 4 行</figcaption><pre class=\"d-code\"><code>MSM_TELEMETRY_URL=https://telemetry.example/api npm run dist:win\n# 需要签名时：\n# MSM_SIGN_PFX / CSC_LINK + MSM_SIGN_PFX_PASSWORD / CSC_KEY_PASSWORD\n# MSM_SIGN_REQUIRED=1 时缺证书直接失败</code></pre></figure><h2 id=\"签名\">签名</h2><ul><li>Authenticode 证书与密码只保存在本机 <code>%USERPROFILE%\\.msm-signing/</code>，不入库。</li><li>仓库保留签名脚本与安装器校验用的公钥根证书 <code>root.cer</code>。</li><li>同证书重签可保证覆盖升级；替换证书会让旧版本拒绝升级包。</li></ul><h2 id=\"更新源\">更新源</h2><p>客户端读取更新元数据（<code>latest.yml</code>）比对版本并下载安装包。默认源之外可通过「自定义更新源」插件配置镜像；更新包需通过安装器内置公钥校验。</p><h2 id=\"安装器\">安装器</h2><p>安装器为自研 Tauri v2 应用：解压、校验、写入安装目录、创建快捷方式、注册卸载信息；支持原地覆盖升级与失败恢复。安装异常上报不包含用户媒体内容，仅含安装目录与日志摘要；用户取消不计为异常。</p>"
+   "html": "<h2 id=\"构建发布包\">构建发布包</h2><p>客户端使用 electron-vite 构建三进程，再由 electron-builder 生成 Windows 安装包与更新元数据。<code>dist:win</code> 依次执行原生模块重建 → <code>build</code> → <code>build:builtin</code> → <code>electron-builder --dir</code> → Tauri 安装器与更新元数据，构建期必须注入埋点端点：</p><figure class=\"d-codebox\"><figcaption>💻 Bash · 4 行</figcaption><pre class=\"d-code\"><code>MSM_TELEMETRY_URL=https://telemetry.example/api npm run dist:win\n# 需要签名时：\n# MSM_SIGN_PFX / CSC_LINK + MSM_SIGN_PFX_PASSWORD / CSC_KEY_PASSWORD\n# MSM_SIGN_REQUIRED=1 时缺证书直接失败</code></pre></figure><p><code>build:builtin</code> 先把 <code>plugins/nikki-decoder-plugin</code> 组装到 <code>build/builtin-plugins</code>，再由 electron-builder 复制为 <code>resources/builtin-plugins/</code>；漏掉这一步解码器不会随包发行。产物统一落在 <code>release/</code>：<code>win-unpacked/</code>、<code>payload.zip</code>、<code>MeowStarMap-Installer-&lt;版本&gt;.exe</code> 与 <code>latest.yml</code> / <code>latest-installer.yml</code>。</p><h2 id=\"签名\">签名</h2><ul><li>Authenticode 证书与密码只保存在本机 <code>%USERPROFILE%\\.msm-signing/</code>，不入库。</li><li>仓库保留签名脚本与安装器校验用的公钥根证书 <code>root.cer</code>，证书必须与之一致，否则构建直接失败。</li><li>安装结束时把 <code>root.cer</code> 导入当前用户根证书库；卸载向导默认从该库移除（可取消勾选）。</li><li>同证书重签可保证覆盖升级；替换证书会让旧版本拒绝升级包。</li><li><code>scripts/verify-release-artifacts.mjs</code> 校验发布产物，同时兼容「footer 在文件末尾」与「footer 位于签名证书表之前」两种布局。</li></ul><h2 id=\"更新源\">更新源</h2><p>客户端读取更新元数据（<code>latest.yml</code>）比对版本，经 https 下载后逐字节校验 sha512 才启动安装器。核心只内置 AtomGit 源，其他源由插件在 <code>updateProviders</code> 中声明（如「自定义更新源」插件，地址由用户在「关于」页填写，仅 https；插件被禁用或卸载时回落内置源）。</p><h2 id=\"安装器\">安装器</h2><p>安装器为自研 Tauri v2 应用：解压、校验、写入安装目录、创建快捷方式、注册卸载信息；支持原地覆盖升级与失败恢复。安装异常上报不包含用户媒体内容，仅含安装目录、错误摘要与日志末行；用户取消不计为异常。</p>"
   },
   "doc017": {
    "id": "doc017",
    "title": "埋点与管理后台",
    "desc": "匿名启动统计、构建期端点注入与管理后台的角色权限。",
    "source": "docs/DEVELOPMENT.md · MeowStarMap-Admin",
-   "words": 423,
+   "words": 597,
    "mermaid": 0,
    "toc": [
     {
@@ -593,7 +593,7 @@
      "id": "排障"
     }
    ],
-   "html": "<h2 id=\"两类数据通道\">两类数据通道</h2><ul><li>本地报告文件：开发与诊断用的结构化构建 / 运行报告，不随客户端上传。</li><li>匿名埋点：仅从白名单日志事件（当前为 <code>app.launch</code>）抽取，经有界队列后台发送；失败只记日志，不阻塞启动。</li></ul><h2 id=\"端点与隐私\">端点与隐私</h2><ul><li>上报端点必须构建期注入 <code>MSM_TELEMETRY_URL</code>（客户端与安装器各自注入），仓库不含默认端点。</li><li>上报入口不鉴权，服务端以有界队列接收（202 / 429 / 413），并按天去重统计 DAU。</li><li>客户端不采集媒体内容、路径或账号信息；用户可在设置中关闭。</li></ul><h2 id=\"管理后台\">管理后台</h2><p>管理后台位于独立私有仓库 <code>MeowStarMap-Admin</code>，提供版本发布、灰度与统计查看。账号采用邮箱注册、角色权限与审核流程；后台与客户端仓库分离，客户端不包含后台代码或接口约定。</p><h2 id=\"排障\">排障</h2><p>客户端日志集中在 <code>{userData}/logs/main.log</code>（JSON Lines）。安装器异常上报带 <code>installDir</code>、错误摘要与日志末行；远程诊断时优先收集该日志与版本信息。</p>"
+   "html": "<h2 id=\"两类数据通道\">两类数据通道</h2><ul><li>本地报告文件：开发与诊断用的结构化构建 / 运行报告，不随客户端上传。</li><li>匿名埋点：仅从白名单日志事件（当前为 <code>app.launch</code>）抽取，经有界队列后台发送；失败只记日志，不阻塞启动。</li></ul><h2 id=\"端点与隐私\">端点与隐私</h2><ul><li>上报端点必须构建期注入 <code>MSM_TELEMETRY_URL</code>（客户端与安装器各自注入），发布包不依赖用户机器环境变量。</li><li>dev / 冒烟默认不上报，<code>MSM_TELEMETRY_FORCE=1</code> 才强制开启，<code>MSM_TELEMETRY_DISABLED=1</code> 关闭；dev 默认端点指向 <code>http://127.0.0.1:8787/api/v1/telemetry/events</code>。</li><li>上报入口不鉴权，服务端以有界队列接收（202 / 429 / 413），按 UTC+8 切日并用唯一键去重，统计 DAU 与安装 / 卸载 / 安装异常。</li><li>客户端只上报随机设备 UUID 与日维度计数，不采集媒体内容、路径或账号信息。</li></ul><h2 id=\"管理后台\">管理后台</h2><p>管理后台位于独立私有仓库 <code>MeowStarMap-Admin</code>，提供版本发布、灰度与统计查看。账号采用邮箱注册、角色权限与审核流程；后台与客户端仓库分离，客户端不包含后台代码或接口约定。</p><h2 id=\"排障\">排障</h2><p>客户端日志集中在 <code>{userData}/logs/main.log</code>（JSON Lines）。安装器异常上报带 <code>installDir</code>、错误摘要与日志末行（文本按字符截断 200）；远程诊断时优先收集该日志与版本信息。</p>"
   }
  }
 }
