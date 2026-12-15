@@ -5,8 +5,8 @@
  "stats": {
   "cats": 6,
   "groups": 2,
-  "docs": 20,
-  "words": 23128,
+  "docs": 21,
+  "words": 25728,
   "mermaid": 3
  },
  "cats": [
@@ -45,7 +45,8 @@
    "kb": false,
    "pages": [
     "doc008",
-    "doc009"
+    "doc009",
+    "doc021"
    ],
    "groups": [
     {
@@ -720,6 +721,37 @@
     }
    ],
    "html": "<p>2026 年 12 月 13 日，Windows 11 生产构建实测。本篇保留结论、指标与已知边界，完整数据与复测方式见仓库 <code>docs/UI-MOTION-TEST.md</code>；使用说明见「交互动效接入指南」，文件定位见「交互动效实现清单」。</p><h2 id=\"测试结论\">测试结论</h2><p>完整动效下，万图 60Hz 与 120Hz 六场合一的运动期帧间隔达到本次参考目标；180Hz 与模拟弱机未达标。自动模式在高负载下全程保留完整效果，跟随系统减少动态的行为单独通过验证。真实客户端侧栏连点时，侧栏与正文的最大联动误差从 169.97 降至 0.02 CSS 像素。离屏测量不能证明每台显示器都无抖动、无拖影。</p><h2 id=\"动效完整性\">动效完整性</h2><ul><li><strong>首页</strong>：3000ms 横移采到 181 个中间帧，单图推进 18000ms；连切四次无空白或破图，停稳后保留一张，暂停自动播放后仍可手动切换。</li><li><strong>顶栏与胶囊</strong>：双向变形 360ms，进出采到 38 个中间帧，宽度过渡 320ms；五次反复触发期间最多一个浮动层。</li><li><strong>侧栏与弹层</strong>：侧栏宽高与圆角同步过渡 250ms；弹窗从缩放 0.96、下移 8px 开始，回弹至 1.00167 后归一，透明度限制在 0–1。</li><li><strong>视图与密度</strong>：瀑布流重排 480ms，错峰 0–80ms，其余视图 300ms；四次切换的交接帧中，共同可见缩略图水平中心偏差最大 0.01px。</li><li><strong>首载与悬停</strong>：模拟 100ms 冷图延迟，22 张均记录到初始缩放 1.02 与 300ms 过渡；真实鼠标触发的悬停缩放从 1.02376 到 1.03，离开恢复。</li><li><strong>玻璃</strong>：透明效果开启的各组在缩放、开合、密度与滚动中保留 SVG 折射，含 CPU 降速四倍组；系统要求减少透明度时改用不透明材质。</li></ul><h2 id=\"帧时间与目标\">帧时间与目标</h2><p>单位为毫秒，P95 表示 95% 的采样间隔不高于该值。参考目标为 60Hz ≤ 20、120Hz ≤ 10.5、180Hz ≤ 7；长帧指间隔超过 33.34ms 的运动帧。</p><ul><li>真实客户端 360 项 60Hz：运动期 P95 18.1，含停稳 18.1，最大 26.2，长帧 0 / 342。</li><li>万图玻璃 60Hz / 120Hz / 180Hz：运动期 P95 分别为 18.1、10.0、8.8；180Hz 估算错过刷新 6.12%。</li><li>万图玻璃自动 180Hz：P95 8.5；CPU 降速四倍 60Hz：29.5，长帧 9 / 356。</li><li>禁用 GPU 且 CPU 降速四倍、自动模式 60Hz：25.6，长帧 9 / 351。</li><li>真实客户端玻璃自动 180Hz 三轮：19.0、13.1、10.7，中位数 13.1；侧栏连击与密度连切仍有优化空间。</li><li>万图关闭 60Hz：20.7；关闭动效后仍会加载静态依赖，存在固定成本。</li></ul><h2 id=\"功能与设置\">功能与设置</h2><p>11 组离屏回归脚本均以 0 退出，未记录控制台错误，覆盖模拟桥与实际渲染器。</p><ul><li><strong>页面与图库</strong>：13 个内置入口、4 种视图均可进入；首页与画廊使用同一滚动容器，落点分别为 0 与 900px。</li><li><strong>控件与表单</strong>：按下缩至 0.97、透明度 0.78，释放恢复；关闭模式只变明暗；中文与表情备注、失焦保存、Esc 取消改名均通过。</li><li><strong>弹层与焦点</strong>：扫描、确认、媒体详情与扩展公共弹层可开合，关闭后归还焦点；加载切到详情只有一个模态层。</li><li><strong>关闭与中断</strong>：每隔 40ms 开关、连续 10 轮后无残留弹窗或 inert 节点；关闭模式弹窗首帧透明度为 1，关闭后 16ms 采样已移除。</li><li><strong>保存与失败</strong>：收藏失败时回滚并显示错误；设置保存后显示「已保存」；模拟全屏事件下幻灯片自动换图，退出放映后详情仍在。</li><li><strong>扩展边界</strong>：关闭宿主动效时，模拟扩展按钮仍保留自己的 0.73s 过渡，外框在退场时停止接受点击。</li><li><strong>偏好与负载</strong>：四档、五组、方向键、重置与刷新持久化均通过；模拟系统减少动态后，明确选完整仍为完整，自动切到精简并在解除后恢复。</li><li><strong>显示条件</strong>：日间、夜间与跟随系统均通过；100%–200% 缩放无横向溢出；1024×768 至 1600×1000 窗口下卡片尺寸有效。</li></ul><h2 id=\"已知边界\">已知边界</h2><p>连续调整尺寸、开合侧栏与调整密度时，正式组未丢失跟踪的媒体 ID；停稳后纵向偏差不超过 0.47px，过程中最大 1.52px。实际客户端玻璃 180Hz 组第一轮侧栏五连击时，同一锚点照片相邻帧横向最大位移从 875.27 降至 218.37px，但跨列时图片仍需横穿数列，截图可见不同卡片路径短暂交叠与局部留白。首载测试把滚动位置从 4400 直接改至 36000px 时，出现 1 个尚无可见卡片的采样点，该操作瞬间跨过预加载范围。低性能组在详情操作收尾时仍有 1 个动画在运行，所有组最终无残留模态层或不可交互的退场节点。</p><h2 id=\"未验证范围\">未验证范围</h2><p>未在 Windows 10、物理低端设备、真实触控板、多屏跨 DPI 环境与不同响应时间的物理面板上验证；实际大相册的冷启动、扫描、永久删除与恢复、视频编解码、原生全屏、在线安装与第三方插件业务流程尚未端到端测试。离屏目标刷新率不代表可见窗口的实际刷新率。</p>"
+  },
+  "doc021": {
+   "id": "doc021",
+   "title": "插件目录与示例",
+   "desc": "9 个插件工程的用途、入口与参考价值。",
+   "source": "plugins/*/README.md",
+   "words": 2600,
+   "mermaid": 0,
+   "toc": [
+    {
+     "lv": 1,
+     "text": "插件分类",
+     "id": "插件分类"
+    },
+    {
+     "lv": 1,
+     "text": "官方插件",
+     "id": "官方插件"
+    },
+    {
+     "lv": 1,
+     "text": "示例与参考",
+     "id": "示例与参考"
+    },
+    {
+     "lv": 1,
+     "text": "安装与发布",
+     "id": "安装与发布"
+    }
+   ],
+   "html": "<p>仓库 <code>meow-star-map/plugins/</code> 下共有 9 个可参考的插件工程，覆盖无界面更新源、渲染层示例、hybrid 同步、主进程解码与大体积媒体工具。本篇按用途、入口与参考价值聚合，不逐篇建页；包格式与运行时 API 分别见「插件包与 manifest」「渲染层插件开发」「后台插件：hybrid 与 main-process」。</p><h2 id=\"插件分类\">插件分类</h2><ul><li><strong>内置插件</strong>：随包发行、由宿主静态装配，不可安装同名包、不可禁用或卸载。默认 UI <code>meow-star-map.core-ui</code> 与离线解码器 <code>nikki.decoder</code> 属于此类。</li><li><strong>官方扩展插件</strong>：从插件市场或本地 zip 安装，可在「插件管理」中启用、禁用与卸载；本篇列出其中 7 个。</li><li><strong>示例工程</strong>：<code>hello-plugin</code>，演示页面、侧边栏与图库视图注册，是第三方开发的第一份参考代码。</li></ul><h2 id=\"官方插件\">官方插件</h2><ul><li><strong>插件市场 <code>meow-star-map.plugin-market</code></strong>：浏览官方插件源、下载插件包，并通知宿主完成安装与更新。市场自身不写插件目录或注册表，宿主会重新解析清单、校验作者与市场签名，确认后落盘。联网域名固定为 <code>api.qianqianlulu.cn</code>（只读 GET），首次安装后需在插件管理授权。参考价值：渲染层插件如何与宿主配合完成安装与版本比对。</li><li><strong>自定义更新源 <code>meow-star-map.custom-update-source</code></strong>：不渲染界面，仅通过 <code>manifest.json</code> 声明一个可配置更新源；启用后「关于」页出现「自定义地址」，可填写 https 更新元数据地址。参考价值：最小清单型插件与 <code>userEndpoint</code> 的用法。</li><li><strong>宿主检查 <code>meow-star-map.host-doctor</code></strong>：检查 Windows 版本与激活状态、打包与 Authenticode 签名、<code>app.asar</code> 哈希、UI 异常、插件禁用原因与官方 API 可达性；结果按「正常 / 警告 / 异常」汇总，每项附解决方案并可一键复制文本报告，不修改宿主配置、不自动修复。参考价值：只读诊断与 <code>app:diagnostics</code> 契约。</li><li><strong>足迹地图 <code>nikki.map</code></strong>：在离线底图上渲染照片里的游戏世界坐标，使用 Leaflet 与官网同款 CRS，底图经只读 <code>plugin://nikki.map/assets/...</code> 按需加载，不联网、无瓦片失败；点击圆点弹出文件名、世界、坐标与游戏时间，可直接进入照片工坊。参考价值：离线大资源打包、<code>plugin://</code> 协议与世界归属推断。</li><li><strong>大喵相机工坊 <code>nikki.photostudio</code></strong>：按文件类型提供两个图库入口。选中图片出现「照片工坊」，左侧为拼图、水印、模板三步，右侧预览合成结果；选中视频出现「视频工坊」，把模板逐帧叠加到整段视频并导出 MP4（保留原声），首次导出按需下载 FFmpeg。工坊在独立原生窗口打开，宿主不允许弹窗时回退主窗口浮层；拍摄地点与相机参数来自内置解码器的跨插件调用。参考价值：<code>media.actions</code>、<code>ui.openOverlay</code>、独立窗口、<code>media:render-video</code> 与 <code>callOther</code>。</li><li><strong>年度报告 <code>nikki.report</code></strong>：侧边栏「年度报告」页，按年 / 月汇总出片量、环比、活跃天数、日均与收藏，含 12 个月趋势、场景 / 套装 / 相册 Top 5；数据来自 <code>media:list</code> 分页（500 / 页），不联网、不改库。参考价值：一级菜单页与分页统计。</li><li><strong>NikkiSync <code>nikkisync.companion</code></strong>：基于宿主 hybrid 能力的只读局域网同步，按 NikkiSync Protocol v1 提供一次性配对令牌、设备公钥入库、Ed25519 请求签名校验、资产列表与资源流、变更接口、JPEG 无损 EXIF 导出与 WSS 事件；TLS、监听端口、授权与防火墙由宿主负责。参考价值：hybrid 后台、<code>net.serve</code>、<code>ctx.storage</code> 以及渲染层与后台的 RPC / 事件桥。</li></ul><h2 id=\"示例与参考\">示例与参考</h2><ul><li><strong>hello-plugin <code>com.example.hello</code></strong>：最小可构建、可打包、可安装的第三方插件，演示 <code>registerPage</code> / <code>registerSidebarEntry</code> / <code>registerGalleryView</code>、通过 <code>ctx.invoke</code> 调用宿主契约、语义令牌样式与宿主注入 React；代码阅读顺序为 <code>src/index.jsx</code> 文件头、<code>HelloPage</code>、<code>HelloGalleryView</code>、<code>activate</code>。构建脚本用虚拟模块把 React 与 jsx-runtime 指向 <code>MSM_HOST</code>，产物为全局名 <code>MSM_PLUGIN</code> 的 IIFE。</li><li><strong>nikki-decoder-plugin <code>nikki.decoder</code></strong>：内置主进程插件，离线解码游戏照片参数，提供 <code>info</code>（DLL 自检）、<code>decode</code> 与 <code>decode-many</code>（≤ 200 个）；低清副本自动回退高清再解，返回拍摄时间、世界坐标、城市与地点、天气、拍照模式与相机参数，并复用宿主的 EXIF 口径。类型为 <code>main-process</code>、scheduled 模式，无页面入口，常驻但不出托盘。参考价值：主进程插件、原生库依赖与跨插件 <code>callOther</code>；仅支持 Windows x64，其他平台应降级到 EXIF / 文件时间。</li></ul><p>阅读顺序建议：先看 <code>hello-plugin</code> 的 <code>activate</code> 与构建脚本，再看 <code>nikkisync-plugin</code> 的后台分层（<code>router</code>、<code>auth</code>、<code>pairing</code>、<code>library</code>、<code>row-mappers</code>、<code>jpeg-export</code>），最后看解码器与相机工坊处理大资源、原生依赖与独立窗口的方式。</p><h2 id=\"安装与发布\">安装与发布</h2><ul><li>开发联调：各插件目录执行 <code>npm install</code> 后 <code>npm run build</code>；<code>hello-plugin</code> 另提供 <code>npm run watch</code>。开发环境的宿主会把本仓库已具备构建产物的扩展插件同步安装进 dev userData。</li><li>打包：<code>npm run pack</code> 产出 <code>release/*.zip</code>（清单 + 构建产物，坐标类插件包含离线底图）。作者签名用 <code>scripts/sign-plugin.mjs</code> 生成 Ed25519 签名，市场包还需市场签名。</li><li>安装：客户端「设置 → 插件管理 → 安装插件」选择 zip；同版本或未卸载的旧包会被拒绝，升级需先卸载或由市场按版本处理。</li><li>内置解码器由客户端根目录 <code>npm run build:builtin</code> 平铺到 <code>build/builtin-plugins/nikki.decoder</code>，再随安装包发行；其 <code>npm run pack</code> 仅用于历史 zip 产物。</li></ul>"
   }
  }
 }
