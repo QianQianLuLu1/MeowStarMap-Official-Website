@@ -6,7 +6,7 @@
   "cats": 5,
   "groups": 2,
   "docs": 17,
-  "words": 10598,
+  "words": 11368,
   "mermaid": 3
  },
  "cats": [
@@ -186,7 +186,7 @@
    "title": "三进程与契约通道",
    "desc": "main / preload / renderer 的职责划分，以及单一 IPC 通道与 zod 契约。",
    "source": "docs/DEVELOPMENT.md",
-   "words": 628,
+   "words": 828,
    "mermaid": 1,
    "toc": [
     {
@@ -210,14 +210,14 @@
      "id": "错误处理"
     }
    ],
-   "html": "<h2 id=\"进程职责\">进程职责</h2><ul><li>main：窗口、数据库、扫描与媒体管线、更新、插件宿主、日志与埋点。</li><li>preload：通过 contextBridge 暴露受控 API，不向页面泄漏 Node 能力。</li><li>renderer：React 界面；只通过 preload 暴露的调用面访问宿主能力。</li></ul><figure class=\"d-codebox d-mermaid\"><figcaption>📊 Mermaid 流程图 · 6 行</figcaption><pre class=\"d-code\"><code>graph LR\n  UI[renderer React] --&gt;|preload bridge| C[&quot;contract:call&quot;]\n  C --&gt; MAIN[main handlers]\n  MAIN --&gt; DB[(SQLite)]\n  MAIN --&gt; FS[媒体文件 / 缩略图]\n  MAIN --&gt;|contract:event| UI</code></pre></figure><h2 id=\"单一通道\">单一通道</h2><p>所有请求走单一通道 <code>contract:call</code>，推送走 <code>contract:event</code>。请求与响应使用 <code>src/shared/contracts</code> 中的 zod schema 校验，禁止新增旁路 IPC 通道。</p><h2 id=\"自定义协议\">自定义协议</h2><ul><li><code>media://</code>：按媒体 ID 读取原图与缩略图，避免页面直接拿文件路径。</li><li><code>plugin://</code>：插件静态资源与内置页面资源。</li></ul><h2 id=\"错误处理\">错误处理</h2><p>契约层统一把异常转成结构化错误（code / message），渲染层按 code 展示可操作的提示，不暴露堆栈。日志写入 <code>{userData}/logs/main.log</code>（JSON Lines），便于远程诊断。</p>"
+   "html": "<h2 id=\"进程职责\">进程职责</h2><ul><li>main：窗口、数据库、扫描与媒体管线、更新、插件宿主（hybrid / main-process 后台按 job / scheduled / service 三类加载进共享 utilityProcess）、日志与埋点。</li><li>preload：通过 contextBridge 暴露受控 API，不向页面泄漏 Node 能力。</li><li>renderer：React 界面；只通过 preload 暴露的调用面访问宿主能力。</li></ul><figure class=\"d-codebox d-mermaid\"><figcaption>📊 Mermaid 流程图 · 6 行</figcaption><pre class=\"d-code\"><code>graph LR\n  UI[renderer React] --&gt;|preload bridge| C[&quot;contract:call&quot;]\n  C --&gt; MAIN[main handlers]\n  MAIN --&gt; DB[(SQLite)]\n  MAIN --&gt; FS[媒体文件 / 缩略图]\n  MAIN --&gt;|contract:event| UI</code></pre></figure><h2 id=\"单一通道\">单一通道</h2><p>所有请求走单一通道 <code>contract:call</code>，推送走 <code>contract:event</code>。请求与响应使用 <code>src/shared/contracts</code> 中的 zod schema 校验，禁止新增旁路 IPC 通道。</p><h2 id=\"自定义协议\">自定义协议</h2><ul><li><code>media://</code>：按媒体 ID 读取原图与缩略图，避免页面直接拿文件路径。</li><li><code>plugin://&lt;插件&gt;/&lt;路径&gt;</code>：插件包内静态资源与内置页面资源。</li><li><code>plugin://&lt;插件&gt;/__files__/&lt;路径&gt;</code>：插件私有目录中的图片（仅 webp / png / jpg / jpeg，<code>no-store</code>），省去 base64 IPC。</li></ul><h2 id=\"错误处理\">错误处理</h2><p>契约层统一把异常转成结构化错误（code / message），渲染层按 code 展示可操作的提示，不暴露堆栈。日志写入 <code>{userData}/logs/main.log</code>（JSON Lines），便于远程诊断。</p>"
   },
   "doc005": {
    "id": "doc005",
    "title": "插件内核与生命周期",
    "desc": "注册制加载、manifest 约束、激活健康窗口与后台进程管理。",
    "source": "docs/PLUGIN-DEVELOPMENT.md",
-   "words": 698,
+   "words": 877,
    "mermaid": 1,
    "toc": [
     {
@@ -241,14 +241,14 @@
      "id": "插槽与页面"
     }
    ],
-   "html": "<h2 id=\"注册制而非目录扫描\">注册制而非目录扫描</h2><p>只有安装进 <code>userData/plugins/registry.json</code> 的插件会被加载。清单经 <code>.strict()</code> 校验：第三方插件仅允许 <code>kind: extension</code>，<code>type</code> 可为 <code>renderer</code>、<code>hybrid</code> 或 <code>main-process</code>，后两者必须提供 <code>background</code> 入口。</p><h2 id=\"加载流程\">加载流程</h2><figure class=\"d-codebox d-mermaid\"><figcaption>📊 Mermaid 流程图 · 7 行</figcaption><pre class=\"d-code\"><code>graph TB\n  I[安装 / 更新] --&gt; M[manifest 校验]\n  M --&gt; R[写入 registry.json]\n  R --&gt; A[activate 轻量注册]\n  A --&gt; W{20s 健康窗口}\n  W --&gt;|通过| OK[插件可用]\n  W --&gt;|失败| F[回滚 / 停用并记录日志]</code></pre></figure><h2 id=\"生命周期约束\">生命周期约束</h2><ul><li><code>activate(ctx)</code> 只做轻量注册，重活放到 <code>ctx.task</code> 或后台入口。</li><li>菜单树由宿主解析：插件只声明页面 <code>menu</code> 元数据（parent / label / order / hidden）。</li><li>hybrid 与 main-process 插件只提供 <code>activate</code> / <code>deactivate</code>，常驻进程（job / scheduled / service）由宿主统一管理。</li><li>插件不得自行 spawn 常驻进程或直接监听端口；监听须经 <code>ctx.net.serve()</code>。</li></ul><h2 id=\"插槽与页面\">插槽与页面</h2><p>页面、<code>gallery.view</code>、<code>page.widget</code>、<code>settings.section</code> 等贡献必须在 manifest 的 <code>slots</code> 中声明；页面 / 视图 id 不得使用 <code>core:</code> 前缀。</p>"
+   "html": "<h2 id=\"注册制而非目录扫描\">注册制而非目录扫描</h2><p>只有安装进 <code>userData/plugins/registry.json</code> 的插件会被加载。清单经 <code>.strict()</code> 校验：第三方插件仅允许 <code>kind: extension</code>，<code>type</code> 可为 <code>renderer</code>、<code>hybrid</code> 或 <code>main-process</code>，后两者必须提供 <code>background</code> 入口。</p><p>内置插件（默认 UI <code>meow-star-map.core-ui</code> 与解码器 <code>nikki.decoder</code>）由宿主静态装配，不写入注册表、不参与安装与启停，不可安装同名包、不可禁用或卸载。</p><h2 id=\"加载流程\">加载流程</h2><figure class=\"d-codebox d-mermaid\"><figcaption>📊 Mermaid 流程图 · 7 行</figcaption><pre class=\"d-code\"><code>graph TB\n  I[安装 / 更新] --&gt; M[manifest 校验]\n  M --&gt; R[写入 registry.json]\n  R --&gt; A[activate 轻量注册]\n  A --&gt; W{20s 健康窗口}\n  W --&gt;|通过| OK[插件可用]\n  W --&gt;|失败| F[回滚 / 停用并记录日志]</code></pre></figure><h2 id=\"生命周期约束\">生命周期约束</h2><ul><li><code>activate(ctx)</code> 只做轻量注册，重活放到 <code>ctx.task</code> 或后台入口。</li><li>菜单树由宿主解析：插件只声明页面 <code>menu</code> 元数据（parent / label / icon / order / hidden），<code>icon</code> 取宿主内置图标名。</li><li>hybrid 与 main-process 插件只提供 <code>activate</code> / <code>deactivate</code>，常驻进程（job / scheduled / service）由宿主统一管理。</li><li>插件不得自行 spawn 常驻进程或直接监听端口；监听须经 <code>ctx.net.serve()</code>。</li></ul><h2 id=\"插槽与页面\">插槽与页面</h2><p>页面、<code>gallery.view</code>、<code>page.widget</code>、<code>settings.section</code>、<code>media.actions</code> 等贡献必须在 manifest 的 <code>slots</code> 中声明；<code>main.handlers</code> 仅 hybrid / main-process 可声明。页面 / 视图 id 不得使用 <code>core:</code> 前缀。</p>"
   },
   "doc006": {
    "id": "doc006",
    "title": "数据层与媒体管线",
    "desc": "SQLite 图库索引、扫描与缩略图、回收站与操作历史。",
    "source": "docs/DEVELOPMENT.md",
-   "words": 427,
+   "words": 678,
    "mermaid": 1,
    "toc": [
     {
@@ -267,14 +267,14 @@
      "id": "插件访问图库"
     }
    ],
-   "html": "<h2 id=\"图库索引\">图库索引</h2><p>主进程使用 better-sqlite3 维护图库索引：媒体记录、分类、游戏档案、回收站与操作历史。数据库写入统一走主进程写队列，渲染层与插件不得直接打开数据库文件。</p><h2 id=\"扫描与缩略图\">扫描与缩略图</h2><figure class=\"d-codebox d-mermaid\"><figcaption>📊 Mermaid 流程图 · 6 行</figcaption><pre class=\"d-code\"><code>graph LR\n  D[媒体目录] --&gt; S[增量扫描 worker]\n  S --&gt; DB[(SQLite 索引)]\n  DB --&gt; T[sharp 缩略图]\n  T --&gt; C[(缩略图缓存)]\n  UI[media:// 请求] --&gt; C</code></pre></figure><ul><li>启动后可执行增量扫描，只处理新增或变更的文件。</li><li>缩略图按需生成并缓存；原图仍从原目录读取，不重复拷贝。</li><li>删除进入回收站（软删除），可恢复或彻底删除；关键操作写入操作历史。</li></ul><h2 id=\"插件访问图库\">插件访问图库</h2><p>插件读取媒体库必须走 <code>ctx.library</code>（声明 <code>library.read</code>），不得自行扫描目录或读取数据库。插件私有文件读写走 <code>ctx.files</code>，且不得越出宿主分配的插件目录。</p>"
+   "html": "<h2 id=\"图库索引\">图库索引</h2><p>主进程使用 better-sqlite3 维护图库索引：媒体记录、分类、游戏档案、回收站与操作历史。读操作走主进程同步连接，写操作经 <code>utilityProcess</code> 写 worker（<code>out/main/database-worker.js</code>）异步执行，渲染层与插件不得直接打开数据库文件。</p><h2 id=\"扫描与缩略图\">扫描与缩略图</h2><figure class=\"d-codebox d-mermaid\"><figcaption>📊 Mermaid 流程图 · 6 行</figcaption><pre class=\"d-code\"><code>graph LR\n  D[媒体目录] --&gt; S[增量扫描 worker]\n  S --&gt; DB[(SQLite 索引)]\n  DB --&gt; T[sharp 缩略图]\n  T --&gt; C[(缩略图缓存)]\n  UI[media:// 请求] --&gt; C</code></pre></figure><ul><li>扫描在独立 <code>utilityProcess</code>（<code>out/main/scan-worker.js</code>）执行，worker 只读不写库；增量扫描按路径 + mtime 跳过未修改文件。</li><li>缩略图按内容 hash 缓存在 <code>{userData}/thumbnails</code>，经 <code>media://thumb</code> 按需生成 64 / 320 / 512 三档；同文件同档位并发去重，全局生成并发上限 4。</li><li>删除进入回收站（软删除），可恢复或彻底删除；重命名与移动写入操作历史，可撤销。</li></ul><h2 id=\"插件访问图库\">插件访问图库</h2><p>插件读取媒体库必须走 <code>ctx.library</code>（声明 <code>library.read</code>），写操作分别需要 <code>library.write</code> / <code>library.delete</code> / <code>library.import</code>，不得自行扫描目录或读取数据库。插件私有文件读写走 <code>ctx.files</code>，且不得越出宿主分配的插件目录。</p>"
   },
   "doc007": {
    "id": "doc007",
    "title": "2.x 到 3.0 的迁移说明",
    "desc": "2.x 结束维护后的数据迁移、接口变化与文档入口调整。",
    "source": "AGENTS.md · docs/DEVELOPMENT.md",
-   "words": 443,
+   "words": 583,
    "mermaid": 0,
    "toc": [
     {
@@ -298,7 +298,7 @@
      "id": "文档变化"
     }
    ],
-   "html": "<h2 id=\"2.x已结束维护\">2.x 已结束维护</h2><p>2.x 的代码冻结在仓库 <code>legacy/</code> 中，仅作参考且只读，3.0 稳定后整体移除。3.0 不是 2.x 的续作，而是重写后的新架构，旧插件与旧脚本不能直接迁移。</p><h2 id=\"数据迁移\">数据迁移</h2><ul><li>图库媒体文件：在「设置 → 导入」中重新选择媒体根目录，宿主重新建立索引。</li><li>旧版本安装目录：安装器会把历史默认目录迁移到 <code>%LOCALAPPDATA%\\Programs\\MeowStarMap</code> 并清理残留。</li><li>同步数据：NikkiSync 以插件形式重新接入，按插件文档配置。</li></ul><h2 id=\"接口变化\">接口变化</h2><ul><li>IPC 统一为 <code>contract:call</code> + zod 契约，旧的分散通道不再提供。</li><li>插件必须使用新 manifest（<code>kind: extension</code>）与新 SDK；页面 / 视图 id 不得占用 <code>core:</code> 前缀。</li><li>分享、备份、共鸣录等能力不再内置于宿主，改由插件提供。</li></ul><h2 id=\"文档变化\">文档变化</h2><p>官网开发者区改为 3.0 文档集，按「快速开始 / 架构 / 插件开发 / 宿主能力 / 工程发布」组织；2.x 的内部设计文档不再对外提供。</p>"
+   "html": "<h2 id=\"2.x已结束维护\">2.x 已结束维护</h2><p>2.x 的代码冻结在仓库 <code>legacy/</code> 中，仅作参考且只读，3.0 稳定后整体移除。3.0 不是 2.x 的续作，而是重写后的新架构，旧插件与旧脚本不能直接迁移。</p><h2 id=\"数据迁移\">数据迁移</h2><ul><li>图库媒体文件：在「设置 → 导入」中重新选择媒体根目录，宿主重新建立索引。</li><li>旧版本安装目录：安装器会把历史默认目录迁移到 <code>%LOCALAPPDATA%\\Programs\\MeowStarMap</code> 并清理残留。</li><li>旧版 wxnn 数据：打包态启动时自动检测并合并进当前库（dev 下需显式设置 <code>MSM_LEGACY_IMPORT=1</code>）。</li><li>同步数据：NikkiSync 以插件形式重新接入，按插件文档配置。</li></ul><h2 id=\"接口变化\">接口变化</h2><ul><li>IPC 统一为 <code>contract:call</code> + zod 契约，旧的分散通道不再提供。</li><li>插件必须使用新 manifest（<code>kind: extension</code>）与新 SDK；页面 / 视图 id 不得占用 <code>core:</code> 前缀。</li><li>内置插件（默认 UI 与解码器）随宿主静态装配，旧版把解码能力当扩展插件安装的方式不再适用。</li><li>分享、备份、共鸣录等能力不再内置于宿主，改由插件提供。</li></ul><h2 id=\"文档变化\">文档变化</h2><p>官网开发者区改为 3.0 文档集，按「快速开始 / 架构设计 / 插件开发 / 宿主能力 / 工程与发布」五类组织，其中「运行时与发布」「工具链」作为二级分组；2.x 的内部设计文档不再对外提供。</p>"
   },
   "doc008": {
    "id": "doc008",
