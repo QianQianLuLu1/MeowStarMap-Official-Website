@@ -2524,6 +2524,13 @@ html[data-lang="ar"]{--font-sans:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabi
 html[data-lang="ar"] body{line-height:1.85}
 html[data-lang="fr"] body,html[data-lang="es"] body{--font-sans:"Inter","Segoe UI","Noto Sans",Arial,sans-serif}
 /* ═══ R52-I18N-FONT:END ═══ */
+/* ═══ R66-I18N-BOOT:BEGIN 首帧前语言包可见性保护（仅多文件版）═══
+   多文件版把六语词典从 shell 外置为 data/i18n.<lang>.js，首个包由 <head> 的引导脚本
+   parser-blocking 写入；引导脚本先挂 html[data-i18n-boot]，包到位（或确认缺席）后由引擎摘除。
+   单文件版从不设置该属性，本规则零副作用；不参与 RTL/主题任何级联。
+   回滚 = 删除本注释对 + <head> 内 I18N-BOOT 注释对之间内容。 */
+html[data-i18n-boot] body{visibility:hidden}
+/* ═══ R66-I18N-BOOT:END ═══ */
 /* ═══ R53-HOME-RHYTHM:BEGIN 首页布局节奏（仅一级首页；回滚＝删除本注释对） ═══ */
 body[data-view="landing"] #app{margin-inline:auto;padding:0}
 html[dir="rtl"] body[data-view="landing"] #app{padding:0}

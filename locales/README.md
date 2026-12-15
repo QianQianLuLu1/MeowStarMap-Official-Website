@@ -90,6 +90,23 @@ python perf/tools/build_site.py
   否则 `buildHomeGrid()` 抛错并回退中文首页。
 - `pages[].text` 是搜索语料（英文），非中英语种的搜索会同时匹配英文与中文语料。
 
+## 加载与分发（R66）
+
+译文只有两份拷贝，都是生成物，改译文后按「编辑流程」重跑即可：
+
+| 产物 | 形态 | 首帧开销 |
+|---|---|---|
+| 单文件 `Meow Star Map 官网.html` | 六个 `#i18n-*` 内联 JSON 块 | 0（离线自包含；引擎按需 `JSON.parse`，未激活语种零解析） |
+| 多文件 `site/data/i18n.<id>.js` | 每个语种一个 classic script，写入 `window.__I18NPACKS` | zh 0 个包；其它语种 en + 本语种 2 个包 |
+
+- `<head>` 的 `I18N-BOOT` 注释对负责首帧：按判定链取包并以 parser-blocking 写入，随后引擎摘除
+  `html[data-i18n-boot]`（该属性存在时 body 不可见，避免先出中文再跳译文）。
+- 切换语言：包已在内存则同步原子切换；不在则先 `__i18nLoadPack()` 取包再切，等待期界面保持原语言，
+  不会露出键名。语言菜单打开时 `prefetch()` 预取其余语种。
+- `t()` / `TN()` / `window.__i18n.*` 的既有调用方式与同步语义不变；单文件版不注入 `__i18nLoadPack`，
+  懒加载自动空转。
+- 完整清单与体积/测试数据见 [INVENTORY.md](INVENTORY.md)。
+
 ## 已知限制（有意取舍）
 
 1. 内联 Inter 子集只覆盖站内既有西文（当前 381 码位）。法语/西语的重音字符、俄文西里尔、阿拉伯文
