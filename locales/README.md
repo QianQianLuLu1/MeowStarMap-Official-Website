@@ -36,15 +36,37 @@ python perf/tools/build_site.py
 
 ## 键的两个归属（重要）
 
-键表共 **369 键**，按前缀分两层：
+键表共 **362 键**，按前缀分两层：
 
 | 层 | 前缀 | 键数 | 要求 |
 |---|---|---|---|
-| **MKT**（营销侧，6 语必填） | `about` `adv` `dl` `dt` `feat` `foot` `hero` `lang` `look` `nav` `palette` `pg` `stats` `theme` `title` `toast` | 282 | `ui.{en,fr,es,ru,ar}.json` 五个文件**键集合必须一致**；缺一即 `--check` 判 FAIL |
-| **BI**（工作区侧，只做中英） | `dev` `doc` `gate` `notice` `search` `top` `tut` | 87 | 这 7 个前缀的键**不允许**出现在 `ui.{fr,es,ru,ar}.json`，出现即判 FAIL，避免出现「半译」状态 |
+| **MKT**（营销侧，6 语必填） | `about` `adv` `dl` `dt` `feat` `foot` `hero` `lang` `look` `nav` `palette` `pg` `stats` `theme` `title` `toast` | 281 | `ui.{en,fr,es,ru,ar}.json` 五个文件**键集合必须一致**；缺一即 `--check` 判 FAIL |
+| **BI**（工作区侧，只做中英） | `dev` `doc` `gate` `notice` `search` `top` `tut` | 81 | 这 7 个前缀的键**不允许**出现在 `ui.{fr,es,ru,ar}.json`，出现即判 FAIL，避免出现「半译」状态 |
 
 > 注：`cta.*` 不在当前键表中，相关文案归入 `pg.*` / `dt.*`；
 > `title.*` 是 MKT 前缀，容易被误当成 BI，请勿混淆。
+
+### 复数键（唯一允许的派生键）
+
+`TN('key',n,'中文默认值')` 在运行期查的是 `key.one` / `key.other`（引擎 `tc()`，见单文件
+`R52-I18N` 引擎）。因此 `ui.en.json` 里**允许**并且**必须**为每个 `TN()` 基名补
+`<key>.one` 与 `<key>.other` 两条；缺失时英文界面会静默回落到中文默认值（`{{n}} 篇`）。
+
+- 只有 en 需要：zh 由 `tc()` 直接走中文默认值；BI 前缀本身不允许出现在 fr/es/ru/ar。
+- `--check` 会按源码里的 `TN()` 基名放行这两个后缀，其它任何「键表里没有的键」仍判 FAIL。
+- 当前 6 个 TN 基名：`dev.docsCount` `dev.catsTip` `dev.countPages` `dev.countGroups`
+  `dev.countDocs` `tut.allTip`（12 条复数键）。
+
+## 校验口径（`--check` 逐项）
+
+1. **parity**：五个非中文包的键集合 = MKT 键集合；en 额外允许 BI 键与上述复数键。
+2. **重复键**：同一文件内同名键出现两次即 FAIL（`json.load` 会静默覆盖，必须显式抓）。
+3. **空值 / 非法字符**：空串、`</script`、U+2028/2029、NUL、`undefined` 均 FAIL。
+4. **插值 parity**：译文里的 `{{x}}` 集合必须与中文默认值一致；多出未声明变量、漏掉已有变量都 FAIL。
+5. **中文残留**：非中文包正文出现汉字记 WARN（`pg.dl.o1.d` 的账号原名属白名单）。
+6. **教程包**：图片占位 48、页数 36、`mods` 9 与 `#tut-data` 同构。
+7. **零外链**：`@font-face` 计数、无外链 `<link>` / `<script src>` / `url(http)`。
+8. **数据行口径**：`#tut-data` / `#dev-data` 整行长度对齐生成基线，防止误改数据行。
 
 ## 写法约定
 
