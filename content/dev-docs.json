@@ -6,7 +6,7 @@
   "cats": 5,
   "groups": 2,
   "docs": 17,
-  "words": 13268,
+  "words": 15137,
   "mermaid": 3
  },
  "cats": [
@@ -419,7 +419,7 @@
    "title": "宿主能力总览",
    "desc": "渲染层与后台插件可用的插槽、权限和 SDK 能力一览。",
    "source": "docs/HOST-CAPABILITIES.md",
-   "words": 516,
+   "words": 890,
    "mermaid": 0,
    "toc": [
     {
@@ -443,14 +443,14 @@
      "id": "设计原则"
     }
    ],
-   "html": "<h2 id=\"渲染层插槽\">渲染层插槽</h2><ul><li><code>page</code>：独立页面与菜单入口。</li><li><code>gallery.view</code>：图库视图（与内置瀑布流 / 网格 / 列表 / 时间线并列）。</li><li><code>media.actions</code>：媒体详情或右键工具入口。</li><li><code>page.widget</code>：嵌入宿主指定页面的组件（如插件管理页）。</li><li><code>settings.section</code>：设置页分区。</li></ul><h2 id=\"后台能力\">后台能力</h2><ul><li><code>handlers</code> / <code>events</code> / <code>task</code>：RPC、事件与任务。</li><li><code>net.request</code> / <code>net.serve</code>：出站请求与本地服务。</li><li><code>library</code> / <code>files</code>：媒体库与插件私有文件。</li><li>宿主窗口、系统字体、诊断、图片保存、FFmpeg 等扩展能力按文档启用。</li></ul><h2 id=\"权限对照\">权限对照</h2><ul><li><code>library.read</code>：读取媒体元数据与缩略图；写 / 删分别需要 <code>library.write</code>、<code>library.delete</code>。</li><li><code>files.read</code> / <code>files.write</code>：插件私有目录读写。</li><li><code>net.request</code> / <code>net.listen</code>：联网与监听。</li><li><code>handlers.call</code>：调用其他插件暴露的 handler。</li></ul><h2 id=\"设计原则\">设计原则</h2><p>能力以「宿主注入、插件声明」为前提；宿主负责授权确认、密钥、卸载清理与安全边界。插件不是安全沙箱的例外，越权访问会被拒绝并记录日志。</p>"
+   "html": "<h2 id=\"渲染层插槽\">渲染层插槽</h2><ul><li><code>page</code>：独立页面与菜单入口；<code>menu.icon</code> 取宿主内置图标名（<code>chart</code> / <code>map</code> / <code>store</code> / <code>shield</code> 等），声明了 <code>manifest.icon</code> 的插件也可用自己的图片。</li><li><code>gallery.view</code>：图库视图（与内置瀑布流 / 网格 / 列表 / 时间线并列），组件会收到 <code>selection</code>。</li><li><code>media.actions</code>：单图详情浮层 + 图库多选栏；批量动作声明 <code>minFiles</code> / <code>maxFiles</code>。</li><li><code>page.widget</code>：嵌入宿主指定页面的组件（如 <code>core:sync</code>、<code>core:settings.plugins</code>）。</li><li><code>settings.section</code>：设置页分区。</li><li><code>main.handlers</code>：后台注册 handler，渲染层经 <code>ctx.handlers.call</code> 直调。</li></ul><h2 id=\"后台能力\">后台能力</h2><ul><li><code>handlers</code> / <code>events</code> / <code>task</code>：RPC、后台→渲染层事件与长任务进度。</li><li><code>net.request</code> / <code>net.serve</code> / <code>net.ws</code> / <code>net.probe</code>：出站请求、本地服务、受管 WSS 与只读探测。</li><li><code>library</code> / <code>files</code> / <code>identity</code>：媒体库、插件私有目录与 Ed25519 身份。</li><li>宿主窗口、系统字体、诊断、图片保存、视频叠加合成与 FFmpeg 等扩展能力按文档启用。</li></ul><h2 id=\"权限对照\">权限对照</h2><ul><li><code>library.read</code>：读取媒体元数据与缩略图；改写（软删除 / 恢复 / 重命名 / 复制移动）需要 <code>library.write</code>，物理删除需要 <code>library.delete</code>，路径式入库需要 <code>library.import</code>。</li><li><code>files.read</code> / <code>files.write</code>：插件私有目录读写。</li><li><code>net.request</code> / <code>net.listen</code> / <code>net.ws</code> / <code>net.probe</code> / <code>net.p2p</code>：联网、监听、受管 WSS、探测与点对点传输。</li><li><code>handlers.call</code>：调用其他插件暴露的 handler。</li><li>其余声明只记录、不代表能力存在；权限不是安全沙箱。</li></ul><h2 id=\"设计原则\">设计原则</h2><p>能力以「宿主注入、插件声明」为前提；宿主负责授权确认、密钥、卸载清理与安全边界。插件不是安全沙箱的例外，越权访问会被拒绝并记录日志。</p>"
   },
   "doc013": {
    "id": "doc013",
    "title": "媒体库与文件服务",
    "desc": "ctx.library / ctx.files 的读写接口、缩略图与浏览器发现。",
    "source": "docs/HOST-CAPABILITIES.md",
-   "words": 487,
+   "words": 1239,
    "mermaid": 0,
    "toc": [
     {
@@ -469,14 +469,14 @@
      "id": "本地服务与发现"
     }
    ],
-   "html": "<h2 id=\"媒体库接口\">媒体库接口</h2><ul><li><code>library.list</code> / <code>library.get</code>：按条件分页查询媒体与单条详情。</li><li><code>library.count</code>：统计数量，用于仪表盘。</li><li><code>library.trash</code> / <code>library.restore</code> / <code>library.permanentDelete</code>：回收站操作。</li><li><code>library.rename</code> / <code>library.transfer</code>：重命名与批量转移分类。</li></ul><p>以上接口都需要 <code>library.read</code>，写操作额外声明对应权限。插件不得直接打开 SQLite、读取数据库文件或自行扫描图库目录。</p><h2 id=\"文件与缩略图\">文件与缩略图</h2><ul><li>插件私有文件读写走 <code>ctx.files</code>（<code>files.read</code> / <code>files.write</code>），写入不得越出宿主分配的目录。</li><li>缩略图由宿主生成并缓存，插件通过媒体 ID 获取，不自行解码大图。</li><li>保存图片使用宿主 <code>media:save-image</code>，由用户选择目标位置。</li></ul><h2 id=\"本地服务与发现\">本地服务与发现</h2><p>需要被浏览器访问（如局域网相册）时，插件声明 <code>listeners</code> 并调用 <code>ctx.net.serve()</code>；宿主负责端口、证书身份与授权提示，并在网络上广播可发现信息。多个插件可各自运行独立监听器。</p>"
+   "html": "<h2 id=\"媒体库接口\">媒体库接口</h2><ul><li><code>library.list</code> / <code>library.get</code> / <code>library.count</code>：稳定分页（默认 200、上限 500）、单条详情与总数统计。</li><li><code>library.trash</code> / <code>library.restore</code>：软删除与恢复（1–500 条），只改库内状态，不移动物理文件。</li><li><code>library.rename</code>：重命名并保留扩展名，同步库内路径与撤销历史。</li><li><code>library.transfer(ids, mode, targetDir)</code>：把文件<strong>复制或移动</strong>到目标目录（<code>copy</code> / <code>move</code>），用于文件搬迁而非分类转移；移动后同步库内路径。</li><li><code>library.import({ items, removeSource? })</code>：把 <code>ctx.files</code> 暂存文件迁入图库（路径式入库），宿主重算 sha256 去重、重名加序号、解析宽高，默认移走暂存文件；单次 ≤ 50 项。</li><li><code>library.permanentDelete</code> / <code>library.emptyTrash</code>：物理删除与清空回收站，带失败熔断与记录保留。</li></ul><p>读取需要 <code>library.read</code>；写操作分别需要 <code>library.write</code> / <code>library.delete</code> / <code>library.import</code>。插件不得直接打开 SQLite、读取数据库文件或自行扫描图库目录。</p><h2 id=\"文件与缩略图\">文件与缩略图</h2><ul><li>插件私有文件读写走 <code>ctx.files</code>（<code>files.read</code> / <code>files.write</code>），写入不得越出宿主分配的 <code>{userData}/plugin-files/&lt;插件名&gt;</code>；读取 ≤ 16MB、单次写入 ≤ 8MB、暂存单文件 ≤ 2GB。</li><li>私有目录里的图片可用 <code>plugin://&lt;插件&gt;/__files__/&lt;路径&gt;</code> 直接在渲染层展示（仅 webp / png / jpg / jpeg，<code>no-store</code>），无需 base64 IPC；安装目录资源仍是 <code>plugin://&lt;插件&gt;/&lt;路径&gt;</code>。</li><li>缩略图由宿主生成并缓存，插件在 <code>net.serve</code> 中返回 <code>{ thumbnail: { mediaId, quality? } }</code> 即可复用，不接触缩略图路径；<code>file</code> 与 <code>thumbnail</code> 输出都需 <code>library.read</code>。</li><li>保存图片使用宿主 <code>media:save-image</code>；批量导出先经 <code>import:pick-directory</code> 选目录，再带 <code>targetDir</code> 逐张写入。</li></ul><h2 id=\"本地服务与发现\">本地服务与发现</h2><p>需要被浏览器访问（如局域网相册）时，插件声明 <code>listeners</code> 并调用 <code>ctx.net.serve()</code>；<code>browser: true</code> 使用独立本地 CA 签发的浏览器可信证书，<code>origins</code> 与 <code>strictPort</code> 由宿主处理 CORS / PNA 与端口回退。<code>GET https://127.0.0.1:27126/.well-known/meowstarmap/services</code> 只返回 endpoint 元数据（不含 token），鉴权仍由插件负责；多个插件可各自运行独立监听器。</p>"
   },
   "doc014": {
    "id": "doc014",
    "title": "窗口、字体、诊断与 FFmpeg",
    "desc": "分离窗口、系统字体、宿主诊断、图片保存与视频渲染工具链。",
    "source": "docs/HOST-CAPABILITIES.md · docs/DEVELOPMENT.md",
-   "words": 536,
+   "words": 1279,
    "mermaid": 0,
    "toc": [
     {
@@ -500,7 +500,7 @@
      "id": "浏览器本地信任"
     }
    ],
-   "html": "<h2 id=\"窗口能力\">窗口能力</h2><ul><li><code>window</code> 通道：创建分离窗口、控制聚焦与置顶；<code>window:raise-popups</code> 用于唤起插件弹窗。</li><li>插件页面可打开独立窗口承载长时间任务，窗口生命周期随插件停用回收。</li></ul><h2 id=\"系统资源\">系统资源</h2><ul><li><code>media:save-image</code>：系统保存对话框 + 写入图片。</li><li><code>system:fonts</code>：枚举系统字体，供信息卡、水印等排版使用。</li><li><code>app:diagnostics</code>：收集宿主、插件与环境诊断信息，供「宿主检查」类插件展示。</li><li><code>import:pick-directory</code>：选择导入目录，前台恢复窗口后返回选中路径。</li></ul><h2 id=\"FFmpeg工具链\">FFmpeg 工具链</h2><ul><li><code>tools:ffmpeg:status</code> / <code>tools:ffmpeg:install</code> / <code>tools:ffmpeg:reveal</code>：按需下载、安装与定位 FFmpeg。</li><li><code>media:render-video</code>：插件提交帧序列与编码参数，由宿主调用 FFmpeg 合成视频并汇报进度。</li><li>默认下载源在部分网络下较慢，宿主支持候选源测速与失败自动切换；也可由插件声明自托管镜像。</li></ul><h2 id=\"浏览器本地信任\">浏览器本地信任</h2><p>需要被浏览器访问的本地服务使用宿主生成的本地 CA 与站点证书；用户按引导信任一次即可，插件不接触私钥。开发调试可经 <code>net.listen</code> 的 dev-cert 流程获取临时证书。</p>"
+   "html": "<h2 id=\"窗口能力\">窗口能力</h2><ul><li><code>window</code> 通道：窗口状态、最小化 / 最大化 / 关闭、全屏与 <code>window:raise-popups</code>（把插件子窗口置顶聚焦，规避 Windows 前台锁）。</li><li>插件可用 <code>window.open('about:blank', 名称, 'width=…,height=…')</code> 开独立窗口，复制主题与样式后用 <code>MSM_HOST.ReactDOMClient.createPortal</code> 渲染；插件代码仍运行在主窗口渲染进程，<code>ctx.invoke</code> / <code>ctx.handlers</code> 照常可用，子窗口随主窗口关闭。</li></ul><h2 id=\"系统资源\">系统资源</h2><ul><li><code>media:save-image</code>：系统保存对话框 + 写入图片（单张 ≤ 48MB，PNG / JPEG / WebP；可带 <code>targetDir</code> 跳过对话框批量写入）。</li><li><code>system:fonts:list</code> / <code>system:fonts:install</code> / <code>system:fonts:read</code>：枚举字体族、为当前用户安装 TTF / OTF / TTC（写 <code>%LOCALAPPDATA%\\Microsoft\\Windows\\Fonts</code> + HKCU，无需管理员）、读取字体文件供 <code>FontFace</code> 预览，供信息卡、水印等排版使用。</li><li><code>app:diagnostics</code>：系统版本、Windows 激活、宿主签名与 app.asar 哈希，供「宿主检查」类插件展示。</li><li><code>import:pick-directory</code>：后台触发时宿主先把主窗口带到前台再弹目录选择框，取消 / 完成 / 异常后恢复原本隐藏、最小化、置顶与焦点状态。</li></ul><h2 id=\"FFmpeg工具链\">FFmpeg 工具链</h2><ul><li>契约只有 <code>tools:ffmpeg:status</code> / <code>tools:ffmpeg:install</code>：检查与按需下载，没有定位或打开目录的通道。</li><li>FFmpeg 不打进安装包，首次使用时下载到 <code>{userData}/tools/ffmpeg</code>（无需管理员）。</li><li>构建期用 <code>MSM_FFMPEG_SOURCES</code> 注入多个候选源（JSON 数组或逗号分隔的 <code>url#sha256</code>，可同时放自有镜像与 gyan.dev essentials；未配置时默认 gyan.dev），运行时逐个测速选最快、校验 sha256、失败自动切换下一个源；运行时同名环境变量可覆盖，旧的 <code>MSM_FFMPEG_URL</code> / <code>MSM_FFMPEG_SHA256</code> 仍按单一源兼容。</li><li><code>media:render-video</code>：把插件生成的透明 PNG 叠加图逐帧合进视频并另存 MP4（保留原声，叠加图 ≤ 48MB）；FFmpeg 未就绪时返回 <code>message</code> 而不抛错。</li></ul><h2 id=\"浏览器本地信任\">浏览器本地信任</h2><p>需要被浏览器访问的本地服务使用宿主生成的本地 CA 与站点证书（SAN 覆盖 <code>localhost</code> / <code>127.0.0.1</code> / <code>wxnn.local</code>，只监听 <code>127.0.0.1</code>），根证书装入 CurrentUser 受信任根，插件不接触私钥。该根证书在卸载时不会自动删除，需要移除时用证书管理器按指纹删除。开发调试用 <code>npm run dev-cert</code> 生成 Dev CA 与 <code>localhost</code> 叶子证书（<code>--no-install</code> 只生成、<code>--reset</code> 重建），仅限开发机，不得分发。</p>"
   },
   "doc015": {
    "id": "doc015",
