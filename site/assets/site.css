@@ -2524,6 +2524,25 @@ html[data-lang="ar"]{--font-sans:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabi
 html[data-lang="ar"] body{line-height:1.85}
 html[data-lang="fr"] body,html[data-lang="es"] body{--font-sans:"Inter","Segoe UI","Noto Sans",Arial,sans-serif}
 /* ═══ R52-I18N-FONT:END ═══ */
+/* ═══ R66-I18N-BOOT:BEGIN 首帧前语言包可见性保护（仅多文件版）═══
+   多文件版把六语词典从 shell 外置为 data/i18n.<lang>.js，首个包由 <head> 的引导脚本
+   parser-blocking 写入；引导脚本先挂 html[data-i18n-boot]，包到位（或确认缺席）后由引擎摘除。
+   单文件版从不设置该属性，本规则零副作用；不参与 RTL/主题任何级联。
+   回滚 = 删除本注释对 + <head> 内 I18N-BOOT 注释对之间内容。 */
+html[data-i18n-boot] body{visibility:hidden}
+/* ═══ R66-I18N-BOOT:END ═══ */
+/* ═══ R66-I18N-FIT:BEGIN 长文本 / 字形宽度韧性（六语）═══
+   法语、西语、俄语同一条文案比中文长 30%~60%，阿拉伯语竖排字面更宽；下列三条只做
+   「最弱介入」：不新增断点、不改网格、不动主题令牌，回滚 = 删除本注释对。
+   1) 标题允许在超长单词处断行（768px 下 Acknowledgements 曾越出 118px 卡片 9px）；
+   2) 导航圆钮在 .lp-links（overflow-x:auto 的 flex）里会被长语种文案挤扁，
+      与 .lp-gh 同口径改为不收缩，横向余量交回 .lp-links 自身滚动；
+   3) RTL 镜像层的 #app padding（留给右侧侧栏 306px）会盖掉 identity 的全幅 padding:0，
+      实测阿拉伯语 360px 下身份门整体左移出屏（left=-122），按视图收复。 */
+html[lang] body #app :is(h1,h2,h3,h4){overflow-wrap:break-word}
+#lp-nav .lp-themebtn{flex:0 0 auto}
+html[dir="rtl"] body[data-view="identity"] #app{padding:0}
+/* ═══ R66-I18N-FIT:END ═══ */
 /* ═══ R53-HOME-RHYTHM:BEGIN 首页布局节奏（仅一级首页；回滚＝删除本注释对） ═══ */
 body[data-view="landing"] #app{margin-inline:auto;padding:0}
 html[dir="rtl"] body[data-view="landing"] #app{padding:0}

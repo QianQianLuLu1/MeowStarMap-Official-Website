@@ -4,9 +4,9 @@
 
 > **当前基线 R64（20261215），内容于 2026-12-11 按 3.0 更新**：产品文案、隐私说明与开发者文档已对齐 3.0；用户教程入口暂时下架（旧链接重定向首页，教程资产保留待重写）；R64 起全站页面跳转与浮层/抽屉统一为「触发元素锚点」空间连续动效。
 >
-> - **单文件版** `Meow Star Map 官网.html`：**23,207,359 B（22.13 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典与 i18next 23.16.8 运行时（MIT）。
-> - **多文件版** [`site/`](site/)：首屏阻塞 **1,474,420 B（1.41 MiB）**（`site/index.html` 567,689 B + `site/assets/site.css` 906,731 B）。开发者文档按需加载；教程数据与截图仍随产物发布但入口已下架，落地页不再请求。
-> - **六语 i18n**（zh / en / fr / es / ru / ar）：译文唯一编辑入口是 [`locales/`](locales/README.md)，由 `perf/tools/build_i18n.py` 单向注入。
+> - **单文件版** `Meow Star Map 官网.html`：**23,260,283 B（22.18 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典与 i18next 23.16.8 运行时（MIT）。
+> - **多文件版** [`site/`](site/)：首屏阻塞 **1,334,482 B（1.27 MiB）**（`site/index.html` 426,761 B + `site/assets/site.css` 907,721 B）。开发者文档按需加载；六语词典按语种外置到 `site/data/i18n.<lang>.js`（中文首屏零包、其它语种只取 en + 本语种）；教程数据与截图仍随产物发布但入口已下架，落地页不再请求。
+> - **六语 i18n**（zh / en / fr / es / ru / ar）：译文唯一编辑入口是 [`locales/`](locales/README.md)，由 `perf/tools/build_i18n.py` 单向注入；资源清单与加载机制见 [`locales/INVENTORY.md`](locales/INVENTORY.md)。
 >
 > 版本与基线变化见 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -72,6 +72,7 @@
 | `perf/tools/build_content.py` | canonical 数据：`--check` 校验 / `--write` 注入 HTML 数据块 |
 | `perf/tools/build_i18n.py` | 六语 i18n：`--extract` 抽键表快照 → `--check` 校验 parity / 占位 → `--write` 注入单文件 |
 | `perf/tools/build_site.py` | 由单文件生成多文件版 `site/`（数据外置、按需加载、懒加载、预取） |
+| `perf/tools/test_i18n.mjs` | 六语全场景回归（首帧/切换/RTL/复数/布局；零依赖，直接驱动本机 Chrome） |
 | `perf/tools/extract_shots.py` | 历史 PNG 输入工具；当前 `#tut-data` 已是 WebP，不能从当前源提取 PNG |
 | `perf/tools/convert_shots.py` | PNG → 无损 WebP（`method=6, exact`）+ 逐像素复核 |
 | `perf/tools/build_lossless.py` | 历史 PNG→WebP 重建工具；当前 WebP 源不适用 |
@@ -86,6 +87,7 @@ python perf/tools/build_i18n.py --extract    # 中文默认值有改动时刷新
 python perf/tools/build_i18n.py --check      # 校验译文与锚点
 python perf/tools/build_i18n.py --write      # 注入单文件
 python perf/tools/build_site.py             # 再生 site/
+node perf/tools/test_i18n.mjs               # 六语全场景回归（六语 × 单文件/多文件）
 ```
 
 `perf/assets/`、`perf/dist/` 为可重建产物，已 gitignore。
@@ -94,6 +96,7 @@ python perf/tools/build_site.py             # 再生 site/
 
 - **单文件自包含**：站内资源以 `data:` 内联，图标与字体子集均为 `data:`；唯一外部请求是百度统计脚本。
 - **数据块由脚本注入**：`content/tutorial.json` / `content/dev-docs.json` 是 canonical source，`#tut-data` / `#dev-data` 由 `build_content.py --write` 注入；六语词典块 `#i18n-*` 由 `build_i18n.py` 维护。
+- **语言包按需加载**：单文件版六语内联（离线自包含）；多文件版由 `build_site.py` 拆成 `site/data/i18n.<lang>.js`，`<head>` 的 `I18N-BOOT` 按判定链首帧只取「en + 当前语种」，其余语种在语言菜单打开时预取。`t()` 仍是同步取值，切换语言不闪、不露键名。
 - **注释对组织**：活动 CSS/JS 层按 `RNN:BEGIN/END` 注释对组织，便于整体回滚；定位用 grep 锚点。
 - **中文字体子集**：内嵌 Noto Sans SC 按站点字符子集化；新增西文/西里尔/阿拉伯文超出 Inter 子集（381 码位）时按字形回落系统字体。
 - **主题与偏好存于浏览器 `localStorage`**（`nikki_theme` / `nikki_look` / `nikki_lp_theme` / `nikki_role` / `nikki_lang`），站点不收集、不上传任何用户数据。
@@ -105,8 +108,9 @@ content/                  教程/开发者数据 canonical source
   tutorial.json            9 模块 / 36 页 / 48 张图（入口下架，资产保留）
   dev-docs.json            6 板块 / 2 子分类 / 22 篇（3.0 文档集）
 Meow Star Map 官网.html   单文件交付源（数据块由 build_content.py 注入）
-site/                     多文件线上版（build_site.py 生成：外壳 + 按需加载的数据/图片 + 词典内联）
+site/                     多文件线上版（外壳 + 按需加载的数据/图片 + 语言包外置 data/i18n.<lang>.js）
 locales/                  六语译文（唯一编辑入口：ui.{en,fr,es,ru,ar}.json + tutorial.en.json + ui.zh.json 键表快照）
+  INVENTORY.md            资源清单、加载机制与 R66 变更说明
 perf/                     构建工具链
 README.md                 本文件
 CHANGELOG.md              基线 / 版本变化记录
