@@ -3,10 +3,10 @@
  "builtAt": "2026-12-15",
  "root": "MeowStarMap (3.0)",
  "stats": {
-  "cats": 5,
+  "cats": 6,
   "groups": 2,
-  "docs": 17,
-  "words": 16010,
+  "docs": 20,
+  "words": 23128,
   "mermaid": 3
  },
  "cats": [
@@ -77,6 +77,19 @@
      ]
     }
    ]
+  },
+  {
+   "id": "d-motion",
+   "emoji": "🎞️",
+   "name": "交互动效",
+   "desc": "动效偏好、实现清单与兼容性验证。",
+   "kb": false,
+   "pages": [
+    "doc018",
+    "doc019",
+    "doc020"
+   ],
+   "groups": []
   },
   {
    "id": "d-eng",
@@ -594,6 +607,119 @@
     }
    ],
    "html": "<h2 id=\"两类数据通道\">两类数据通道</h2><ul><li>本地报告文件：开发与诊断用的结构化构建 / 运行报告，不随客户端上传。</li><li>匿名埋点：仅从白名单日志事件（当前为 <code>app.launch</code>）抽取，经有界队列后台发送；失败只记日志，不阻塞启动。</li></ul><h2 id=\"端点与隐私\">端点与隐私</h2><ul><li>上报端点必须构建期注入 <code>MSM_TELEMETRY_URL</code>（客户端与安装器各自注入），发布包不依赖用户机器环境变量。</li><li>dev / 冒烟默认不上报，<code>MSM_TELEMETRY_FORCE=1</code> 才强制开启，<code>MSM_TELEMETRY_DISABLED=1</code> 关闭；dev 默认端点指向 <code>http://127.0.0.1:8787/api/v1/telemetry/events</code>。</li><li>上报入口不鉴权，服务端以有界队列接收（202 / 429 / 413），按 UTC+8 切日并用唯一键去重，统计 DAU 与安装 / 卸载 / 安装异常。</li><li>客户端只上报随机设备 UUID 与日维度计数，不采集媒体内容、路径或账号信息。</li></ul><h2 id=\"管理后台\">管理后台</h2><p>管理后台位于独立私有仓库 <code>MeowStarMap-Admin</code>，提供版本发布、灰度与统计查看。账号采用邮箱注册、角色权限与审核流程；后台与客户端仓库分离，客户端不包含后台代码或接口约定。</p><h2 id=\"排障\">排障</h2><p>客户端日志集中在 <code>{userData}/logs/main.log</code>（JSON Lines）。安装器异常上报带 <code>installDir</code>、错误摘要与日志末行（文本按字符截断 200）；远程诊断时优先收集该日志与版本信息。</p>"
+  },
+  "doc018": {
+   "id": "doc018",
+   "title": "交互动效接入指南",
+   "desc": "四档模式、五个分组、技术选型与插件接入步骤。",
+   "source": "docs/UI-MOTION.md",
+   "words": 2554,
+   "mermaid": 0,
+   "toc": [
+    {
+     "lv": 1,
+     "text": "设置与模式",
+     "id": "设置与模式"
+    },
+    {
+     "lv": 1,
+     "text": "分组与覆盖范围",
+     "id": "分组与覆盖范围"
+    },
+    {
+     "lv": 1,
+     "text": "技术选型",
+     "id": "技术选型"
+    },
+    {
+     "lv": 1,
+     "text": "集成步骤",
+     "id": "集成步骤"
+    },
+    {
+     "lv": 1,
+     "text": "配置与性能",
+     "id": "配置与性能"
+    }
+   ],
+   "html": "<p>3.0 的交互动效已并入内置 UI 与渲染层，开发版启动即可生效。本篇说明设置入口、覆盖范围与插件接入方式；文件级改动见「交互动效实现清单」，实测数据与降级边界见「交互动效兼容性与排障」。</p><h2 id=\"设置与模式\">设置与模式</h2><p>入口为 <strong>设置 → 外观 → 交互动效</strong>，切换后立即生效。「预览弹窗动效」可体验打开与关闭过程，按 Esc 或点遮罩退出；「恢复默认」回到自动模式并开启所有分组。</p><ul><li><strong>自动</strong>：默认选择。通常显示完整动效，系统开启「减少动态」后切为精简，解除后恢复。</li><li><strong>完整</strong>：开启轻按缩放、轻微回弹、滑动与淡入淡出，保留手动选择并忽略系统的减少动态偏好。</li><li><strong>精简</strong>：以短淡入和颜色变化为主，移除大幅移动、回弹、自动轮播与惯性滚动。</li><li><strong>关闭</strong>：直接显示最终状态，保留键盘焦点、选中状态、进度数值和操作结果。</li></ul><p>分组开关分别管理控件与表单、页面与导航、弹窗与浮层、加载与操作结果、图库与媒体。关闭总模式会记住分组选择；视频播放、手动启动的幻灯片、扩展自绘内容和独立窗口保留自身行为，不受宿主总开关影响。</p><h2 id=\"分组与覆盖范围\">分组与覆盖范围</h2><p>动效参考 Apple 的弹簧交互设计，采用轻微回弹与可中断过渡；下列时长为项目预设，单位为毫秒。</p><ul><li><strong>控件</strong>：按下 80，缩至 97% 并降低不透明度，释放 180，悬停与焦点颜色 120；覆盖按钮、图标、主题卡、输入框与链接。</li><li><strong>选择</strong>：圆点、勾与分段指示器 200，方向箭头随开合变化。</li><li><strong>导航</strong>：侧栏宽高、圆角与指示器 250，页面内容 200，内置普通页上移 6px；铺满窗口的页面只淡入。</li><li><strong>弹层</strong>：遮罩淡入，面板从 96% 与下方 8px 回到原位，进入 240、退出 150，菜单进入 180。</li><li><strong>图库</strong>：新缩略图淡入与缩放 300，悬停放大至 103%，瀑布流重排 480、错峰间隔 10、上限 80。</li><li><strong>首页</strong>：横向切换 3000，自动间隔 8000，单张图片缓慢推进 18000。</li><li><strong>工具栏</strong>：吸附与还原 360，筛选与视图胶囊的推拉 320。</li><li><strong>媒体</strong>：详情面板开合时主图平移与缩放，手动旋转平滑过渡。</li><li><strong>加载与结果</strong>：加载占位、任务进度、状态图标与 180 的结果提示。</li></ul><p>宿主的 13 个内置入口共用同一套策略：首页与画廊处于同一滚动面并保留实例，轮播可暂停、离屏或窗口隐藏时停播；分类、游戏档案与回收站覆盖新建、改名、恢复与永久删除的结果反馈；同步与插件管理覆盖刷新、授权、安装、卸载与端点检查；导入、操作历史、诊断、外观与关于均以就地反馈呈现，保存失败时回读生效配置或保留草稿。</p><h2 id=\"技术选型\">技术选型</h2><p>渲染层使用 Motion（MIT，约 3.6 万星），以 <code>LazyMotion</code> 同步引入 <code>domAnimation</code>，不依赖网络加载；<code>AnimatePresence</code> 负责条件渲染时的退场周期，适合需要中途关闭、重新打开并归还焦点的面板。</p><p>普通控件沿用 CSS 伪类与主题令牌，复用玻璃材质；切页调用 Web Animations API，页面变化时取消上一段过渡；滚动与列表更新复用 Motion 的帧调度，避免为万条记录分别创建动画实例。样式作用域依赖 Electron 渲染器的 <code>@scope</code> 支持。</p><h2 id=\"集成步骤\">集成步骤</h2><ol><li>在 <code>meow-star-map/</code> 安装锁文件中的依赖（全新检出用 <code>npm ci</code>），锁文件固定 Motion 15.0.2。</li><li>渲染入口在 React 挂载前调用 <code>initMotion(hasHardwareAcceleration())</code>；根组件用 <code>MotionProvider</code> 加载 <code>domAnimation</code>，只在复杂浮层使用 Motion 组件。</li><li>优先复用 <code>core-ui/components/ui.tsx</code> 的控件；<code>data-msm-scope</code> 内的原生控件自动响应，自定义交互元素用 <code>data-msm-ui=\"control\"</code> 并实现键盘与焦点；扩展插槽外框标记 <code>data-msm-extension</code>，样式作用域在此终止。</li><li>需要局部动效的元素用 <code>data-msm-motion</code> 标识分组，读取 <code>useMotionSettings().level(group)</code> 控制 JavaScript 计时器、滚动与媒体；时长用 <code>motionMs</code> 与 <code>--msm-*</code> 变量共享。</li><li>浮层用常驻 <code>MotionPresence</code> 包住条件子元素，采用 <code>MotionSurface</code> 的 <code>panel</code> / <code>fade</code> / <code>menu</code> / <code>toast</code> 预设；模态窗口通过 <code>DialogPortal</code> 与 <code>DialogLayer</code> 挂到 body。</li><li>结果用 <code>Feedback</code> 就地呈现：业务请求成功后才显示成功，错误用 <code>role=\"alert\"</code>，一般结果用 <code>role=\"status\"</code>；操作不等待动画结束。</li><li>完成后运行 <code>npm run typecheck</code>、<code>npm run lint</code>、<code>npm test</code> 与 <code>npm run build</code>，再按兼容性报告验证真实客户端。</li></ol><figure class=\"d-codebox\"><figcaption>💻 TSX · 9 行</figcaption><pre class=\"d-code\"><code>&lt;MotionPresence&gt;\n  {open &amp;&amp; (\n    &lt;MotionSurface group=\"feedback\" preset=\"toast\"&gt;\n      &lt;Feedback kind=\"success\"&gt;已保存&lt;/Feedback&gt;\n    &lt;/MotionSurface&gt;\n  )}\n&lt;/MotionPresence&gt;</code></pre></figure><h2 id=\"配置与性能\">配置与性能</h2><p>偏好保存在当前客户端的 <code>localStorage</code>，键为 <code>msm.ui.motion.v1</code>；读取异常回退默认值，写入失败会在外观页提示仅当前会话有效。无需迁移数据库，IPC 与主进程接口不变；插件 SDK 提供只读 <code>ctx.ui.motion</code>（快照、变化订阅与预设时长），让第三方自绘内容跟随同一偏好。</p><figure class=\"d-codebox\"><figcaption>💻 JSON · 11 行</figcaption><pre class=\"d-code\"><code>{\n  \"mode\": \"auto\",\n  \"groups\": {\n    \"controls\": true,\n    \"navigation\": true,\n    \"overlays\": true,\n    \"feedback\": true,\n    \"gallery\": true\n  }\n}</code></pre></figure><ul><li>全局或分组关闭时，该范围直接显示最终状态；只有自动模式跟随 <code>prefers-reduced-motion</code>，系统减少透明度单独控制材质。</li><li>硬件加速不可用或逻辑处理器为 1–4 个时，后台任务初始压力至少为 1；输入、滚动、窗口调整与动效期间共享短采样窗口，页面隐藏时取消采样。</li><li>连续两个慢窗口增加一级后台压力，连续五个稳定窗口且距上次调整至少 3 秒后恢复一级；压力为 0、1、2 时每批最多新增 16、8、4 张屏外卡片。</li><li>根节点 <code>data-motion</code> 与 <code>data-motion-&lt;分组&gt;</code> 只反映用户与系统的视觉偏好；<code>getWorkPressure()</code> 单独读取调度压力，不触发全局样式或模式切换，采样仅在本地进行。</li></ul>"
+  },
+  "doc019": {
+   "id": "doc019",
+   "title": "交互动效实现清单",
+   "desc": "接入边界、文件级改动、运行命令与连续交互核查。",
+   "source": "docs/UI-MOTION-HANDOFF.md",
+   "words": 2672,
+   "mermaid": 0,
+   "toc": [
+    {
+     "lv": 1,
+     "text": "接入边界",
+     "id": "接入边界"
+    },
+    {
+     "lv": 1,
+     "text": "文件级改动",
+     "id": "文件级改动"
+    },
+    {
+     "lv": 1,
+     "text": "集成与运行",
+     "id": "集成与运行"
+    },
+    {
+     "lv": 1,
+     "text": "连续交互核查",
+     "id": "连续交互核查"
+    },
+    {
+     "lv": 1,
+     "text": "回退与定位",
+     "id": "回退与定位"
+    }
+   ],
+   "html": "<p>交互动效已随客户端默认接入。本篇按「边界 → 文件 → 运行 → 核查」列出实现清单，供二次开发与排查时定位；使用说明见「交互动效接入指南」，实测数据见「交互动效兼容性与排障」。</p><h2 id=\"接入边界\">接入边界</h2><p>内置按钮、表单、图库与弹窗由 <code>core-ui</code> 管理；页面挂载、标题栏、任务进度与扩展弹窗容器由 Shell 负责，两处共用同一套用户偏好与过渡规则。第三方页面、图库视图、设置分区、卡片与浮层只处理公共外框，扩展自绘内容保留自有样式、事件与状态。</p><p>主进程、preload 与数据库保持原样；插件 SDK 仅新增渲染层只读 <code>ctx.ui.motion</code>（快照、变化订阅与预设时长），让插件按同一偏好适配自绘内容，契约见插件开发指南的「动效适配约定」。</p><h2 id=\"文件级改动\">文件级改动</h2><p>以下路径均在 <code>meow-star-map/</code> 内，仓库级说明同步到 <code>AGENTS.md</code>、开发指南与客户端 README。</p><ul><li><strong>依赖</strong>：<code>package.json</code> 与 <code>package-lock.json</code> 固定 Motion 15.0.2，新增 4 个运行时包；发布前核对镜像地址与安装包体积。</li><li><strong>动效内核</strong>：<code>plugins-builtin/core-ui/motion/</code> 新增 <code>policy.ts</code>（偏好解析与后台预算）、<code>settings.ts</code>（偏好订阅）、<code>index.tsx</code>（帧采样、动效组件与就近反馈），配套 <code>policy.test.ts</code> 与 <code>settings.test.ts</code>，覆盖异常配置、分组覆盖、减少动态、慢帧保持完整效果与监听清理。</li><li><strong>主题层</strong>：<code>src/renderer/src/theme/motion.css</code> 新增，<code>tokens.css</code> 与 <code>glass-support.ts</code> 调整，分离滤镜支持判断与硬件调度，限定控件作用域并保留玻璃主题。</li><li><strong>插件 UI</strong>：<code>src/shared/plugin-ui/liquid-glass.tsx</code> 在组件内部复用法线贴图、分片生成与异步编码，公开接口不变；<code>src/shared/plugin-sdk/index.ts</code> 新增只读 <code>ui.motion</code> 类型（<code>PluginMotionApi</code>、<code>PluginMotionState</code>、分组与档位）。</li><li><strong>渲染入口</strong>：<code>main.tsx</code>、<code>App.tsx</code> 与新增的 <code>plugin-host/motion.ts</code>，首帧前解析设置，接入 Provider、菜单、页面切换与状态栏，保留首页与画廊实例，并向插件 ctx 注入动效偏好桥接。</li><li><strong>Shell</strong>：<code>PluginErrorBoundary.tsx</code>、<code>ScrollIndicator.tsx</code>、<code>TaskOverlay.tsx</code>、<code>overlay-host.tsx</code>、<code>media-detail-host.tsx</code>，覆盖宿主错误、滚动指示、并发任务、未知进度、扩展共用浮层与焦点归还。</li><li><strong>core-ui 组件</strong>：新增 <code>MotionSettings.tsx</code>，调整 <code>ui.tsx</code>、<code>Segmented.tsx</code>、<code>Select.tsx</code>，实现四档五组、真实弹窗预览、默认值、键盘选择与下拉退场。</li></ul><p>页面侧路径相对于 <code>meow-star-map/plugins-builtin/core-ui/</code>：<code>AppearancePage.tsx</code>、<code>SettingsPage.tsx</code>、<code>ImportPage.tsx</code> 提供外观入口、配置保存与失败回读；<code>CategoriesPage.tsx</code>、<code>ProfilesPage.tsx</code>、<code>use-profiles.ts</code> 覆盖改名、删除结果与草稿保留；<code>GalleryPage.tsx</code>、<code>RecycleBinPage.tsx</code> 处理选中、筛选、批量操作、恢复、部分失败与第三方视图隔离；<code>PluginsPage.tsx</code>、<code>SyncPage.tsx</code>、<code>AboutPage.tsx</code> 覆盖插件生命周期、端点、同步与更新结果；<code>HistoryPage.tsx</code>、<code>DiagnosticsPage.tsx</code> 覆盖加载、撤销、清理与错误。</p><p>图库子目录新增 <code>gallery/use-gallery-window.ts</code>（列分配、视口裁剪、预加载与跨布局阅读锚点）、<code>gallery/gallery-motion.ts</code>（工具栏形变、布局接续与屏外预算）、<code>gallery/scroll-motion.ts</code>（滚轮输入分类、反向与按时间衰减的惯性曲线），并补充 <code>gallery-motion.test.ts</code>、<code>hero-track.test.ts</code>、<code>gallery-layout.test.ts</code>、<code>scroll-motion.test.ts</code>。<code>MasonryGalleryView.tsx</code>、<code>VirtualGrid.tsx</code>、<code>MediaCard.tsx</code>、<code>HeroCarousel.tsx</code>、<code>use-wheel-scroll.ts</code> 按新策略调整，保留虚拟化、焦点与滚动位置。</p><h2 id=\"集成与运行\">集成与运行</h2><p>工作区已安装依赖并构建。直接在 <code>meow-star-map/</code> 运行 <code>npm run dev</code>，进入「设置 → 外观 → 交互动效」。在全新副本复现时先准备 Node.js 22.12 及以上版本，按顺序执行：</p><figure class=\"d-codebox\"><figcaption>💻 Bash · 7 行</figcaption><pre class=\"d-code\"><code>npm ci\nnpm run rebuild:electron\nnpm run typecheck\nnpm run lint\nnpm test\nnpm run build\nnpm run dev</code></pre></figure><p>插件联调先在各插件目录安装依赖，再在客户端目录检查示例构建与同步参考插件：</p><figure class=\"d-codebox\"><figcaption>💻 Bash · 3 行</figcaption><pre class=\"d-code\"><code>npm --prefix plugins/hello-plugin run build\nnpm --prefix plugins/nikkisync-plugin run typecheck\nnpm --prefix plugins/nikkisync-plugin run smoke</code></pre></figure><h2 id=\"连续交互核查\">连续交互核查</h2><ol><li>用独立 <code>MSM_USER_DATA_DIR</code> 与测试图片运行真实客户端，记录帧时间、媒体 ID、首个完整可见媒体的视口横纵坐标、图片宽高与当前列数；连续拖动、侧栏五次开合、密度连切都要在动作过程中采样。</li><li>同一批媒体往返四种视图，检查媒体 ID 与焦点；连续向下滚动后反向，确认首个反向事件之后不再沿原方向位移，鼠标点击或键盘滚动能打断惯性。</li><li>重复切页、进出预览与加载中换图，检查是否残留透明遮罩、锁住输入或重复播放；用扩展自绘按钮检查样式隔离。</li><li>切换减少动态、硬件加速与负载，验证自动模式只跟随系统减少动态偏好；持续慢帧与无硬件加速时，检查完整动效的实际中间帧、时间与玻璃滤镜，系统关闭透明效果时深浅主题都要保留对比度。</li></ol><h2 id=\"回退与定位\">回退与定位</h2><p>可先关闭单组动效定位异常，或全局关闭立即停用动画；设置只保存在本地，不修改相册数据。关闭时仍会加载运行时依赖，若需对比包体或启动开销，应在独立基线版本上测试。实时布局实现已变化，不要在当前工作区反向应用上一轮补丁。</p>"
+  },
+  "doc020": {
+   "id": "doc020",
+   "title": "交互动效兼容性与排障",
+   "desc": "帧时间、动效完整性、功能回归与已知降级边界。",
+   "source": "docs/UI-MOTION-TEST.md",
+   "words": 1892,
+   "mermaid": 0,
+   "toc": [
+    {
+     "lv": 1,
+     "text": "测试结论",
+     "id": "测试结论"
+    },
+    {
+     "lv": 1,
+     "text": "动效完整性",
+     "id": "动效完整性"
+    },
+    {
+     "lv": 1,
+     "text": "帧时间与目标",
+     "id": "帧时间与目标"
+    },
+    {
+     "lv": 1,
+     "text": "功能与设置",
+     "id": "功能与设置"
+    },
+    {
+     "lv": 1,
+     "text": "已知边界",
+     "id": "已知边界"
+    },
+    {
+     "lv": 1,
+     "text": "未验证范围",
+     "id": "未验证范围"
+    }
+   ],
+   "html": "<p>2026 年 12 月 13 日，Windows 11 生产构建实测。本篇保留结论、指标与已知边界，完整数据与复测方式见仓库 <code>docs/UI-MOTION-TEST.md</code>；使用说明见「交互动效接入指南」，文件定位见「交互动效实现清单」。</p><h2 id=\"测试结论\">测试结论</h2><p>完整动效下，万图 60Hz 与 120Hz 六场合一的运动期帧间隔达到本次参考目标；180Hz 与模拟弱机未达标。自动模式在高负载下全程保留完整效果，跟随系统减少动态的行为单独通过验证。真实客户端侧栏连点时，侧栏与正文的最大联动误差从 169.97 降至 0.02 CSS 像素。离屏测量不能证明每台显示器都无抖动、无拖影。</p><h2 id=\"动效完整性\">动效完整性</h2><ul><li><strong>首页</strong>：3000ms 横移采到 181 个中间帧，单图推进 18000ms；连切四次无空白或破图，停稳后保留一张，暂停自动播放后仍可手动切换。</li><li><strong>顶栏与胶囊</strong>：双向变形 360ms，进出采到 38 个中间帧，宽度过渡 320ms；五次反复触发期间最多一个浮动层。</li><li><strong>侧栏与弹层</strong>：侧栏宽高与圆角同步过渡 250ms；弹窗从缩放 0.96、下移 8px 开始，回弹至 1.00167 后归一，透明度限制在 0–1。</li><li><strong>视图与密度</strong>：瀑布流重排 480ms，错峰 0–80ms，其余视图 300ms；四次切换的交接帧中，共同可见缩略图水平中心偏差最大 0.01px。</li><li><strong>首载与悬停</strong>：模拟 100ms 冷图延迟，22 张均记录到初始缩放 1.02 与 300ms 过渡；真实鼠标触发的悬停缩放从 1.02376 到 1.03，离开恢复。</li><li><strong>玻璃</strong>：透明效果开启的各组在缩放、开合、密度与滚动中保留 SVG 折射，含 CPU 降速四倍组；系统要求减少透明度时改用不透明材质。</li></ul><h2 id=\"帧时间与目标\">帧时间与目标</h2><p>单位为毫秒，P95 表示 95% 的采样间隔不高于该值。参考目标为 60Hz ≤ 20、120Hz ≤ 10.5、180Hz ≤ 7；长帧指间隔超过 33.34ms 的运动帧。</p><ul><li>真实客户端 360 项 60Hz：运动期 P95 18.1，含停稳 18.1，最大 26.2，长帧 0 / 342。</li><li>万图玻璃 60Hz / 120Hz / 180Hz：运动期 P95 分别为 18.1、10.0、8.8；180Hz 估算错过刷新 6.12%。</li><li>万图玻璃自动 180Hz：P95 8.5；CPU 降速四倍 60Hz：29.5，长帧 9 / 356。</li><li>禁用 GPU 且 CPU 降速四倍、自动模式 60Hz：25.6，长帧 9 / 351。</li><li>真实客户端玻璃自动 180Hz 三轮：19.0、13.1、10.7，中位数 13.1；侧栏连击与密度连切仍有优化空间。</li><li>万图关闭 60Hz：20.7；关闭动效后仍会加载静态依赖，存在固定成本。</li></ul><h2 id=\"功能与设置\">功能与设置</h2><p>11 组离屏回归脚本均以 0 退出，未记录控制台错误，覆盖模拟桥与实际渲染器。</p><ul><li><strong>页面与图库</strong>：13 个内置入口、4 种视图均可进入；首页与画廊使用同一滚动容器，落点分别为 0 与 900px。</li><li><strong>控件与表单</strong>：按下缩至 0.97、透明度 0.78，释放恢复；关闭模式只变明暗；中文与表情备注、失焦保存、Esc 取消改名均通过。</li><li><strong>弹层与焦点</strong>：扫描、确认、媒体详情与扩展公共弹层可开合，关闭后归还焦点；加载切到详情只有一个模态层。</li><li><strong>关闭与中断</strong>：每隔 40ms 开关、连续 10 轮后无残留弹窗或 inert 节点；关闭模式弹窗首帧透明度为 1，关闭后 16ms 采样已移除。</li><li><strong>保存与失败</strong>：收藏失败时回滚并显示错误；设置保存后显示「已保存」；模拟全屏事件下幻灯片自动换图，退出放映后详情仍在。</li><li><strong>扩展边界</strong>：关闭宿主动效时，模拟扩展按钮仍保留自己的 0.73s 过渡，外框在退场时停止接受点击。</li><li><strong>偏好与负载</strong>：四档、五组、方向键、重置与刷新持久化均通过；模拟系统减少动态后，明确选完整仍为完整，自动切到精简并在解除后恢复。</li><li><strong>显示条件</strong>：日间、夜间与跟随系统均通过；100%–200% 缩放无横向溢出；1024×768 至 1600×1000 窗口下卡片尺寸有效。</li></ul><h2 id=\"已知边界\">已知边界</h2><p>连续调整尺寸、开合侧栏与调整密度时，正式组未丢失跟踪的媒体 ID；停稳后纵向偏差不超过 0.47px，过程中最大 1.52px。实际客户端玻璃 180Hz 组第一轮侧栏五连击时，同一锚点照片相邻帧横向最大位移从 875.27 降至 218.37px，但跨列时图片仍需横穿数列，截图可见不同卡片路径短暂交叠与局部留白。首载测试把滚动位置从 4400 直接改至 36000px 时，出现 1 个尚无可见卡片的采样点，该操作瞬间跨过预加载范围。低性能组在详情操作收尾时仍有 1 个动画在运行，所有组最终无残留模态层或不可交互的退场节点。</p><h2 id=\"未验证范围\">未验证范围</h2><p>未在 Windows 10、物理低端设备、真实触控板、多屏跨 DPI 环境与不同响应时间的物理面板上验证；实际大相册的冷启动、扫描、永久删除与恢复、视频编解码、原生全屏、在线安装与第三方插件业务流程尚未端到端测试。离屏目标刷新率不代表可见窗口的实际刷新率。</p>"
   }
  }
 }
