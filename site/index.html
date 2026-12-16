@@ -78,7 +78,7 @@
 </head>
 <body data-view="home">
 <div id="r58-flow" aria-hidden="true"></div>
-<!-- LP-NAV:BEGIN（R18 一级首页导航：仅 landing 视图显示的毛玻璃导航；回滚 = 删除本注释对之间内容） -->
+<!-- LP-NAV:BEGIN（R18 一级首页导航；R67 起为全站常驻顶部任务栏，所有视图统一显示与样式；回滚 = 删除本注释对之间内容） -->
 <nav id="lp-nav" aria-label="Meow Star Map 首页导航" data-i18n-aria="nav.aria|Meow Star Map 首页导航">
   <a class="lp-brand" href="#/"><span class="lp-brand-mark app-ic" aria-hidden="true"></span><span>Meow Star Map</span></a>
   <div class="lp-links">
@@ -97,12 +97,13 @@
   </div>
 </nav>
 <!-- LP-NAV:END -->
-<header id="topbar">
-  <button id="burger" title="目录" data-i18n-title="top.burgerTitle|目录">☰</button>
+<!-- R67：旧 #topbar 仅作为隐藏兼容壳保留（#topbar .logo .lt 等既有选择仍可用），顶部交互统一由 #lp-nav 承担 -->
+<header id="topbar" aria-hidden="true">
   <a class="logo" href="#/"><span class="lg-emoji app-ic" aria-hidden="true"></span><span class="lt">喵星图</span></a>
   <a class="alllink rolelink" href="#/identity" title="返回身份选择页，可重新选择身份" data-i18n-title="top.roleTitle|返回身份选择页，可重新选择身份"><span aria-hidden="true">🔄</span><span class="rl-t" data-i18n="top.role|切换身份">切换身份</span></a>
   <a class="alllink ghlink" href="https://github.com/QianQianLuLu1/MeowStarMap" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目主页" title="在 GitHub 查看项目主页与源码" data-i18n-aria="nav.ghAria|GitHub 项目主页" data-i18n-title="nav.ghTitle|在 GitHub 查看项目主页与源码"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
 </header>
+<button id="burger" type="button" title="目录" data-i18n-title="top.burgerTitle|目录">☰</button>
 <div id="mask"></div>
 <aside id="sidebar"></aside>
 <main id="app"><!--skeleton:v2--><div class="skel-wrap skel-v2"><div class="skel skel-t"></div><div class="skel skel-hero2"></div><div class="skel-grid"><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div></div></div></main>
@@ -710,6 +711,22 @@ window.__i18nLoadPack=function(id,done){
     fin();
   },fin);
 };
+/* R68：Mermaid 运行时按需加载入口。只有含流程图的文档触发增强时才取 assets/mermaid.min.js；
+   单文件版内联运行时已定义 window.mermaid，不注入本函数，两版行为互不牵连。 */
+window.__mmdAssetState=0;window.__mmdAssetCbs=[];
+window.__loadMermaidAsset=function(cb){
+  function fin(ok){
+    var q=window.__mmdAssetCbs.slice();window.__mmdAssetCbs=[];
+    for(var qi=0;qi<q.length;qi++){try{q[qi](!!ok);}catch(e){}}
+  }
+  if(window.mermaid){try{cb(true);}catch(e){}return;}
+  if(window.__mmdAssetState===1){window.__mmdAssetCbs.push(cb);return;}
+  window.__mmdAssetState=1;window.__mmdAssetCbs=[cb];
+  loadScriptOnce('assets/mermaid.min.js',function(){
+    window.__mmdAssetState=window.mermaid?2:0;
+    fin(!!window.mermaid);
+  },function(){window.__mmdAssetState=0;fin(false);});
+};
 function ensureTut(){
   if(DATA) return true;
   if(_tutState===1) return false;
@@ -923,7 +940,7 @@ function devHome(){
     +'<a class="quick" href="https://plugin.qianqianlulu.cn" target="_blank" rel="noopener noreferrer"><span class="q-emoji">🧩</span><span class="q-body"><b>'+T('dev.q1t','插件市场')+'</b><i>'+T('dev.q1d','浏览、安装与更新官方插件')+'</i></span></a>'
     +'<a class="quick" href="#/identity"><span class="q-emoji">🔄</span><span class="q-body"><b>'+T('top.role','切换身份')+'</b><i>'+T('dev.q2d','返回身份选择门，可在用户/开发者间切换')+'</i></span></a>'
     +'</div></div>'
-    +'<div class="home-foot"><p>'+T('dev.foot','内容来源：3.0 仓库文档（DEVELOPMENT / PLUGIN-DEVELOPMENT / HOST-CAPABILITIES）· 更新于 {{at}}',{at:esc(s.builtAt||'—')})+'</p><p class="print-tip">Mermaid 图以源码块形式完整保留，可复制到任意 Mermaid 渲染器查看。</p></div>'
+    +'<div class="home-foot"><p>'+T('dev.foot','内容来源：3.0 仓库文档（DEVELOPMENT / PLUGIN-DEVELOPMENT / HOST-CAPABILITIES）· 更新于 {{at}}',{at:esc(s.builtAt||'—')})+'</p><p class="print-tip">Mermaid 流程图已直接渲染，可缩放、拖动查看，并支持展开原始源码；渲染失败时会给出提示并完整保留源码。</p></div>'
     +'</div>';
 }
 function devCat(cat){
@@ -1046,6 +1063,7 @@ function renderDev(h){
   else if(en)app.innerHTML=devDocPage(en);
   else if(grp)app.innerHTML=devGroup(cat,grp);
   else app.innerHTML=devCat(cat);
+  if(window.__mmdEnhance)try{window.__mmdEnhance(app);}catch(e){}
   document.title=!cat?T('title.dev','开发者工作台 · 喵星图')
     :en?(en.d.title+T('title.devSuffix',' · 开发者文档库'))
     :grp?(grp.name+T('title.devSuffix',' · 开发者文档库'))
@@ -1349,6 +1367,7 @@ function render(){
     else if(mo&&modById[mo[1]]){view='module';mid=mo[1];}
   }
   document.body.dataset.view=view;
+  if(window.__mmdCleanup)try{window.__mmdCleanup();}catch(e){}
   document.body.classList.remove('sb-open');
   /* R46：落地页/身份门的侧栏恒为 display:none，不为它解析数据 */
   if(view==='dev') syncSidebar('dev');
@@ -1483,9 +1502,25 @@ window.addEventListener('hashchange',render);
    「下载」自 R21 起改为滚动到按钮行并展开资源下载下拉面板，绑定在 R21-UI 块（需访问面板状态机） */
 (function(){
   var b=document.getElementById('lp-about-link');
-  if(b)b.addEventListener('click',function(){
+  if(!b)return;
+  function scrollAbout(){
     var s=document.querySelector('.about-sec');
-    if(s){try{s.scrollIntoView({behavior:(window.__gpuMotion&&window.__gpuMotion.reduced())?'auto':'smooth',block:'start'});}catch(e){s.scrollIntoView();}}
+    if(!s)return false;
+    try{s.scrollIntoView({behavior:(window.__gpuMotion&&window.__gpuMotion.reduced())?'auto':'smooth',block:'start'});}catch(e){s.scrollIntoView();}
+    return true;
+  }
+  b.addEventListener('click',function(){
+    if(scrollAbout())return;
+    /* R67：非主页无 .about-sec 时先回一级首页，渲染挂载后滚动到关于板块 */
+    var go=function(){
+      requestAnimationFrame(function(){requestAnimationFrame(function(){scrollAbout();});});
+    };
+    if(location.hash==='#/'||location.hash===''||location.hash==='#'){go();return;}
+    window.addEventListener('hashchange',function onAboutHash(){
+      window.removeEventListener('hashchange',onAboutHash);
+      go();
+    });
+    location.hash='#/';
   });
 })();
 app.addEventListener('click',function(e){
@@ -1592,6 +1627,601 @@ document.addEventListener('mouseover',function(e){
 render();
 })();
 </script>
+<!-- MERMAID-UI:BEGIN（R68 流程图渲染与查看器：渲染/统一主题/自适应缩放拖动/失败保留源码；
+     依赖 MERMAID 运行时（单文件 window.mermaid / 多文件 window.__loadMermaidAsset）；整体 try/catch 隔离。
+     回滚 = 删除本注释对之间内容 + R68-CSS 块 + renderDev/render 挂点） -->
+<script>
+(function(){
+"use strict";
+try{
+  if(typeof window.T!=='function'){window.T=function(k,d){return d==null?k:d;};}
+  var app=document.getElementById('app');
+  if(!app) return;
+  var MAX_CODE=50000, ZOOM_MAX=4, ZOOM_STEP=1.2, PAN_STEP=48;
+  var svgSeq=0;
+  var instances=[];
+  var queue=typeof Promise==='function'?Promise.resolve():null;
+  var themeTimer=null;
+  var reducedMotion=function(){try{return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){return false;}};
+
+  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+  function r2(v){return Math.round(v*100)/100;}
+  function r4(v){return Math.round(v*10000)/10000;}
+  function themeIsDark(){return document.documentElement.getAttribute('data-theme')==='dark';}
+
+  function mermaidConfig(){
+    var dark=themeIsDark();
+    var font='"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif';
+    var vars=dark?{
+      darkMode:true, background:'#151823',
+      primaryColor:'#241f3d', primaryTextColor:'#e8ecf4', primaryBorderColor:'#9b86e8',
+      lineColor:'#a99bd8', textColor:'#e8ecf4', nodeTextColor:'#e8ecf4', labelTextColor:'#e8ecf4',
+      secondaryColor:'#1b2740', tertiaryColor:'#2a2233',
+      mainBkg:'#241f3d', secondBkg:'#1b2740', tertiaryBkg:'#2a2233',
+      nodeBorder:'#a78bff', clusterBkg:'rgba(167,139,255,.10)', clusterBorder:'#4a3d78',
+      titleColor:'#c3adff', edgeLabelBackground:'#151823',
+      actorBkg:'#241f3d', actorBorder:'#a78bff', actorTextColor:'#e8ecf4',
+      noteBkgColor:'#2a2233', noteBorderColor:'#6b5a3a', noteTextColor:'#e8dcc0',
+      labelBoxBkgColor:'#1b2740', labelBoxBorderColor:'#7f95cc', labelBoxTextColor:'#e8ecf4',
+      loopTextColor:'#e8ecf4', signalColor:'#c0b2e8', signalTextColor:'#e8ecf4', sequenceNumberColor:'#151823',
+      pie1:'#a78bff', pie2:'#5b8dff', pie3:'#2dd4bf', pie4:'#fbbf24',
+      fontFamily:font, fontSize:'15px'
+    }:{
+      darkMode:false, background:'#fbfaff',
+      primaryColor:'#f4efff', primaryTextColor:'#262a33', primaryBorderColor:'#8b6cf6',
+      lineColor:'#8b7bc0', textColor:'#262a33', nodeTextColor:'#262a33', labelTextColor:'#262a33',
+      secondaryColor:'#eef4ff', tertiaryColor:'#fff7ec',
+      mainBkg:'#f4efff', secondBkg:'#eef4ff', tertiaryBkg:'#fff7ec',
+      nodeBorder:'#8b6cf6', clusterBkg:'rgba(124,77,255,.07)', clusterBorder:'#cdbdf5',
+      titleColor:'#4c1d95', edgeLabelBackground:'#fbfaff',
+      actorBkg:'#f4efff', actorBorder:'#8b6cf6', actorTextColor:'#262a33',
+      noteBkgColor:'#fff7ec', noteBorderColor:'#e8b878', noteTextColor:'#3d3320',
+      labelBoxBkgColor:'#eef4ff', labelBoxBorderColor:'#8b6cf6', labelBoxTextColor:'#262a33',
+      loopTextColor:'#262a33', signalColor:'#6f5fa8', signalTextColor:'#262a33', sequenceNumberColor:'#ffffff',
+      pie1:'#7c4dff', pie2:'#3b82f6', pie3:'#14b8a6', pie4:'#f59e0b',
+      fontFamily:font, fontSize:'15px'
+    };
+    return {
+      startOnLoad:false,
+      securityLevel:'strict',
+      suppressErrorRendering:true,
+      theme:'base',
+      look:'classic',
+      fontFamily:font,
+      fontSize:15,
+      markdownAutoWrap:true,
+      themeVariables:vars,
+      flowchart:{htmlLabels:true,useMaxWidth:false,curve:'basis',padding:14,nodeSpacing:42,rankSpacing:56,diagramPadding:16,wrappingWidth:220,defaultRenderer:'dagre-wrapper'},
+      sequence:{useMaxWidth:false,wrap:true,width:180},
+      gantt:{useMaxWidth:false},
+      class:{useMaxWidth:false},
+      state:{useMaxWidth:false},
+      er:{useMaxWidth:false},
+      journey:{useMaxWidth:false},
+      gitGraph:{useMaxWidth:false},
+      pie:{useMaxWidth:false},
+      mindmap:{useMaxWidth:false},
+      timeline:{useMaxWidth:false},
+      quadrantChart:{useMaxWidth:false}
+    };
+  }
+
+  function applyMermaidConfig(){
+    if(!window.mermaid||typeof window.mermaid.initialize!=='function') return false;
+    window.mermaid.initialize(mermaidConfig());
+    return true;
+  }
+
+  function ensureLib(cb){
+    if(window.mermaid){cb(true);return;}
+    if(typeof window.__loadMermaidAsset==='function'){
+      try{window.__loadMermaidAsset(function(ok){cb(!!ok&&!!window.mermaid);});return;}catch(e){}
+    }
+    cb(false);
+  }
+
+  function enqueue(fn){
+    if(!queue){try{fn(function(){});}catch(e){}return;}
+    var p=queue.then(function(){
+      return new Promise(function(resolve){
+        var done=false;
+        function fin(){if(done)return;done=true;setTimeout(resolve,0);}
+        try{fn(fin);}catch(e){fin();}
+      });
+    });
+    queue=p.catch(function(){});
+    return p;
+  }
+
+  function errDetail(err){
+    var s=String(err&&err.message?err.message:(err==null?'':err)).replace(/\s+/g,' ').trim();
+    if(!s) s='Unknown error';
+    return s.length>260?s.slice(0,260)+'…':s;
+  }
+
+  function settleWaiters(inst){
+    var ws=inst._waiters||[];inst._waiters=[];
+    for(var i=0;i<ws.length;i++){try{ws[i]();}catch(e){}}
+  }
+
+  function setState(inst,state){
+    inst.state=state;
+    inst.fig.setAttribute('data-mmd-state',state);
+    inst.fig.classList.toggle('is-loading',state==='loading');
+    inst.fig.classList.toggle('is-ready',state==='ready');
+  }
+
+  function clearError(inst){
+    if(inst.errorEl&&inst.errorEl.parentNode)inst.errorEl.parentNode.removeChild(inst.errorEl);
+    inst.errorEl=null;
+    inst.fig.classList.remove('is-error');
+  }
+
+  function updateSourceBtn(inst){
+    if(!inst.sourceBtn)return;
+    var open=inst.fig.classList.contains('mmd-show-src');
+    inst.sourceBtn.setAttribute('aria-expanded',open?'true':'false');
+    inst.sourceBtn.textContent=open?T('dev.mmd.sourceHide','收起源码'):T('dev.mmd.source','查看源码');
+  }
+
+  function applyLabels(inst){
+    if(inst.btnZoomIn){inst.btnZoomIn.setAttribute('aria-label',T('dev.mmd.zoomIn','放大'));inst.btnZoomIn.title=T('dev.mmd.zoomIn','放大');}
+    if(inst.btnZoomOut){inst.btnZoomOut.setAttribute('aria-label',T('dev.mmd.zoomOut','缩小'));inst.btnZoomOut.title=T('dev.mmd.zoomOut','缩小');}
+    if(inst.btnFit){inst.btnFit.textContent=T('dev.mmd.fit','适应窗口');inst.btnFit.setAttribute('aria-label',T('dev.mmd.fit','适应窗口'));inst.btnFit.title=T('dev.mmd.fit','适应窗口');}
+    if(inst.tools)inst.tools.setAttribute('aria-label',T('dev.mmd.aria','Mermaid 流程图'));
+    if(inst.viewport){
+      inst.viewport.setAttribute('aria-label',T('dev.mmd.aria','Mermaid 流程图'));
+      inst.viewport.title=T('dev.mmd.hint','拖动平移 · Ctrl + 滚轮缩放');
+    }
+    if(inst.loadingEl)inst.loadingEl.textContent=T('dev.mmd.loading','流程图渲染中…');
+    updateSourceBtn(inst);
+  }
+
+  function showFail(inst,mainMsg,detail){
+    if(inst.disposed)return;
+    inst.rendered=false;
+    if(inst.stage)inst.stage.innerHTML='';
+    if(inst.errorEl&&inst.errorEl.parentNode)inst.errorEl.parentNode.removeChild(inst.errorEl);
+    inst.errorEl=null;
+    inst.fig.classList.remove('is-loading','is-ready','mmd-show-src');
+    inst.fig.classList.add('is-error');
+    setState(inst,'error');
+    var box=document.createElement('div');
+    box.className='mmd-error';box.setAttribute('role','alert');
+    var ico=document.createElement('span');ico.className='mmd-error-ico';ico.setAttribute('aria-hidden','true');ico.textContent='⚠️';
+    var body=document.createElement('div');body.className='mmd-error-body';
+    var b=document.createElement('b');b.className='mmd-error-main';b.textContent=String(mainMsg||'');
+    var d=document.createElement('span');d.className='mmd-error-detail';
+    d.textContent=detail?(T('dev.mmd.errorDetail','错误详情')+' · '+detail):'';
+    body.appendChild(b);body.appendChild(d);box.appendChild(ico);body&&box.appendChild(body);
+    inst.errorEl=box;
+    if(inst.viewport&&inst.viewport.parentNode===inst.fig)inst.fig.insertBefore(box,inst.viewport);
+    else inst.fig.appendChild(box);
+    if(inst.rawPre)inst.rawPre.hidden=false;
+    inst.mode='fit';inst.scale=0;
+    updateSourceBtn(inst);
+    settleWaiters(inst);
+  }
+
+  function applyTransform(inst){
+    if(!inst.stage)return;
+    inst.stage.style.transform='translate('+r2(inst.tx)+'px,'+r2(inst.ty)+'px) scale('+r4(inst.scale)+')';
+    if(inst.zoomEl)inst.zoomEl.textContent=Math.round(inst.scale*100)+'%';
+  }
+
+  function clampPan(inst){
+    var sw=inst.natW*inst.scale,sh=inst.natH*inst.scale;
+    if(sw<=inst.availW)inst.tx=(inst.availW-sw)/2;
+    else inst.tx=clamp(inst.tx,inst.availW-sw,0);
+    if(sh<=inst.viewH)inst.ty=(inst.viewH-sh)/2;
+    else inst.ty=clamp(inst.ty,inst.viewH-sh,0);
+  }
+
+  function layout(inst,refit){
+    if(!inst.rendered||inst.disposed||!inst.fig.isConnected)return;
+    var vp=inst.viewport;
+    var availW=Math.floor(vp.clientWidth||0);
+    if(availW<=0)return;
+    inst.lastW=availW;
+    var vw=window.innerWidth||document.documentElement.clientWidth||1200;
+    var mobile=vw<=640;
+    var maxH=mobile?380:520, minH=mobile?120:140;
+    var fitW=Math.min(1,availW/inst.natW);
+    var hAtFit=inst.natH*fitW;
+    var viewH,fitScale;
+    if(hAtFit>maxH){
+      viewH=maxH;
+      fitScale=Math.min(fitW,maxH/inst.natH);
+    }else{
+      viewH=Math.max(minH,Math.min(maxH,Math.ceil(hAtFit)));
+      fitScale=fitW;
+    }
+    inst.availW=availW;inst.viewH=viewH;inst.fitScale=fitScale;inst.minScale=Math.min(fitScale,0.5);
+    if(refit||inst.mode==='fit'||!inst.scale){
+      inst.mode='fit';inst.scale=fitScale;
+      inst.tx=(availW-inst.natW*fitScale)/2;
+      inst.ty=(viewH-inst.natH*fitScale)/2;
+    }else{
+      inst.scale=clamp(inst.scale,inst.minScale,ZOOM_MAX);
+      clampPan(inst);
+    }
+    vp.style.height=viewH+'px';
+    inst.stage.style.width=inst.natW+'px';
+    inst.stage.style.height=inst.natH+'px';
+    applyTransform(inst);
+  }
+
+  function fitInstance(inst){
+    if(!inst.rendered)return;
+    inst.mode='fit';
+    layout(inst,true);
+  }
+
+  function zoomAt(inst,factor,px,py){
+    if(!inst.rendered)return;
+    var old=inst.scale;
+    var ns=clamp(old*factor,inst.minScale,ZOOM_MAX);
+    if(Math.abs(ns-old)<1e-5)return;
+    if(typeof px!=='number'||!isFinite(px))px=inst.availW/2;
+    if(typeof py!=='number'||!isFinite(py))py=inst.viewH/2;
+    var wx=(px-inst.tx)/old,wy=(py-inst.ty)/old;
+    inst.scale=ns;inst.tx=px-wx*ns;inst.ty=py-wy*ns;
+    inst.mode='manual';clampPan(inst);applyTransform(inst);
+  }
+
+  function panBy(inst,dx,dy){
+    if(!inst.rendered)return;
+    var sw=inst.natW*inst.scale,sh=inst.natH*inst.scale;
+    if(sw<=inst.availW+0.5&&sh<=inst.viewH+0.5)return;
+    inst.tx+=dx;inst.ty+=dy;
+    inst.mode='manual';clampPan(inst);applyTransform(inst);
+  }
+
+  function toggleSource(inst){
+    inst.fig.classList.toggle('mmd-show-src');
+    updateSourceBtn(inst);
+  }
+
+  function parseViewBox(svg){
+    var raw=svg.getAttribute('viewBox')||'';
+    var a=raw.trim().split(/[\s,]+/).map(Number);
+    if(a.length===4&&isFinite(a[0])&&isFinite(a[1])&&isFinite(a[2])&&isFinite(a[3])&&a[2]>0&&a[3]>0)return {w:a[2],h:a[3]};
+    var w=parseFloat(svg.getAttribute('width')||''),h=parseFloat(svg.getAttribute('height')||'');
+    if(isFinite(w)&&isFinite(h)&&w>0&&h>0)return {w:w,h:h};
+    return null;
+  }
+
+  function mountSvg(inst,svgText,bindFunctions){
+    var tmp=document.createElement('div');
+    tmp.innerHTML=svgText;
+    var svg=tmp.querySelector('svg');
+    if(!svg)throw new Error('Invalid Mermaid SVG output');
+    var cls=svg.getAttribute('class')||'',role=svg.getAttribute('aria-roledescription')||'';
+    var isFlow=/flowchart/i.test(cls)||/flowchart/i.test(role);
+    if(isFlow&&!svg.querySelector('g.node'))throw new Error('Flowchart has no nodes');
+    if(!isFlow&&!svg.querySelector('g'))throw new Error('Mermaid SVG has no content');
+    var nat=parseViewBox(svg);
+    if(!nat)throw new Error('Invalid SVG viewBox');
+    svg.setAttribute('width',String(nat.w));
+    svg.setAttribute('height',String(nat.h));
+    svg.style.maxWidth='none';
+    svg.style.width=nat.w+'px';
+    svg.style.height=nat.h+'px';
+    svg.style.display='block';
+    svg.style.background='transparent';
+    if(!svg.getAttribute('role'))svg.setAttribute('role','img');
+    if(!svg.getAttribute('aria-label'))svg.setAttribute('aria-label',String(inst.title||'Mermaid').replace(/^[^\w\u4e00-\u9fa5]+/,'')||'Mermaid');
+    inst.stage.innerHTML='';
+    inst.stage.appendChild(svg);
+    inst.stage.style.width=nat.w+'px';
+    inst.stage.style.height=nat.h+'px';
+    if(typeof bindFunctions==='function'){try{bindFunctions(inst.stage);}catch(e){}}
+    inst.natW=nat.w;inst.natH=nat.h;inst.rendered=true;inst.mode='fit';inst.scale=0;
+    clearError(inst);
+    setState(inst,'ready');
+    updateSourceBtn(inst);
+    layout(inst,true);
+    if(!inst.availW){
+      var tick=window.requestAnimationFrame||function(f){return setTimeout(f,16);};
+      tick(function(){if(!inst.disposed&&inst.fig.isConnected&&inst.rendered){layout(inst,true);}});
+    }
+    settleWaiters(inst);
+  }
+
+  function startRender(inst){
+    var p=new Promise(function(resolve){inst._waiters.push(resolve);});
+    renderNow(inst);
+    return p;
+  }
+
+  function renderNow(inst){
+    if(inst.disposed||!inst.fig.isConnected){settleWaiters(inst);return;}
+    inst._token=(inst._token||0)+1;
+    var token=inst._token;
+    clearError(inst);
+    setState(inst,'loading');
+    var src=String(inst.code==null?'':inst.code).replace(/^\s+|\s+$/g,'');
+    if(!src){
+      showFail(inst,T('dev.mmd.error','流程图渲染失败，已保留原始源码。'),'Empty Mermaid source');
+      return;
+    }
+    if(String(inst.code).length>MAX_CODE){
+      showFail(inst,T('dev.mmd.error','流程图渲染失败，已保留原始源码。'),'Source too long (> '+MAX_CODE+' chars)');
+      return;
+    }
+    ensureLib(function(ok){
+      if(inst.disposed||!inst.fig.isConnected||token!==inst._token)return;
+      if(!ok||!window.mermaid){
+        showFail(inst,T('dev.mmd.loadFail','无法加载流程图渲染组件，已保留原始源码。'),'Mermaid runtime unavailable');
+        return;
+      }
+      enqueue(function(done){
+        if(inst.disposed||!inst.fig.isConnected||token!==inst._token){done();return;}
+        try{
+          var m=window.mermaid;
+          if(!m||typeof m.render!=='function')throw new Error('Mermaid runtime unavailable');
+          applyMermaidConfig();
+          var id='mmd-svg-'+(++svgSeq);
+          var out=m.render(id,src);
+          Promise.resolve(out).then(function(res){
+            if(!inst.disposed&&inst.fig.isConnected&&token===inst._token){
+              try{
+                var svgText=res&&res.svg?res.svg:(typeof res==='string'?res:'');
+                mountSvg(inst,svgText,res&&res.bindFunctions);
+              }catch(e){
+                showFail(inst,T('dev.mmd.error','流程图渲染失败，已保留原始源码。'),errDetail(e));
+              }
+            }
+            done();
+          },function(err){
+            if(!inst.disposed&&inst.fig.isConnected&&token===inst._token){
+              showFail(inst,T('dev.mmd.error','流程图渲染失败，已保留原始源码。'),errDetail(err));
+            }
+            done();
+          });
+        }catch(e){
+          if(!inst.disposed&&inst.fig.isConnected&&token===inst._token){
+            showFail(inst,T('dev.mmd.error','流程图渲染失败，已保留原始源码。'),errDetail(e));
+          }
+          done();
+        }
+      });
+    });
+  }
+
+  function bindPointer(inst){
+    var vp=inst.viewport;
+    inst._pointers={};
+    inst._drag=null;inst._pinch=null;
+    function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
+    function onDown(e){
+      if(!inst.rendered)return;
+      if(e.pointerType==='mouse'&&e.button!==0)return;
+      try{vp.setPointerCapture(e.pointerId);}catch(_){}
+      try{vp.focus({preventScroll:true});}catch(_){}
+      inst._pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+      var ids=Object.keys(inst._pointers);
+      if(ids.length===1){
+        inst._drag={id:e.pointerId,x:e.clientX,y:e.clientY,tx:inst.tx,ty:inst.ty,moved:false};
+        inst._pinch=null;
+      }else if(ids.length===2){
+        inst._drag=null;
+        var a=inst._pointers[ids[0]],b=inst._pointers[ids[1]];
+        inst._pinch={dist:dist(a,b),scale:inst.scale,tx:inst.tx,ty:inst.ty,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};
+      }
+      if(e.preventDefault)e.preventDefault();
+    }
+    function onMove(e){
+      if(!inst.rendered)return;
+      if(inst._pointers[e.pointerId]){inst._pointers[e.pointerId].x=e.clientX;inst._pointers[e.pointerId].y=e.clientY;}
+      var ids=Object.keys(inst._pointers);
+      if(ids.length===2&&inst._pinch){
+        var a=inst._pointers[ids[0]],b=inst._pointers[ids[1]];
+        var d=dist(a,b);
+        if(inst._pinch.dist>0&&d>0){
+          var rect=vp.getBoundingClientRect();
+          var cx=(a.x+b.x)/2-rect.left,cy=(a.y+b.y)/2-rect.top;
+          var ns=clamp(inst._pinch.scale*(d/inst._pinch.dist),inst.minScale,ZOOM_MAX);
+          var sx=inst._pinch.cx-rect.left,sy=inst._pinch.cy-rect.top;
+          var wx=(sx-inst._pinch.tx)/inst._pinch.scale,wy=(sy-inst._pinch.ty)/inst._pinch.scale;
+          inst.scale=ns;inst.tx=cx-wx*ns;inst.ty=cy-wy*ns;
+          inst.mode='manual';clampPan(inst);applyTransform(inst);
+        }
+        if(e.preventDefault)e.preventDefault();
+        return;
+      }
+      if(inst._drag&&inst._drag.id===e.pointerId){
+        var dx=e.clientX-inst._drag.x,dy=e.clientY-inst._drag.y;
+        if(!inst._drag.moved&&(Math.abs(dx)>3||Math.abs(dy)>3)){inst._drag.moved=true;vp.classList.add('is-dragging');}
+        if(inst._drag.moved){
+          var sw=inst.natW*inst.scale,sh=inst.natH*inst.scale;
+          inst.tx=inst._drag.tx+dx;inst.ty=inst._drag.ty+dy;
+          if(sw>inst.availW+0.5||sh>inst.viewH+0.5)inst.mode='manual';
+          clampPan(inst);applyTransform(inst);
+        }
+        if(e.preventDefault)e.preventDefault();
+      }
+    }
+    function onUp(e){
+      if(inst._pointers[e.pointerId])delete inst._pointers[e.pointerId];
+      try{if(vp.hasPointerCapture&&vp.hasPointerCapture(e.pointerId))vp.releasePointerCapture(e.pointerId);}catch(_){}
+      var ids=Object.keys(inst._pointers);
+      if(ids.length===0){inst._drag=null;inst._pinch=null;vp.classList.remove('is-dragging');}
+      else if(ids.length===1){
+        inst._pinch=null;var a=inst._pointers[ids[0]];
+        inst._drag={id:+ids[0],x:a.x,y:a.y,tx:inst.tx,ty:inst.ty,moved:false};
+      }
+    }
+    vp.addEventListener('pointerdown',onDown);
+    vp.addEventListener('pointermove',onMove);
+    vp.addEventListener('pointerup',onUp);
+    vp.addEventListener('pointercancel',onUp);
+    vp.addEventListener('wheel',function(e){
+      if(!inst.rendered)return;
+      if(e.ctrlKey||e.metaKey){
+        if(e.preventDefault)e.preventDefault();
+        var rect=vp.getBoundingClientRect();
+        var f=Math.exp(-e.deltaY*0.0015);
+        if(!isFinite(f)||f<=0)return;
+        zoomAt(inst,f,e.clientX-rect.left,e.clientY-rect.top);
+      }
+    },{passive:false});
+    vp.addEventListener('keydown',function(e){
+      if(!inst.rendered)return;
+      var k=e.key,handled=true;
+      if(k==='+'||k==='='||k==='Add')zoomAt(inst,ZOOM_STEP,inst.availW/2,inst.viewH/2);
+      else if(k==='-'||k==='_'||k==='Subtract')zoomAt(inst,1/ZOOM_STEP,inst.availW/2,inst.viewH/2);
+      else if(k==='0'||k==='Home')fitInstance(inst);
+      else if(k==='ArrowLeft')panBy(inst,-PAN_STEP,0);
+      else if(k==='ArrowRight')panBy(inst,PAN_STEP,0);
+      else if(k==='ArrowUp')panBy(inst,0,-PAN_STEP);
+      else if(k==='ArrowDown')panBy(inst,0,PAN_STEP);
+      else handled=false;
+      if(handled){if(e.preventDefault)e.preventDefault();if(e.stopPropagation)e.stopPropagation();}
+    });
+  }
+
+  function initInstance(fig){
+    var rawPre=fig.querySelector('pre.d-code')||fig.querySelector('pre');
+    var codeEl=rawPre?(rawPre.querySelector('code')||rawPre):null;
+    if(!rawPre||!codeEl)return null;
+    var code=codeEl.textContent==null?'':codeEl.textContent;
+    var cap=fig.querySelector('figcaption');
+    var title=cap?(cap.textContent||'').trim():'';
+    if(!title)title='📊 Mermaid';
+    var inst={
+      fig:fig,rawPre:rawPre,code:code,title:title,state:'idle',rendered:false,disposed:false,
+      natW:0,natH:0,scale:0,tx:0,ty:0,fitScale:0,minScale:0.5,mode:'fit',availW:0,viewH:0,
+      lastW:0,_token:0,_waiters:[],errorEl:null,ro:null,
+      _pointers:{},_drag:null,_pinch:null
+    };
+    fig.classList.remove('d-codebox');
+    fig.classList.add('mmd-card');
+    fig.setAttribute('data-mmd-bound','1');
+    fig.setAttribute('data-mmd-state','loading');
+    rawPre.classList.add('mmd-raw');
+    // header
+    if(!cap){cap=document.createElement('figcaption');}
+    cap.className='mmd-head';
+    while(cap.firstChild)cap.removeChild(cap.firstChild);
+    var titleEl=document.createElement('span');titleEl.className='mmd-title';titleEl.textContent=title;
+    var tools=document.createElement('div');tools.className='mmd-tools';tools.setAttribute('role','group');
+    var btnOut=document.createElement('button');btnOut.type='button';btnOut.className='mmd-btn';btnOut.setAttribute('data-mmd-act','zoomout');btnOut.textContent='−';
+    var zoomEl=document.createElement('span');zoomEl.className='mmd-zoom';zoomEl.textContent='100%';zoomEl.setAttribute('role','status');zoomEl.setAttribute('aria-live','polite');
+    var btnIn=document.createElement('button');btnIn.type='button';btnIn.className='mmd-btn';btnIn.setAttribute('data-mmd-act','zoomin');btnIn.textContent='+';
+    var btnFit=document.createElement('button');btnFit.type='button';btnFit.className='mmd-btn';btnFit.setAttribute('data-mmd-act','fit');
+    var btnSrc=document.createElement('button');btnSrc.type='button';btnSrc.className='mmd-btn';btnSrc.setAttribute('data-mmd-act','source');btnSrc.setAttribute('aria-expanded','false');
+    tools.appendChild(btnOut);tools.appendChild(zoomEl);tools.appendChild(btnIn);tools.appendChild(btnFit);tools.appendChild(btnSrc);
+    cap.appendChild(titleEl);cap.appendChild(tools);
+    // viewport
+    var vp=document.createElement('div');vp.className='mmd-viewport';vp.tabIndex=0;vp.setAttribute('role','group');
+    var stage=document.createElement('div');stage.className='mmd-stage';
+    var loading=document.createElement('div');loading.className='mmd-loading';loading.setAttribute('aria-hidden','true');
+    vp.appendChild(stage);vp.appendChild(loading);
+    while(fig.firstChild)fig.removeChild(fig.firstChild);
+    fig.appendChild(cap);fig.appendChild(vp);fig.appendChild(rawPre);
+    inst.tools=tools;inst.zoomEl=zoomEl;inst.viewport=vp;inst.stage=stage;inst.loadingEl=loading;
+    inst.sourceBtn=btnSrc;inst.btnFit=btnFit;inst.btnZoomIn=btnIn;inst.btnZoomOut=btnOut;
+    applyLabels(inst);
+    tools.addEventListener('click',function(e){
+      var btn=e.target&&e.target.closest?e.target.closest('button[data-mmd-act]'):null;
+      if(!btn||!tools.contains(btn))return;
+      if(e.preventDefault)e.preventDefault();
+      if(e.stopPropagation)e.stopPropagation();
+      var act=btn.getAttribute('data-mmd-act');
+      if(act==='zoomin')zoomAt(inst,ZOOM_STEP,inst.availW/2,inst.viewH/2);
+      else if(act==='zoomout')zoomAt(inst,1/ZOOM_STEP,inst.availW/2,inst.viewH/2);
+      else if(act==='fit')fitInstance(inst);
+      else if(act==='source')toggleSource(inst);
+    });
+    bindPointer(inst);
+    if(window.ResizeObserver){
+      try{
+        inst.ro=new ResizeObserver(function(){
+          if(inst.disposed||!inst.fig.isConnected||!inst.rendered)return;
+          var w=inst.viewport.clientWidth;
+          if(w===inst.lastW)return;
+          try{layout(inst,false);}catch(e){}
+        });
+        inst.ro.observe(vp);
+      }catch(e){inst.ro=null;}
+    }
+    return inst;
+  }
+
+  function dispose(inst){
+    if(!inst||inst.disposed)return;
+    inst.disposed=true;
+    if(inst.ro){try{inst.ro.disconnect();}catch(e){}inst.ro=null;}
+    settleWaiters(inst);
+  }
+
+  function prune(){
+    for(var i=instances.length-1;i>=0;i--){
+      if(!instances[i].fig.isConnected){dispose(instances[i]);instances.splice(i,1);}
+    }
+  }
+
+  function enhance(root){
+    root=root||document;
+    prune();
+    var figs=[];
+    try{figs=root.querySelectorAll?Array.prototype.slice.call(root.querySelectorAll('figure.d-mermaid:not([data-mmd-bound])')):[];}catch(e){figs=[];}
+    var jobs=[];
+    for(var i=0;i<figs.length;i++){
+      var inst=null;
+      try{inst=initInstance(figs[i]);}catch(e){inst=null;}
+      if(inst){instances.push(inst);jobs.push(startRender(inst));}
+    }
+    return Promise.all(jobs);
+  }
+
+  function refreshAll(){
+    prune();
+    for(var i=0;i<instances.length;i++){
+      var inst=instances[i];
+      if(inst.disposed||!inst.fig.isConnected)continue;
+      try{applyLabels(inst);}catch(e){}
+      startRender(inst);
+    }
+  }
+
+  function cleanupAll(){
+    for(var i=0;i<instances.length;i++)dispose(instances[i]);
+    instances=[];
+  }
+
+  function scheduleRefresh(){
+    if(themeTimer)return;
+    themeTimer=setTimeout(function(){themeTimer=null;try{refreshAll();}catch(e){}},30);
+  }
+
+  window.__mmdEnhance=function(root){try{return enhance(root||document);}catch(e){return Promise.resolve();}};
+  window.__mmdCleanup=cleanupAll;
+  window.__mmdRefresh=refreshAll;
+
+  try{
+    if(window.MutationObserver){
+      var mo=new MutationObserver(function(){scheduleRefresh();});
+      mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-look']});
+    }
+  }catch(e){}
+  try{document.addEventListener('i18n:change',function(){scheduleRefresh();});}catch(e){}
+  try{
+    window.addEventListener('resize',function(){
+      for(var i=0;i<instances.length;i++){
+        var inst=instances[i];
+        if(inst.disposed||!inst.fig.isConnected||!inst.rendered)continue;
+        try{layout(inst,false);}catch(e){}
+      }
+    });
+  }catch(e){}
+
+  enhance(app);
+}catch(e){}
+})();
+</script>
+<!-- MERMAID-UI:END -->
 <!-- ENHANCE:BEGIN（三次精修层 · 依赖 MOTION 块与主脚本 · 回滚=删除本注释对之间的内容） -->
 <script>
 (function(){
@@ -1610,7 +2240,8 @@ var finePointer=(function(){var m=mq('(hover: hover) and (pointer: fine)');retur
 
 /* P6 阅读进度条 + 返回顶部（功能性 UI，不依赖 GSAP） */
 var readbar=null,totop=null;
-if(topbar){readbar=document.createElement('div');readbar.id='readbar';topbar.appendChild(readbar);}
+/* R67：进度条改为 body 级 fixed 元素，贴任务栏下缘，脱离已隐藏的 #topbar */
+readbar=document.createElement('div');readbar.id='readbar';document.body.appendChild(readbar);
 totop=document.createElement('button');
 totop.id='totop';totop.type='button';totop.title='返回顶部';totop.setAttribute('aria-label','返回顶部');
 totop.textContent='\u2191';
@@ -2205,8 +2836,8 @@ try{
 <script>
 (function(){
   try{
-    var doc=document,topbar=doc.getElementById('topbar'),lpnav=doc.getElementById('lp-nav');
-    if(!topbar||!lpnav||!doc.elementsFromPoint)return;
+    var doc=document,lpnav=doc.getElementById('lp-nav');
+    if(!lpnav||!doc.elementsFromPoint)return;
     var ticking=false,rmTimer=0;
     var rmq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
     function reduced(){return !!(rmq&&rmq.matches)}
@@ -2244,16 +2875,9 @@ try{
     function updateFrame(){
       var de=doc.documentElement,max=de.scrollHeight-window.innerHeight;
       var p=max>0?Math.min(1,Math.max(0,(window.scrollY||window.pageYOffset||0)/max)):0;
-      var view=doc.body.getAttribute('data-view')||'landing';
-      var nav=view==='landing'?lpnav:view==='identity'?null:topbar;
-      if(nav){
-        nav.style.setProperty('--lg-x',(8+p*84).toFixed(2)+'%');
-        toneNav(nav);
-      }else{
-        /* 门页无导航：清残留 tone，避免回访首帧闪旧值 */
-        topbar.removeAttribute('data-lg-tone');
-        lpnav.removeAttribute('data-lg-tone');
-      }
+      /* R67：任务栏全站常驻，--lg-x 与 tone 始终作用于 #lp-nav */
+      lpnav.style.setProperty('--lg-x',(8+p*84).toFixed(2)+'%');
+      toneNav(lpnav);
     }
     function update(){
       if(doc.hidden)return;

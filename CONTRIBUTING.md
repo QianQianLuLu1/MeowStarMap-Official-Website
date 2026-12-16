@@ -1,6 +1,6 @@
 # 贡献指引
 
-本站以单文件 HTML 为站点源，同时维护 `locales/`、`perf/` 和生成的多文件版 `site/`；一次改动可能涉及多个文件。
+本站以单文件 HTML 为站点源，同时维护 `locales/`、`perf/`、`tests/` 和生成的多文件版 `site/`；一次改动可能涉及多个文件。
 
 ## 编辑方式
 
@@ -29,7 +29,19 @@ python perf/tools/build_site.py               # 由单文件生成 site/
 
 `site/` 生成后与源文件一起提交；推送到 `main` 且命中 `site/` 时会自动部署（见 [README](README.md)「部署」）。
 
+## 回归校验
+
+`perf/` 与 `tests/` 内提供零 npm 依赖的回归脚本（需 Node.js ≥ 22 与本机 Chrome/Chromium/Edge，可用 `CHROME` 指定路径）：
+
+```bash
+node tests/persistent_nav_check.mjs --target site   # 全站常驻顶部任务栏
+node tests/mermaid_render_check.mjs --target site   # 开发者文档 Mermaid 渲染
+node perf/tools/test_i18n.mjs                       # 六语全场景（单文件 + 多文件）
+```
+
+`--target single` 可直接校验单文件版；提交 `site/` 改动前先重跑 `python perf/tools/build_site.py` 重新生成，并运行 `python perf/tools/build_content.py --check` 与 `python perf/tools/build_i18n.py --check`。
+
 ## 报告问题与提交改动
 
 - 托管仓库：<https://github.com/QianQianLuLu1/MeowStarMap-Official-Website>。按 `.github/` 内 Issue / PR 模板提交；也可经软件仓库 [Issues](https://github.com/QianQianLuLu1/MeowStarMap/issues) 或站内「关于」板块社交入口反馈。
-- 报告站点问题时附：路由 hash、浏览器/引擎与版本、视口宽度、主题态（明暗 / 中性-彩色-极简 / landing 配色）、界面语言（zh/en/fr/es/ru/ar）、控制台报错。
+- 报告站点问题时附：路由 hash、浏览器/引擎与版本、视口宽度、主题态（明暗 / 外观彩色氛围或极简全白 / landing 配色）、界面语言（zh/en/fr/es/ru/ar）、控制台报错。

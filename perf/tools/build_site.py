@@ -10,6 +10,7 @@
 产物：
   site/index.html
   site/assets/site.css        （R56：内联 <style> 拆为独立样式表）
+  site/assets/mermaid.min.js  （R68：单文件内嵌 Mermaid 运行时抽出，按需加载）
   site/data/tutorial.js
   site/data/dev-docs.js
   site/data/i18n.<lang>.js    （R66：六语词典外置，首屏按语种只取 en + 当前语种）
@@ -91,8 +92,20 @@ def main() -> int:
     dev_text = m_dev.group(1)
     json.loads(dev_text)  # 校验 dev JSON 可解析
 
+    # R68：Mermaid 运行时（单文件内嵌，多文件版抽出为本地资源按需加载，不进首屏阻塞）
+    m_mmd = re.search(
+        r'<!-- MERMAID:BEGIN.*?-->\s*<script id="mermaid-bundle">(.*?)</script>\s*<!-- MERMAID:END -->\s*',
+        text,
+        re.S,
+    )
+    if not m_mmd or len(m_mmd.group(1)) < 2_000_000:
+        print("FAIL: 未找到有效的 Mermaid 内嵌运行时（#mermaid-bundle）")
+        return 1
+    mmd_js = m_mmd.group(1).strip() + "\n"
+
     for d in (SITE, SHOTS, DATA):
         d.mkdir(parents=True, exist_ok=True)
+    write_text_crlf(SITE / "assets" / "mermaid.min.js", mmd_js)
     # 不再批量删除旧截图：文件名由「内容 SHA → owner-NN」决定且稳定，重跑会直接覆盖；
     # 批量 unlink 在受管/沙箱环境下会被 safe-delete 守卫拦截并超时（R52 实测）。
     stale = 0
@@ -146,6 +159,7 @@ def main() -> int:
 
     # ── shell 改造 ──
     shell = text
+    shell = shell.replace(m_mmd.group(0), "", 1)
 
     # 1) 关于板块的微信二维码（317 KB JPEG）外置 + 惰性加载
     m_qr = JPEG_RE.search(shell)
@@ -217,6 +231,22 @@ window.__i18nLoadPack=function(id,done){
     if(window.__i18n&&window.__i18n.attach)window.__i18n.attach(id);
     fin();
   },fin);
+};
+/* R68：Mermaid 运行时按需加载入口。只有含流程图的文档触发增强时才取 assets/mermaid.min.js；
+   单文件版内联运行时已定义 window.mermaid，不注入本函数，两版行为互不牵连。 */
+window.__mmdAssetState=0;window.__mmdAssetCbs=[];
+window.__loadMermaidAsset=function(cb){
+  function fin(ok){
+    var q=window.__mmdAssetCbs.slice();window.__mmdAssetCbs=[];
+    for(var qi=0;qi<q.length;qi++){try{q[qi](!!ok);}catch(e){}}
+  }
+  if(window.mermaid){try{cb(true);}catch(e){}return;}
+  if(window.__mmdAssetState===1){window.__mmdAssetCbs.push(cb);return;}
+  window.__mmdAssetState=1;window.__mmdAssetCbs=[cb];
+  loadScriptOnce('assets/mermaid.min.js',function(){
+    window.__mmdAssetState=window.mermaid?2:0;
+    fin(!!window.mermaid);
+  },function(){window.__mmdAssetState=0;fin(false);});
 };
 function ensureTut(){
   if(DATA) return true;
@@ -435,6 +465,18 @@ function ensureDev(){
         r = subprocess.run(["node", "--check", str(js)], capture_output=True, text=True)
         if r.returncode != 0:
             problems.append(f"node --check 失败：{js.name} {r.stderr[:200]}")
+    # R68 Mermaid 运行时外置自检
+    if 'id="mermaid-bundle"' in shell or "<!-- MERMAID:BEGIN" in shell:
+        problems.append("index.html 仍含内联 Mermaid 运行时")
+    mmd_file = SITE / "assets" / "mermaid.min.js"
+    if not mmd_file.exists() or mmd_file.stat().st_size < 2_000_000:
+        problems.append("缺 assets/mermaid.min.js 或体积异常")
+    else:
+        r = subprocess.run(["node", "--check", str(mmd_file)], capture_output=True, text=True)
+        if r.returncode != 0:
+            problems.append(f"node --check 失败：mermaid.min.js {r.stderr[:200]}")
+    if "__loadMermaidAsset" not in shell or "__mmdAssetState" not in shell:
+        problems.append("多文件版 Mermaid 按需加载钩子缺失")
     # R66 语言包外置自检
     if 'id="i18n-' in shell:
         problems.append("index.html 仍含内联语言包")
@@ -459,6 +501,7 @@ function ensureDev(){
         "data/tutorial.js": (DATA / "tutorial.js").stat().st_size,
         "data/dev-docs.js": (DATA / "dev-docs.js").stat().st_size,
         "data/i18n.*.js": sum(f.stat().st_size for f in pack_files),
+        "assets/mermaid.min.js": mmd_file.stat().st_size if mmd_file.exists() else 0,
         "assets/shots/*.webp": sum(p.stat().st_size for p in SHOTS.glob("*.webp")),
         "assets/about-wx.jpg": (SITE / "assets" / "about-wx.jpg").stat().st_size,
     }
