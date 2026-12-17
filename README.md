@@ -2,10 +2,10 @@
 
 「喵星图（Meow Star Map）」的官方网站：产品介绍 + 3.0 开发者文档 + 下载与隐私说明，三合一的**单文件静态站点**。喵星图是一款面向《无限暖暖》的桌面媒体管理工具，软件本体见 [QianQianLuLu1/MeowStarMap](https://github.com/QianQianLuLu1/MeowStarMap)。
 
-> **当前基线 R68（20261216）**：R67 统一全站常驻顶部任务栏，R68 为开发者文档接入 Mermaid 流程图渲染；产品文案、隐私说明与开发者文档按 3.0 更新（文档数据同步至 2026-12-15）；用户教程入口暂时下架（旧链接重定向首页，教程资产保留待重写）；R64 起全站页面跳转与浮层/抽屉统一为「触发元素锚点」空间连续动效。
+> **当前基线 R69（20261217）**：R69 将顶栏「视觉风格」弹窗接入全局 iOS 毛玻璃材质；R67 统一全站常驻顶部任务栏，R68 为开发者文档接入 Mermaid 流程图渲染；产品文案、隐私说明与开发者文档按 3.0 更新（文档数据同步至 2026-12-15）；用户教程入口暂时下架（旧链接重定向首页，教程资产保留待重写）；R64 起全站页面跳转与浮层/抽屉统一为「触发元素锚点」空间连续动效。
 >
-> - **单文件版** `Meow Star Map 官网.html`：**26,060,266 B（24.85 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典、i18next 23.16.8 与 Mermaid 11.12.2 运行时（均 MIT）。
-> - **多文件版** [`site/`](site/)：首屏阻塞 **1,369,864 B（1.31 MiB）**（`site/index.html` 454,998 B + `site/assets/site.css` 914,866 B）。开发者文档按需加载；含流程图的文档另按需加载 `site/assets/mermaid.min.js`（2,757,867 B）；六语词典按语种外置到 `site/data/i18n.<lang>.js`（中文首屏零包、其它语种只取 en + 本语种）；教程数据与截图仍随产物发布但入口已下架，落地页不再请求。
+> - **单文件版** `Meow Star Map 官网.html`：**26,062,782 B（24.85 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典、i18next 23.16.8 与 Mermaid 11.12.2 运行时（均 MIT）。
+> - **多文件版** [`site/`](site/)：首屏阻塞 **1,372,380 B（1.31 MiB）**（`site/index.html` 454,998 B + `site/assets/site.css` 917,382 B）。开发者文档按需加载；含流程图的文档另按需加载 `site/assets/mermaid.min.js`（2,757,867 B）；六语词典按语种外置到 `site/data/i18n.<lang>.js`（中文首屏零包、其它语种只取 en + 本语种）；教程数据与截图仍随产物发布但入口已下架，落地页不再请求。
 > - **六语 i18n**（zh / en / fr / es / ru / ar）：译文唯一编辑入口是 [`locales/`](locales/README.md)，由 `perf/tools/build_i18n.py` 单向注入。
 >
 > 版本与基线变化见 [CHANGELOG.md](CHANGELOG.md)。
@@ -76,6 +76,7 @@
 | `perf/tools/build_site.py` | 由单文件生成多文件版 `site/`（数据/CSS/Mermaid 外置、按需加载、懒加载、预取） |
 | `perf/tools/test_i18n.mjs` | 六语全场景回归（首帧/切换/RTL/复数/布局；直接驱动本机 Chrome） |
 | `tests/persistent_nav_check.mjs` | 全站常驻顶部任务栏回归（路由/切换/移动端/主题；`--target site\|single`） |
+| `tests/look_menu_glass_check.mjs` | 顶栏「视觉风格」弹窗 iOS 毛玻璃回归（视觉/交互/降级；`--target site\|single`） |
 | `tests/mermaid_render_check.mjs` | 开发者文档 Mermaid 渲染回归（渲染/交互/失败回退；`--target site\|single`） |
 | `perf/tools/extract_shots.py` | 历史 PNG 输入工具；当前 `#tut-data` 已是 WebP，不能从当前源提取 PNG |
 | `perf/tools/convert_shots.py` | PNG → 无损 WebP（`method=6, exact`）+ 逐像素复核 |
@@ -91,6 +92,7 @@ python perf/tools/build_i18n.py --extract    # 中文默认值有改动时刷新
 python perf/tools/build_i18n.py --check      # 校验译文与锚点
 python perf/tools/build_i18n.py --write      # 注入单文件
 python perf/tools/build_site.py              # 再生 site/
+node tests/look_menu_glass_check.mjs --target site
 node tests/persistent_nav_check.mjs --target site
 node tests/mermaid_render_check.mjs --target site
 node perf/tools/test_i18n.mjs                # 六语全场景回归（单文件 + 多文件）

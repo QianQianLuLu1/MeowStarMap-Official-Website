@@ -2957,6 +2957,50 @@ html[dir="rtl"] #burger{left:auto;right:14px}
 @media print{#burger{display:none!important}}
 /* ═══════ R67:END ═══════ */
 /* ═══════ R64-SPATIAL:END ═══════ */
+/* ═══════ R69-LOOK-GLASS:BEGIN 视觉风格弹窗接入全局 iOS 毛玻璃（20261217）
+   复用 #lp-nav / .lp-dl-menu 的轻折射、顶缘柔光与 --sh-3 浮层阴影；plain / 减少透明度 / 能力不足仍走既有实底回退。
+   回滚 = 删除本注释对之间内容。 ═══════ */
+:root{
+  --look-glass-fill:rgba(255,255,255,.66);
+  --look-glass-border:rgba(255,255,255,.60);
+  --look-glass-highlight:rgba(255,255,255,.88);
+  --look-glass-shadow:inset 0 1px 0 var(--look-glass-highlight),var(--sh-3);
+}
+@media screen{
+  html[data-theme="dark"]{
+    --look-glass-fill:rgba(16,20,30,.64);
+    --look-glass-border:rgba(255,255,255,.12);
+    --look-glass-highlight:rgba(255,255,255,.18);
+  }
+}
+.look-menu{z-index:88;border-radius:var(--r-panel-sm,22px);overflow:hidden;isolation:isolate}
+.look-menu::after{display:none}
+@media screen and (prefers-reduced-transparency:no-preference){
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    html:not([data-look="plain"]) #look-menu{
+      background:var(--look-glass-fill);
+      border-color:var(--look-glass-border);
+      box-shadow:var(--look-glass-shadow);
+      -webkit-backdrop-filter:blur(20px) saturate(180%);
+      -webkit-backdrop-filter:url(#lg-refract) blur(20px) saturate(180%);
+      backdrop-filter:blur(20px) saturate(180%);
+      backdrop-filter:url(#lg-refract) blur(20px) saturate(180%);
+    }
+    html:not([data-look="plain"]) #look-menu::after{
+      display:block;content:"";position:absolute;top:0;left:18px;right:18px;height:1.5px;border-radius:var(--r-full);pointer-events:none;
+      background-image:linear-gradient(90deg,rgba(255,255,255,0),var(--look-glass-highlight),rgba(255,255,255,0));
+      opacity:.78;
+    }
+    html[data-theme="dark"]:not([data-look="plain"]) #look-menu::after{opacity:.38}
+    /* 亮色 landing 的深底主题：保留原文字/悬停令牌翻转，只把 .92 近不透明底改为暗玻璃，避免遮蔽背景模糊 */
+    html:not([data-theme="dark"]):not([data-look="plain"]) body[data-view="landing"]:has(.lp-root:is(.lp-theme-energy,.lp-theme-deep)) #look-menu{
+      background:rgba(13,17,28,.64);
+      border-color:rgba(255,255,255,.12);
+    }
+    html:not([data-theme="dark"]):not([data-look="plain"]) body[data-view="landing"]:has(.lp-root:is(.lp-theme-energy,.lp-theme-deep)) #look-menu::after{opacity:.38}
+  }
+}
+/* ═══════ R69-LOOK-GLASS:END ═══════ */
 </style>
 </head>
 <body data-view="home">

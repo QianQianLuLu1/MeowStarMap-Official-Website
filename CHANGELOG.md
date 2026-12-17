@@ -5,6 +5,8 @@
 ## [Unreleased]
 
 ### Added
+- R69：顶栏「视觉风格」弹窗接入全局 iOS 毛玻璃层：复用 `#lg-refract` 轻折射与 `blur(20px) saturate(180%)`、半透明亮/暗材质、22px 圆角裁切、内高光 + `--sh-3` 浮层阴影及顶缘柔光带；层级定为 `88`（高于任务栏 `80`、低于模态 `90` 与残影壳 `96`），亮色 landing 的 `energy` / `deep` 改暗玻璃并保留原有文字与悬停适配；极简全白、减少透明度、缺少 `backdrop-filter` 与打印继续走实底/隐藏回退。
+- R69：新增 `tests/look_menu_glass_check.mjs`（零依赖 CDP），覆盖正常视觉与几何、交互/状态切换、边界与降级三类场景，支持 `--target site|single`。
 - R68：开发者工作台接入 Mermaid 11.12.2 流程图渲染：3 张 `figure.d-mermaid`（doc004 / doc005 / doc006）由源码块升级为可缩放、拖动、自适应明暗主题的 SVG 图，支持查看源码；渲染或加载失败时给出明确提示并逐字保留原始源码。单文件内嵌运行时，多文件版由 `build_site.py` 抽出为 `site/assets/mermaid.min.js` 按需加载。
 - R68：新增 `tests/mermaid_render_check.mjs`（零依赖 CDP），覆盖正常渲染、交互/主题/响应式与失败回退三类场景。
 - R67：全站顶部任务栏统一：`#lp-nav` 在所有视图常驻（52px、fixed、顶部 0、交互与主页一致），旧 `#topbar` 收为隐藏兼容壳；`#burger` 移出顶栏，`#sidebar` / `#mask` / 身份门按 52px 任务栏重排，阅读进度条 `#readbar` 改为 body 级 fixed；“关于”按钮在非主页时跳转 `#/` 并滚动到关于板块。
@@ -18,6 +20,7 @@
 - 新增 R64-SPATIAL 动效层与 R64-SPATIAL-UI 引擎：顶栏视觉风格、语言、下载、QQ / 微信、窄屏配色浮层与移动端抽屉统一改为「触发元素矩形 → 目标完整尺寸」的锚点缩放，关闭反向缩回原触发元素；页面跳转以被点击的导航链接 / 卡片为缩放原点，浏览器前进后退按历史方向边缘滑入。
 
 ### Changed
+- 基线更新至 R69（2026-12-17）：单文件版 26,062,782 B（24.85 MiB）；多文件版首屏阻塞 `site/index.html` 454,998 B + `site/assets/site.css` 917,382 B = 1,372,380 B（1.31 MiB）。
 - 基线更新至 R68（2026-12-16）：单文件版 26,060,266 B（24.85 MiB，含内嵌 Mermaid 运行时）；多文件版首屏阻塞 `site/index.html` 454,998 B + `site/assets/site.css` 914,866 B = 1,369,864 B（1.31 MiB）；`assets/mermaid.min.js` 2,757,867 B 按需加载。
 - R68：i18n 键表 361 → 372 键（MKT 281 / BI 91），新增 11 条 `dev.mmd.*` 中英文案；`ui.en.json` 373 → 384 键（含 12 条 TN 复数键）。
 - R66：六语词典改为按需加载：`site/index.html` 由 566,994 B 降至 426,761 B（-24.7%），中文首屏不再取任何语言包，其它语种只取 en + 本语种；首屏阻塞 1,473,090 B → 1,334,482 B（1.27 MiB）。
