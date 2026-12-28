@@ -1,11 +1,11 @@
 # Meow Star Map 官网（MeowStarMap-official-website）
 
-「喵星图（Meow Star Map）」的官方网站：产品介绍 + 3.0 开发者文档 + 下载与隐私说明，三合一的**单文件静态站点**。喵星图是一款面向《无限暖暖》的桌面媒体管理工具，软件本体见 [QianQianLuLu1/MeowStarMap](https://github.com/QianQianLuLu1/MeowStarMap)。
+「喵星图（Meow Star Map）」的官方网站：产品介绍 + 3.0 开发者文档 + 下载与隐私说明，三合一的**单文件静态站点**。喵星图是专为「无限暖暖」玩家打造的 Windows 桌面相册管理软件（本地桌面相册管理器），软件本体见 [QianQianLuLu1/MeowStarMap](https://github.com/QianQianLuLu1/MeowStarMap)。
 
-> **当前基线 R71（20261221）**：R71 为 AI 搜索与聊天助手补充定位信号——`site/llms.txt`、静态长尾问答页 `site/faq.html`（正文静态 HTML + `FAQPage` 结构化数据）、`#/faq` 站内视图、首页 `@graph` JSON-LD / canonical / Open Graph / `noscript` 摘要，并修正 3.0.0-beta 安装包死链；R70 放开搜索引擎与主流 AI 爬虫抓取，完善 `site/robots.txt` 与 `site/sitemap.xml`；R69 将顶栏「视觉风格」弹窗接入全局 iOS 毛玻璃材质；R67 统一全站常驻顶部任务栏，R68 为开发者文档接入 Mermaid 流程图渲染；产品文案、隐私说明与开发者文档按 3.0 更新（文档数据同步至 2026-12-15）；用户教程入口暂时下架（旧链接重定向首页，教程资产保留待重写）；R64 起全站页面跳转与浮层/抽屉统一为「触发元素锚点」空间连续动效。
+> **当前基线 R72（20261228）**：R72 以软件仓库最新状态（默认分支 3.0.1 开发线 + 最新正式版 3.0.0，2026-12-19 发布）为唯一事实来源，逐项对齐官网对上游项目的描述——定位统一为「专为『无限暖暖』玩家打造的本地桌面相册管理器 / Windows 桌面相册管理软件」；分类层级「三级分类」改为树形分类；内置离线解码器补 1.2.0 能力（分享码二维码、分享历史、ParamBox 备份、参数归档 v2）；插件包上限 200MB、启动静默检查更新并提示、主题跟随系统与三档玻璃材质 / 四档全局交互动效；插件市场 13 款（截至 2026-12-27）与官方仓库 8 个官方工程；相册查重与跨网分享改为「插件已上架」；上报口径改为日活计数 + 安装器诊断，仅可通过环境变量 `MSM_TELEMETRY_DISABLED=1` 关闭；删除「参考图片按需联网」「设置中关闭统计」等上游不存在的表述；FAQ 新增分享码二维码 / 分享历史 / ParamBox 问答（8 组 41 → 42 条）；同步六语 i18n、JSON-LD、`site/faq.html`、`site/llms.txt` 与开发者文档。此前基线 R71（20261221）为 AI 搜索与聊天助手补充定位信号（`site/llms.txt`、`site/faq.html`、`#/faq`、`@graph` JSON-LD / canonical / Open Graph / `noscript` 摘要）；R70 放开搜索引擎与主流 AI 爬虫抓取；R69 将顶栏「视觉风格」弹窗接入 iOS 毛玻璃；R67 统一常驻顶部任务栏，R68 为开发者文档接入 Mermaid 渲染；用户教程入口暂时下架（旧链接重定向首页，教程资产保留待重写）。
 >
-> - **单文件版** `Meow Star Map 官网.html`：**26,110,422 B（24.90 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典、长尾 FAQ 数据块（`#faq-data`）、i18next 23.16.8 与 Mermaid 11.12.2 运行时（均 MIT）。
-> - **多文件版** [`site/`](site/)：首屏阻塞 **1,420,691 B（1.35 MiB）**（`site/index.html` 501,570 B + `site/assets/site.css` 919,121 B）。开发者文档按需加载；含流程图的文档另按需加载 `site/assets/mermaid.min.js`（2,757,867 B）；六语词典按语种外置到 `site/data/i18n.<lang>.js`（中文首屏零包、其它语种只取 en + 本语种）；教程数据与截图仍随产物发布但入口已下架，落地页不再请求；另生成静态 `site/faq.html`（72,868 B）与 `site/llms.txt`（11,198 B）供搜索与 AI 抓取。
+> - **单文件版** `Meow Star Map 官网.html`：**26,122,766 B（24.91 MiB）**。48 张教程截图为**无损 WebP**（逐像素等同原 PNG），另内嵌六语词典、长尾 FAQ 数据块（`#faq-data`）、i18next 23.16.8 与 Mermaid 11.12.2 运行时（均 MIT）。
+> - **多文件版** [`site/`](site/)：首屏阻塞 **1,425,537 B（1.36 MiB）**（`site/index.html` 506,416 B + `site/assets/site.css` 919,121 B）。开发者文档按需加载；含流程图的文档另按需加载 `site/assets/mermaid.min.js`（2,757,867 B）；六语词典按语种外置到 `site/data/i18n.<lang>.js`（中文首屏零包、其它语种只取 en + 本语种）；教程数据与截图仍随产物发布但入口已下架，落地页不再请求；另生成静态 `site/faq.html`（79,684 B）与 `site/llms.txt`（14,039 B）供搜索与 AI 抓取。
 > - **六语 i18n**（zh / en / fr / es / ru / ar）：译文唯一编辑入口是 [`locales/`](locales/README.md)，由 `perf/tools/build_i18n.py` 单向注入。
 >
 > 版本与基线变化见 [CHANGELOG.md](CHANGELOG.md)。
@@ -19,7 +19,7 @@
 
 站点交付源文件是 `Meow Star Map 官网.html`，包含全部 HTML/CSS/JS、六语词典、字体子集、图标、截图与 Mermaid 运行时；教程、开发者数据与长尾 FAQ 的 canonical source 为 `content/tutorial.json`、`content/dev-docs.json` 与 `content/faq.json`，由 `perf/tools/build_content.py` 注入 HTML 数据块（`#tut-data` / `#dev-data` / `#faq-data`）。站点本体无前端构建工具或框架。单文件版资源以 `data:` 内联（Mermaid 运行时以内嵌 `<script>` 提供），唯一外部请求是百度统计脚本（`https://hm.baidu.com/hm.js?40a483c3be263a530cc85b93c7b007c1`，离线或被拦截时静默失败，不影响功能）。
 
-`site/` 是同一份站点的**多文件线上版**（由 `perf/tools/build_site.py` 生成）：首屏阻塞资源为 **1.35 MiB**（`index.html` + `assets/site.css`）。开发者文档拆成独立文件按需加载，含 Mermaid 流程图的文档再按需取 `assets/mermaid.min.js`；教程入口下架后教程数据与 48 张截图仍随产物发布，但落地页不请求。`build_site.py` 同时生成静态 `faq.html`（由 `content/faq.json` 渲染，含 `FAQPage` 结构化数据）与 `llms.txt`（面向 AI 的定位摘要），并在 `index.html` 注入 `canonical`、`llms.txt` alternate 与 `<noscript>` 定位摘要。单文件版仍保留作为离线交付。
+`site/` 是同一份站点的**多文件线上版**（由 `perf/tools/build_site.py` 生成）：首屏阻塞资源为 **1.36 MiB**（`index.html` + `assets/site.css`）。开发者文档拆成独立文件按需加载，含 Mermaid 流程图的文档再按需取 `assets/mermaid.min.js`；教程入口下架后教程数据与 48 张截图仍随产物发布，但落地页不请求。`build_site.py` 同时生成静态 `faq.html`（由 `content/faq.json` 渲染，含 `FAQPage` 结构化数据）与 `llms.txt`（面向 AI 的定位摘要），并在 `index.html` 注入 `canonical`、`llms.txt` alternate 与 `<noscript>` 定位摘要。单文件版仍保留作为离线交付。
 
 站点通过 hash 路由组织五级界面：
 
@@ -27,7 +27,7 @@
 |------|------|
 | `#/` | 一级首页：产品介绍、资源下载、关于 |
 | `#/features` / `#/resonance` / `#/privacy` / `#/download` / `#/download/start` | 产品介绍二级页与「开始使用」三级页 |
-| `#/faq` | 常见问题：8 组 41 条《无限暖暖》× 喵星图长尾问答（数据来自 `content/faq.json`；多文件版另有静态 `site/faq.html`） |
+| `#/faq` | 常见问题：8 组 42 条《无限暖暖》× 喵星图长尾问答（数据来自 `content/faq.json`；多文件版另有静态 `site/faq.html`） |
 | `#/identity` | 身份选择门（用户 / 开发者分流） |
 | `#/tutorial`、`#/mX`、`#/mX/mYpZ`、`#/all` | 用户教程（暂时下架：旧链接重定向到 `#/`） |
 | `#/dev`、`#/dev/...` | 开发者工作台与文档 |
@@ -124,7 +124,7 @@ node perf/tools/test_i18n.mjs                # 六语全场景回归（单文件
 content/                  教程 / 开发者数据 / 长尾 FAQ canonical source
   tutorial.json            9 模块 / 36 页 / 48 张图（入口下架，资产保留）
   dev-docs.json            6 板块 / 2 子分类 / 22 篇（3.0 文档集，含 3 张 Mermaid 图）
-  faq.json                 8 组 / 41 条长尾问答（含关键词与逐条依据链接）
+  faq.json                 8 组 / 42 条长尾问答（含关键词与逐条依据链接）
 Meow Star Map 官网.html   单文件交付源（数据块由 build_content.py 注入）
 site/                     多文件线上版（外壳 + 按需加载资源 + faq.html / llms.txt / robots.txt / sitemap.xml）
 locales/                  六语译文（唯一编辑入口：ui.{zh,en,fr,es,ru,ar}.json + tutorial.en.json）

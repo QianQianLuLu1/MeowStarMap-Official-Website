@@ -5,6 +5,9 @@
 ## [Unreleased]
 
 ### Added
+- R72：以软件仓库最新状态（默认分支 3.0.1 开发线 + 最新正式版 3.0.0，2026-12-19 发布）为唯一事实来源，全站对上游项目的描述完成同步：一级/二级/附属界面（首页、功能、共鸣录、隐私、下载、FAQ、关于与页脚）与 JSON-LD、`site/faq.html`、`site/llms.txt`、开发者文档统一为「Windows 桌面相册管理软件 / 本地桌面相册管理器」定位，去掉「媒体管理工具」「三级分类」等过时表述并改为树形分类。
+- R72：FAQ 新增 1 条问答 `share-qr-history`（分享码二维码、分享历史与 ParamBox 备份，依据 `nikki-decoder-plugin` README 与 manifest），8 组 41 → 42 条；更新内置解码器 1.2.0、插件包上限 200MB、插件市场 13 款、相册查重与跨网分享已上架、NikkiSync 为仓库参考插件、日活计数 + 安装器诊断上报（`MSM_TELEMETRY_DISABLED=1` 关闭）等口径。
+- R72：内置离线解码器 1.2.0 能力（普通 / 打卡 / 拼图 / DIY 照片识别，分享码、二维码、分享历史、ParamBox 备份，参数归档 v2 默认脱敏）与 3.0.1 开发线能力（插件包 200MB、启动静默 `update:check` 新版本提示、柔和材质修复）补入 FAQ、JSON-LD、`llms.txt` 与开发者文档。
 - R71：新增 `content/faq.json`（8 组 41 条《无限暖暖》× 喵星图长尾问答，逐条附关键词与可访问依据链接）与 `#/faq` 站内视图（目录锚点、依据链接、移动端适配），同步页脚「常见问题」与「开始使用」页入口；六语新增 3 个 MKT 键（`title.faq` / `foot.faq` / `pg.st.faqMore`），键表 372 → 375（MKT 281 → 284），`ui.en.json` 387 键。
 - R71：`build_site.py` 新增生成 `site/faq.html`（静态正文 + `FAQPage` / `BreadcrumbList` / `SoftwareApplication` 结构化数据、canonical / og）与 `site/llms.txt`（站点定位摘要、关键事实、功能边界、页面与依据索引）；`site/index.html` 注入 canonical、`llms.txt` alternate 与 `<noscript>` 定位摘要；sitemap 增加 FAQ 页、robots 注释指引 `llms.txt` / `faq.html`。
 - R71：首页与 `faq.html` 的 JSON-LD 改为 `@graph`（`WebSite` + `Organization` + `SoftwareApplication`，补 `softwareVersion` 3.0.0、`datePublished` 2026-12-19、本地直链 `downloadUrl`、`license`、`releaseNotes`、`featureList`）；`<head>` 补 `robots`、`og:*`、`twitter:*` 与 `application-name`。
@@ -26,6 +29,10 @@
 - 新增 R64-SPATIAL 动效层与 R64-SPATIAL-UI 引擎：顶栏视觉风格、语言、下载、QQ / 微信、窄屏配色浮层与移动端抽屉统一改为「触发元素矩形 → 目标完整尺寸」的锚点缩放，关闭反向缩回原触发元素；页面跳转以被点击的导航链接 / 卡片为缩放原点，浏览器前进后退按历史方向边缘滑入。
 
 ### Changed
+- R72：单文件 HTML 与六语语言包同步上游描述：`<head>` meta / og / twitter、JSON-LD（`featureList` 含树形分类、解码器 1.2.0 能力与插件市场新列表）、21 个 `T()` 中文默认值（`adv.privacy.d`、`feat.edit.d`、`feat.org.d`、`pg.features.lead` / `e2.d` / `o2.t` / `o2.d` / `s4.t` / `sh1.t` / `sh1.d` / `c2.d` / `nextD` / `o1.d` / `m2.d`、`pg.prv.lead` / `s1.d` / `c5.t` / `c5.d`、`pg.dl.o2.d` 等）与 `DATA` 详情（`dt.edit.*` / `dt.org.*`）；同步修正 en / fr / es / ru / ar 五个语言包中 19 个 `dt.*` 键自 2.x 起滞后的译文与 21 个更新键译文，键数保持 375（MKT 284）/ en 387。
+- R72：`build_site.py` 的 `faq.html` `featureList` 与页脚下载文案改为跟随 canonical 版本；`llms.txt` 重写功能与边界（3.0.0 正式版 / 3.0.1 开发线 / 规划中）、插件生态（市场 13 款 + 官方仓库 8 个工程）、隐私与上报口径及引用说明；`noscript` 摘要与下载文案同步。
+- R72：`build_i18n.py` 数据行长度基线 dev 52958 → 54369；`tests/persistent_nav_check.mjs` 的 `#/faq` 断言由 41 条更新为 42 条（标题、`src >= 42`、390px `items`）。
+- R72：基线更新至 R72（2026-12-28）：单文件版 26,122,766 B（24.91 MiB）；多文件版首屏阻塞 `site/index.html` 506,416 B + `site/assets/site.css` 919,121 B = 1,425,537 B（1.36 MiB）；`site/faq.html` 79,684 B、`site/llms.txt` 14,039 B。
 - R71：`build_content.py` 扩展为三个数据块（`tut-data` / `dev-data` / `faq-data`），新增 FAQ 结构与依据白名单校验；单文件、多文件产物同步重建。
 - R71：基线更新至 R71（2026-12-21）：单文件版 26,110,422 B（24.90 MiB）；多文件版首屏阻塞 `site/index.html` 501,570 B + `site/assets/site.css` 919,121 B = 1,420,691 B（1.35 MiB）；`site/faq.html` 72,868 B、`site/llms.txt` 11,198 B。
 - R71：浏览器回归时序稳定性：`tests/look_menu_glass_check.mjs` 关闭残影移除由固定等待改为上限 3s 轮询、`waitRoute` 兼容加载瞬间 `documentElement` 为空，断言不变。
@@ -63,6 +70,7 @@
 - 移除 `tests/` 探针、基线、截图归档，`perf/reports/`，以及 `perf/tools/` 下的对比/冒烟/实测脚本，删除 `AGENTS.md`，并清理 README / CONTRIBUTING / Issue 与 PR 模板中的探针与流程约束说明（R67/R68 已重新建立 `tests/` 浏览器回归目录）。
 
 ### Documentation
+- R72：更新 README、site/README 与 `docs/plans/R72-upstream-sync.md`，记录上游 3.0.0 / 3.0.1 口径、新基线体积与 FAQ 42 条计数。
 - R71：更新 README、CONTRIBUTING、site/README 与 `docs/plans/R71-ai-geo-faq.md`，补 FAQ 数据源、AI 定位产物、工具链/测试清单与新基线体积。
 - 文档审查更新：README、CONTRIBUTING、SECURITY、site/README、locales/README 与 Issue/PR 模板对齐 R68 基线、最新体积、构建/回归工具链、`localStorage` 键（补 `nikki_flow`）、两态外观口径、多文件产物结构与 Mermaid 第三方资产许可；键数更新为 zh 372 / en 384。
 - 新增 `CHANGELOG.md`，建立 R59 基线入口。

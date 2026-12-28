@@ -423,8 +423,8 @@ async function testFaqRoute() {
       errors: (window.__pageErrors || []).slice()
     });
   })()`));
-  record("C2/#/faq 渲染 41 条问答、8 组目录与依据链接且页脚可达",
-    info.view === "landing" && info.items === 41 && info.toc === 8 && info.src >= 41 && info.foot && /常见问题/.test(info.title) && info.errors.length === 0,
+  record("C2/#/faq 渲染 42 条问答、8 组目录与依据链接且页脚可达",
+    info.view === "landing" && info.items === 42 && info.toc === 8 && info.src >= 42 && info.foot && /常见问题/.test(info.title) && info.errors.length === 0,
     JSON.stringify(info));
   await sleep(350);
   const anchorState = JSON.parse(await evaluate(`JSON.stringify({ hash: location.hash, item: !!document.getElementById('faq-g-basics'), script: !!document.querySelector('script#faq-data'), errors: (window.__pageErrors || []).slice() })`));
@@ -439,7 +439,7 @@ async function testFaqRoute() {
     return JSON.stringify({ overflow, items: document.querySelectorAll('.pg-faq-item').length, errors: (window.__pageErrors || []).slice() });
   })()`));
   record("C2/390px #/faq 无横向溢出且问答完整",
-    mobile.overflow <= 1 && mobile.items === 41 && mobile.errors.length === 0,
+    mobile.overflow <= 1 && mobile.items === 42 && mobile.errors.length === 0,
     JSON.stringify(mobile));
 }
 

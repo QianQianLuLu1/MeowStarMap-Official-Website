@@ -1,31 +1,31 @@
 # site/ — Meow Star Map 多文件版站点
 
 `perf/tools/build_site.py` 从根目录的 `Meow Star Map 官网.html`（无损 WebP + 六语词典 + Mermaid 运行时版）生成。
-用于**线上部署**：落地页只加载约 1.31 MiB 的 shell（`index.html` + `assets/site.css`），教程图片、开发者文档与 Mermaid 运行时按需加载。
+用于**线上部署**：落地页只加载约 1.36 MiB 的 shell（`index.html` + `assets/site.css`），教程图片、开发者文档与 Mermaid 运行时按需加载。
 
 > 根目录的单文件版仍保留为「离线双击」交付形态；`site/` 是同一份站点的网络优化版。
 
-## 体积（2026-12-21 R71 实测）
+## 体积（2026-12-28 R72 实测）
 
 | 文件 | 原始 | gzip -9 | 加载时机 |
 |---|---|---|---|
-| `index.html` | 501,570 B（489.8 KiB） | 180,259 | 首屏阻塞 |
+| `index.html` | 506,416 B（494.5 KiB） | 182,060 | 首屏阻塞 |
 | `assets/site.css` | 919,121 B（897.6 KiB） | 579,411 | 首屏阻塞（与 index 并行，可独立缓存） |
-| `faq.html` | 72,868 B（71.2 KiB） | 19,198 | 静态问答页，不经由 SPA 加载，供搜索 / AI 抓取与直接访问 |
-| `llms.txt` | 11,198 B（10.9 KiB） | 4,232 | 纯文本站点定位摘要，供 AI 抓取 |
-| `data/i18n.en.js` | 20,228 B | 6,806 | 非中文首屏必取（工作区英文兜底） |
-| `data/i18n.{fr,es,ru,ar}.js` | 17,407 / 16,955 / 24,401 / 20,117 B | 5,814 / 5,544 / 6,536 / 5,894 | 仅当前语种首屏取；其余语种在语言菜单打开时预取 |
+| `faq.html` | 79,684 B（77.8 KiB） | 22,272 | 静态问答页，不经由 SPA 加载，供搜索 / AI 抓取与直接访问 |
+| `llms.txt` | 14,039 B（13.7 KiB） | 5,387 | 纯文本站点定位摘要，供 AI 抓取 |
+| `data/i18n.en.js` | 20,968 B | 6,991 | 非中文首屏必取（工作区英文兜底） |
+| `data/i18n.{fr,es,ru,ar}.js` | 18,585 / 17,993 / 25,799 / 21,301 B | 6,032 / 5,776 / 6,799 / 6,076 | 仅当前语种首屏取；其余语种在语言菜单打开时预取 |
 | `data/i18n.tut-en.js` | 48,121 B | 14,133 | 教程路由（入口已下架，落地页不请求） |
 | `data/tutorial.js` | 66,743 B（65.2 KiB） | 17,015 | 教程路由（入口已下架，落地页不请求） |
-| `data/dev-docs.js` | 83,512 B（81.6 KiB） | 29,799 | 首次进入 `#/dev` |
+| `data/dev-docs.js` | 86,047 B（84.0 KiB） | 30,867 | 首次进入 `#/dev` |
 | `assets/mermaid.min.js` | 2,757,867 B（2.63 MiB） | 790,164 | 首次进入含 Mermaid 图的文档（doc004 / doc005 / doc006）按需加载，不进首屏 |
 | `assets/shots/*.webp`（48 张） | 15,991,294 B | — | 每页 1–3 张，`loading="lazy"` |
 | `assets/about-wx.jpg` | 238,007 B（232.4 KiB） | 199,337 | 打开「关于 → 微信」时懒加载 |
 
-首屏阻塞（本地 HTTP、无压缩）：`index.html` + `assets/site.css` = **1,420,691 B（1.35 MiB）**；gzip-9 合计 759,670 B（约 0.72 MiB）。
+首屏阻塞（本地 HTTP、无压缩）：`index.html` + `assets/site.css` = **1,425,537 B（1.36 MiB）**；gzip-9 合计 761,471 B（约 0.73 MiB）。
 中文首屏不再下载任何语言包；其它语种另取 en + 本语种两包。R64 基线是 1,473,090 B（六语全内联），R66 起词典外置，
-R67/R68 增加常驻任务栏与 Mermaid 增强逻辑并外置 Mermaid 运行时，R71 增加 FAQ 数据块、AI 定位样式与页脚 FAQ 入口。
-原单文件版为 26,110,422 B（24.90 MiB），与首屏口径相差约 18×。
+R67/R68 增加常驻任务栏与 Mermaid 增强逻辑并外置 Mermaid 运行时，R71 增加 FAQ 数据块、AI 定位样式与页脚 FAQ 入口；R72 同步上游 3.0.0 / 3.0.1 描述（FAQ 42 条、语言包与 `llms.txt` 更新）。
+原单文件版为 26,122,766 B（24.91 MiB），与首屏口径相差约 18×。
 
 ## 运行
 
@@ -42,7 +42,7 @@ python -m http.server 8080
 
 ## 部署建议
 
-- 开 gzip 或 brotli：首屏阻塞 1,420,691 B → gzip-9 759,670 B（约 0.72 MiB），其中 `index.html` 单项 180,259 B。
+- 开 gzip 或 brotli：首屏阻塞 1,425,537 B → gzip-9 761,471 B（约 0.73 MiB），其中 `index.html` 单项 182,060 B。
 - 缓存：`assets/shots/*` 内容随截图更新，`assets/site.css` 内容随样式更新；文件名均未带内容哈希，部署时应让 `index.html` 与 `assets/site.css` 同步失效。`data/*`、`assets/mermaid.min.js` 建议较短缓存或 `no-cache`；`data/i18n.*.js` 随译文更新，同样按 `no-cache` 处理最稳。
 - 服务器需要能返回 `.webp` 的正确 MIME（`image/webp`）；字体与图标以 `data:` 内联，无独立 `.woff2` 请求。
 - `.nojekyll` 已放置：GitHub Pages 部署时不会走 Jekyll 处理。
