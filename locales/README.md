@@ -7,7 +7,7 @@
 
 | 侧 | 覆盖 | 语种 | 文件 |
 |---|---|---|---|
-| 营销侧 | 落地页、5 个二级页、页脚、关于、`#lp-nav`、下载面板、配色/外观/主题、卡片详情 | zh en fr es ru ar | `ui.{en,fr,es,ru,ar}.json`（zh 是源码里的 inline default） |
+| 营销侧 | 落地页、产品子页和 FAQ 界面、页脚、关于、`#lp-nav`、下载面板、配色/外观/主题、3.0 交互导览 | zh en fr es ru ar | `ui.{en,fr,es,ru,ar}.json`（zh 是源码里的 inline default） |
 | 工作区侧 | 身份门、教程族（入口暂时下架，数据保留）、开发者工作台页框 | zh + en | 仅 `ui.en.json` |
 | 开发者文档库正文 | 22 篇技术文档（6 个板块） | **永久不译** | — |
 
@@ -36,16 +36,14 @@ python perf/tools/build_site.py
 
 ## 键的两个归属（重要）
 
-键表共 **372 键**（`ui.zh.json`），按前缀分两层：
+R73 的 `ui.zh.json` 共 **471 键**。英文包另含 12 条复数形式，合计 483 键。
 
 | 层 | 前缀 | 键数 | 要求 |
 |---|---|---|---|
-| **MKT**（营销侧，6 语必填） | `about` `adv` `dl` `dt` `feat` `foot` `hero` `lang` `look` `nav` `palette` `pg` `stats` `theme` `title` `toast` | 281 | `ui.{en,fr,es,ru,ar}.json` 五个文件**键集合必须一致**；缺一即 `--check` 判 FAIL |
-| **BI**（工作区侧，只做中英） | `dev` `doc` `gate` `notice` `search` `top` `tut` | 91 | 这 7 个前缀的键**不允许**出现在 `ui.{fr,es,ru,ar}.json`，出现即判 FAIL，避免出现「半译」状态 |
+| MKT · 官网六语 | `about` `dl` `foot` `hero` `lang` `look` `nav` `palette` `pg` `theme` `title` `toast` `tour` | 380 | 五个外语包都需要完整译文 |
+| BI · 工作区中英 | `dev` `doc` `gate` `notice` `search` `top` `tut` | 91 | 只在英文包中提供，其他界面语言回退至英文 |
 
-> 注：`cta.*` 不在当前键表中，相关文案归入 `pg.*` / `dt.*`；
-> `title.*` 是 MKT 前缀，容易被误当成 BI，请勿混淆。
-> R68 新增 11 条 `dev.mmd.*` 界面文案（Mermaid 工具栏/错误态），只留在 `dev` 前缀的 BI 层并补入 `ui.en.json`；en 包合计 384 键（372 + 12 条复数键）。
+新版交互示例使用 `tour.*`。插件总数与已选张数使用 `{{n}}`，各语种须保留插值。配色、主题和外观名由 `scan_dynamic` 提取。市场 ID 和版本从 `content/faq.json` 读取。
 
 ### 复数键（唯一允许的派生键）
 
@@ -98,7 +96,7 @@ python perf/tools/build_site.py
 | 产物 | 形态 | 首帧开销 |
 |---|---|---|
 | 单文件 `Meow Star Map 官网.html` | 六个 `#i18n-*` 内联 JSON 块 | 0（离线自包含；引擎按需 `JSON.parse`，未激活语种零解析） |
-| 多文件 `site/data/i18n.<id>.js` | 每个语种一个 classic script，写入 `window.__I18NPACKS` | zh 0 个包；其它语种 en + 本语种 2 个包 |
+| 多文件 `site/data/i18n.<id>.js` | 每个语种一个 classic script，写入 `window.__I18NPACKS` | zh 0 个包；en 只取英文包，其他外语取 en 和本语种 |
 
 - `<head>` 的 `I18N-BOOT` 注释对负责首帧：按判定链取包并以 parser-blocking 写入，随后引擎摘除
   `html[data-i18n-boot]`（该属性存在时 body 不可见，避免先出中文再跳译文）。
@@ -110,7 +108,7 @@ python perf/tools/build_site.py
 
 ## 已知限制（有意取舍）
 
-1. 内联 Inter 子集只覆盖站内既有西文（当前 381 码位）。法语/西语的重音字符、俄文西里尔、阿拉伯文
+1. Inter 子集只覆盖站内既有西文（当前 381 码位）。法语/西语的重音字符、俄文西里尔、阿拉伯文
    由系统字体按字形兜底（`html[data-lang]` 上配了分语种字体栈），字形与 Inter 可能有细微差异。
 2. 阿拉伯语的数字量词统一取复数形式；不追求阿拉伯语六种数的语法完备。
 3. 工作区侧的界面在 fr/es/ru/ar 下是英文（含教程正文），语言菜单仍展示 6 项。

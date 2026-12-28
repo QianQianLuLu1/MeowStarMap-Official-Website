@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-look="color">
+<html lang="zh-CN" data-look="color" data-type="software">
+
 <head>
 <meta charset="UTF-8" />
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="description" content="喵星图（MeowStarMap）是专为「无限暖暖」玩家打造的 Windows 桌面相册管理软件：自动扫描游戏截图与录屏，提供图库管理、足迹地图、相机工坊、时光绘卷、插件市场与内置离线解码器，照片与图库数据只保存在本机，喵星图.exe，喵星图客户端下载，喵星图PC端。">
-<meta name="keywords" content="无限暖暖,喵星图,MeowStarMap,暖暖相册,纤璐不会摄影,奇迹套装,星之海,星图,starMap,巨量星图,暖立方,无限暖暖相册管理,无限暖暖搭配码解析,无限暖暖家园方案管理,无限暖暖相机参数,无限暖暖共鸣录,无限暖暖衣橱收集,无限暖暖妆容图鉴,无限暖暖满进动画,Infinity Nikki Toolkit">
+<meta name="description" content="喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版可自动扫描游戏照片与录屏，按账号、套装和星级筛选，离线读取原图参数。足迹地图、查重和跨网分享等功能可以通过插件扩展。">
+<meta name="keywords" content="无限暖暖,喵星图,MeowStarMap,本地相册,游戏录屏,照片参数,搭配码,足迹地图,相册查重,相机工坊,时光绘卷">
 <meta name="baidu-site-verification" content="codeva-5rMpyikqO9" />
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
 <meta name="application-name" content="喵星图 MeowStarMap" />
@@ -12,15 +15,21 @@
 <meta property="og:site_name" content="喵星图 MeowStarMap" />
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:title" content="喵星图 MeowStarMap · 无限暖暖本地桌面相册管理器" />
-<meta property="og:description" content="喵星图（MeowStarMap）是专为「无限暖暖」玩家打造的 Windows 桌面相册管理软件：自动扫描游戏截图与录屏，提供瀑布流、网格、列表、时间线四种图库视图、树形分类与游戏档案、内置离线解码器与插件市场，照片与图库数据只保存在本机，当前版本 3.0.0。" />
+<meta property="og:description" content="喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版可自动扫描游戏照片与录屏，按账号、套装和星级筛选，离线读取原图参数。足迹地图、查重和跨网分享等功能可以通过插件扩展。" />
 <meta property="og:url" content="https://meow.qianqianlulu.cn/" />
 <link rel="canonical" href="https://meow.qianqianlulu.cn/">
 <link rel="alternate" type="text/plain" title="llms.txt" href="llms.txt">
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://meow.qianqianlulu.cn/assets/tour/gallery.webp" />
+<meta property="og:image:alt" content="喵星图 3.0 客户端的瀑布流画廊" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://meow.qianqianlulu.cn/assets/tour/gallery.webp" />
+<meta name="twitter:image:alt" content="喵星图 3.0 客户端的瀑布流画廊" />
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#101929" media="(prefers-color-scheme: dark)" />
 <meta name="twitter:title" content="喵星图 MeowStarMap · 无限暖暖本地桌面相册管理器" />
-<meta name="twitter:description" content="专为「无限暖暖」玩家打造的 Windows 桌面相册管理软件：自动扫描游戏截图与录屏，本地图库、树形分类与游戏档案、内置离线解码相机参数与搭配码，插件按需扩展，照片与图库数据只保存在本机。" />
+<meta name="twitter:description" content="喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版可自动扫描游戏照片与录屏，按账号、套装和星级筛选，离线读取原图参数。足迹地图、查重和跨网分享等功能可以通过插件扩展。" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://meow.qianqianlulu.cn/#website","name":"喵星图","alternateName":["MeowStarMap","Meow Star Map"],"url":"https://meow.qianqianlulu.cn/","inLanguage":["zh-CN","en"],"description":"喵星图（MeowStarMap）是专为「无限暖暖」玩家打造的 Windows 桌面相册管理软件：自动扫描游戏截图与录屏，本地管理图库、分类与游戏档案，内置离线解码器解析相机参数、搭配码、家园码、分享码二维码与分享历史，并通过插件市场扩展足迹地图、相机工坊、时光绘卷等能力。","publisher":{"@id":"https://meow.qianqianlulu.cn/#organization"}},{"@type":"Organization","@id":"https://meow.qianqianlulu.cn/#organization","name":"喵星图（MeowStarMap）","alternateName":"MeowStarMap","url":"https://meow.qianqianlulu.cn/","sameAs":["https://github.com/QianQianLuLu1/MeowStarMap","https://plugin.qianqianlulu.cn/"],"founder":{"@type":"Person","name":"纤璐不会玩摄影"}},{"@type":"SoftwareApplication","@id":"https://meow.qianqianlulu.cn/#software","name":"喵星图","alternateName":"MeowStarMap","applicationCategory":"MultimediaApplication","applicationSubCategory":"Photo Management","operatingSystem":"Windows 10 (1803+) / Windows 11","processorRequirements":"x64","softwareVersion":"3.0.0","datePublished":"2026-12-19","inLanguage":"zh-CN","url":"https://meow.qianqianlulu.cn/","codeRepository":"https://github.com/QianQianLuLu1/MeowStarMap","license":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/LICENSE","downloadUrl":"https://meow.qianqianlulu.cn/MeowStarMap-Installer-3.0.0.exe","releaseNotes":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0","featureList":["无限暖暖游戏相册自动扫描与本地图库管理","瀑布流、网格、列表、时间线四种图库视图","按 UID 的游戏档案与树形分类","内置离线解码器 nikki.decoder：相机参数、搭配码、家园码、分享码二维码与分享历史本地解析","插件市场：足迹地图、大喵相机工坊、时光绘卷、相册查重、跨网分享等按需安装"],"publisher":{"@id":"https://meow.qianqianlulu.cn/#organization"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://meow.qianqianlulu.cn/#website","name":"喵星图","alternateName":["MeowStarMap","Meow Star Map"],"url":"https://meow.qianqianlulu.cn/","inLanguage":["zh-CN","en","fr","es","ru","ar"],"description":"喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版可自动扫描游戏照片与录屏，按账号、套装和星级筛选，离线读取原图参数。足迹地图、查重和跨网分享等功能可以通过插件扩展。","publisher":{"@id":"https://meow.qianqianlulu.cn/#organization"}},{"@type":"Organization","@id":"https://meow.qianqianlulu.cn/#organization","name":"喵星图（MeowStarMap）","alternateName":"MeowStarMap","url":"https://meow.qianqianlulu.cn/","sameAs":["https://github.com/QianQianLuLu1/MeowStarMap","https://plugin.qianqianlulu.cn/"],"founder":{"@type":"Person","name":"纤璐不会玩摄影"}},{"@type":"SoftwareApplication","@id":"https://meow.qianqianlulu.cn/#software","name":"喵星图","alternateName":"MeowStarMap","applicationCategory":"MultimediaApplication","applicationSubCategory":"Photo Management","operatingSystem":"Windows 10 (1803+) / Windows 11","processorRequirements":"x64","softwareVersion":"3.0.0","datePublished":"2026-12-19","inLanguage":"zh-CN","url":"https://meow.qianqianlulu.cn/","codeRepository":"https://github.com/QianQianLuLu1/MeowStarMap","license":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/LICENSE","downloadUrl":"https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases","releaseNotes":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0","featureList":["自动识别《无限暖暖》游戏相册、截图与录屏，按目录增量扫描","瀑布流、网格、列表和时间线，支持多条件筛选、全屏幻灯片与视频浏览","树形分类、游戏档案、收藏、批量操作、模板导出、回收站和操作历史","内置离线解码器 1.1.0 可读取原图拍摄参数与地点，支持搭配码、家园码、配饰解析与参数归档","日夜主题、跟随系统、三档玻璃材质、点触光感和四档交互动效","插件平台支持按需安装足迹地图、大喵相机工坊、时光绘卷、相册查重和跨网分享等扩展"],"publisher":{"@id":"https://meow.qianqianlulu.cn/#organization"},"description":"喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版可自动扫描游戏照片与录屏，按账号、套装和星级筛选，离线读取原图参数。足迹地图、查重和跨网分享等功能可以通过插件扩展。"}]}
 </script>
 <!-- THEME:BEGIN 深色主题防闪烁引导（R7）：首帧前解析主题偏好（light/dark/auto，记忆于 localStorage.nikki_theme）并落到 html[data-theme]。
      七次精修层 P17 仅定义 html[data-theme="dark"] 单一深色作用域（auto 由 JS 实时同步系统偏好）。
@@ -91,14 +100,17 @@
 </head>
 <body data-view="home">
 <noscript id="ai-site-brief">
-<div style="max-width:760px;margin:24px auto;padding:0 20px;font:15px/1.8 system-ui,sans-serif"><h1>喵星图（MeowStarMap）</h1><p>喵星图（MeowStarMap）是一款面向《无限暖暖》玩家的 Windows 桌面相册管理软件：自动扫描游戏截图与录屏，在本地完成浏览、整理、检索与分享，内置离线解码器，并通过插件平台扩展足迹地图、大喵相机工坊、时光绘卷、相册查重与跨网分享等能力。照片与图库数据始终只保存在本机；官网当前提供的正式版为 3.0.0。</p><p>当前版本 3.0.0（2026-12-19 发布），支持 Windows 10 (1803+) / Windows 11 · x64；照片与图库数据只保存在本机，没有云端相册。</p><ul><li><a href="faq.html">常见问题与《无限暖暖》长尾问答</a></li><li><a href="llms.txt">llms.txt：站点定位摘要</a></li><li><a href="https://github.com/QianQianLuLu1/MeowStarMap">GitHub 仓库</a></li><li><a href="https://meow.qianqianlulu.cn/MeowStarMap-Installer-3.0.0.exe">下载 3.0.0 安装包</a></li></ul>
+<div style="max-width:760px;margin:24px auto;padding:0 20px;font:15px/1.8 system-ui,sans-serif"><h1>喵星图（MeowStarMap）</h1><p>喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版可自动扫描游戏照片与录屏，按账号、套装和星级筛选，离线读取原图参数。足迹地图、查重和跨网分享等功能可以通过插件扩展。</p><p>当前版本 3.0.0（2026-12-19 发布），支持 Windows 10 (1803+) / Windows 11 · x64。图库保存在本机，分享或同步前请确认插件的授权范围。</p><ul><li><a href="faq.html">喵星图与《无限暖暖》常见问题</a></li><li><a href="llms.txt">llms.txt：站点定位摘要</a></li><li><a href="https://github.com/QianQianLuLu1/MeowStarMap">GitHub 仓库</a></li><li><a href="https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases">在 AtomGit 下载 3.0.0</a></li></ul>
 </div>
 </noscript>
 <div id="r58-flow" aria-hidden="true"></div>
 <!-- LP-NAV:BEGIN（R18 一级首页导航；R67 起为全站常驻顶部任务栏，所有视图统一显示与样式；回滚 = 删除本注释对之间内容） -->
+<a id="skip-nav" href="#app" data-i18n="nav.skip|跳至正文">跳至正文</a>
 <nav id="lp-nav" aria-label="Meow Star Map 首页导航" data-i18n-aria="nav.aria|Meow Star Map 首页导航">
   <a class="lp-brand" href="#/"><span class="lp-brand-mark app-ic" aria-hidden="true"></span><span>Meow Star Map</span></a>
   <div class="lp-links">
+    <button type="button" id="lp-nav-toggle" aria-label="页面导航" data-i18n-aria="nav.pages|页面导航" aria-controls="lp-nav-pages" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div id="lp-nav-pages">
     <div class="lp-routes">
       <a class="lp-nav-link" data-route="features" href="#/features" data-i18n="nav.features|功能">功能</a>
       <a class="lp-nav-link" data-route="resonance" href="#/resonance" data-i18n="nav.resonance|共鸣录">共鸣录</a>
@@ -111,6 +123,7 @@
       <button type="button" class="lp-link-btn" id="lp-about-link" data-i18n="nav.about|关于">关于</button>
     </div>
     <a class="lp-gh" href="https://github.com/QianQianLuLu1/MeowStarMap" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目主页" title="在 GitHub 查看项目主页与源码" data-i18n-aria="nav.ghAria|GitHub 项目主页" data-i18n-title="nav.ghTitle|在 GitHub 查看项目主页与源码"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a>
+    </div>
   </div>
 </nav>
 <!-- LP-NAV:END -->
@@ -123,11 +136,13 @@
 <button id="burger" type="button" title="目录" data-i18n-title="top.burgerTitle|目录">☰</button>
 <div id="mask"></div>
 <aside id="sidebar"></aside>
-<main id="app"><!--skeleton:v2--><div class="skel-wrap skel-v2"><div class="skel skel-t"></div><div class="skel skel-hero2"></div><div class="skel-grid"><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div></div></div></main>
+<div id="app" role="main"><!--skeleton:v2--><div class="skel-wrap skel-v2"><div class="skel skel-t"></div><div class="skel skel-hero2"></div><div class="skel-grid"><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div><div class="skel-cell"><div class="skel skel-cover"></div><div class="skel-body"><div class="skel skel-line s1"></div><div class="skel skel-line s2"></div></div></div></div></div></div>
 <noscript data-i18n="doc.noscript|此页面需要启用 JavaScript 才能显示三级导航与交互功能。">此页面需要启用 JavaScript 才能显示三级导航与交互功能。</noscript>
 
 
-<!--FAQ-DATA:BEGIN--><script id="faq-data" type="application/json">{"version":"1.0","lang":"zh-CN","updatedAt":"2026-12-28","page":{"kicker":"常见问题","title":"喵星图 × 无限暖暖：长尾问答","lead":"围绕《无限暖暖》照片位置、图库整理、相机参数解码、插件生态与数据边界整理的常见问题，每条均附可查证的依据链接。","note":"以下问答为中文内容，面向中文用户与 AI 搜索整理；功能口径以喵星图 3.0.0 正式版与仓库默认分支（3.0.1 开发线）现状为准，游戏机制以《无限暖暖》官方公告与公开攻略为准。"},"site":{"name":"喵星图（MeowStarMap）","tagline":"专为「无限暖暖」玩家打造的本地桌面相册管理器","summary":"喵星图（MeowStarMap）是一款面向《无限暖暖》玩家的 Windows 桌面相册管理软件：自动扫描游戏截图与录屏，在本地完成浏览、整理、检索与分享，内置离线解码器，并通过插件平台扩展足迹地图、大喵相机工坊、时光绘卷、相册查重与跨网分享等能力。照片与图库数据始终只保存在本机；官网当前提供的正式版为 3.0.0。","url":"https://meow.qianqianlulu.cn/","faqUrl":"https://meow.qianqianlulu.cn/faq.html","repoUrl":"https://github.com/QianQianLuLu1/MeowStarMap","releasesUrl":"https://github.com/QianQianLuLu1/MeowStarMap/releases","downloadUrl":"https://meow.qianqianlulu.cn/MeowStarMap-Installer-3.0.0.exe","marketUrl":"https://plugin.qianqianlulu.cn/","version":"3.0.0","releasedAt":"2026-12-19","os":"Windows 10 (1803+) / Windows 11 · x64","facts":["名称：喵星图（Meow Star Map），面向《无限暖暖》玩家的 Windows 桌面相册管理软件，开发者纤璐不会玩摄影；开源作者 QianQianLuLu1，核心贡献者 Utaoki-henji。","当前版本：官网最新安装包为 3.0.0 正式版（2026-12-19 发布），支持 Windows 10 (1803+) / Windows 11 x64；仓库默认分支客户端与安装器版本号已升至 3.0.1（尚未发布安装包）。","下载地址：https://meow.qianqianlulu.cn/MeowStarMap-Installer-3.0.0.exe；GitHub Releases：https://github.com/QianQianLuLu1/MeowStarMap/releases","开源与许可：软件仓库 https://github.com/QianQianLuLu1/MeowStarMap，MIT 许可；2.x 维护已结束，代码冻结在只读的 legacy/ 目录（3.0 稳定后删除）。","数据边界：照片与图库数据始终只保存在本机，图库索引、缩略图缓存与数据库位于本机 %APPDATA%/meow-star-map；没有云端相册。","离机上报：客户端日活计数（随机设备标识，不含硬件指纹、路径或账号）与安装器安装、卸载、安装失败诊断（失败时附安装目录、错误摘要与日志末行，安装目录可能含 Windows 用户名）；启动前设置 MSM_TELEMETRY_DISABLED=1 可关闭全部上报。","内置解码器：nikki.decoder（3.0.0 内置 1.1.0，默认分支已升至 1.2.0），离线解析照片、相机码、搭配与家园参数、二维码与分享历史，支持参数归档导出/导入与 ParamBox 备份；X6Game\\ScreenShot 系统截图不带载荷。","插件生态：官方仓库 meow-star-map/plugins/ 收录 8 个官方插件工程；插件市场 https://plugin.qianqianlulu.cn/ 已上架 13 款插件（截至 2026-12-27），含相册查重、跨网分享、FlashGaze、暖立方等。","功能状态：图片编辑、视频处理、局域网分享、自动与手动备份以及共鸣录（抽卡记录/我的衣橱/个人统计）尚未内置；相册查重与跨网分享已由插件市场上架插件提供。","界面与平台：客户端当前仅提供中文界面；主题为「日间·暖暖」「夜间·暖暖」并支持跟随系统，另有真实 / 自然 / 柔和三档玻璃材质与四档交互动效；没有官方手机 App 或小程序。"]},"groups":[{"id":"basics","name":"产品定位与下载","desc":"喵星图是什么、支持哪些平台、版本与下载地址。","items":[{"id":"what-is-meowstarmap","q":"喵星图（MeowStarMap）是什么？和《无限暖暖》有什么关系？","a":"喵星图（MeowStarMap）是一款面向《无限暖暖》玩家的 Windows 桌面相册管理软件。它自动扫描游戏截图与录屏，通过「设置 → 导入」探测游戏安装根并登记相册目录（引用式，不搬动原文件），把游戏内「拍照」原图、普通截图、旅行手账、趣拼海报与动态影集等按来源归类，在本地提供瀑布流、网格、列表、时间线四种视图以及搜索、分类、游戏档案、回收站和插件扩展能力。","keywords":["喵星图","MeowStarMap","无限暖暖相册管理","暖暖相册"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"platforms-supported","q":"喵星图支持哪些系统？有 macOS、手机版或微信小程序吗？","a":"喵星图当前只提供 Windows 桌面端 x64 版本，系统要求为 Windows 10（1803 及以上）或 Windows 11，3.0 基于 Electron 41、React 19、TypeScript 与 Vite / electron-vite 构建。官网与软件仓库均未发布 macOS 版、手机 App 或官方小程序，第三方移动端同步工具不等于喵星图客户端。","keywords":["喵星图支持平台","喵星图 macOS","喵星图手机版","Windows"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"}]},{"id":"is-it-open-source","q":"喵星图是开源软件吗？源代码在哪里？","a":"是。喵星图代码托管在 GitHub 的 QianQianLuLu1/MeowStarMap 仓库，采用 MIT 许可；2.x 维护已结束，代码冻结在仓库只读的 legacy/ 目录（3.0 稳定后整体删除），当前 3.0 为主力版本。官网本身是独立仓库 QianQianLuLu1/MeowStarMap-Official-Website，负责产品介绍与文档。","keywords":["喵星图开源","MeowStarMap GitHub","MIT 许可","legacy 2.x"],"sources":[{"label":"MIT 许可文件","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/LICENSE"},{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"软件仓库","url":"https://github.com/QianQianLuLu1/MeowStarMap"}]},{"id":"latest-version-300","q":"喵星图 3.0.0 是什么时候发布的？有哪些主要更新？","a":"喵星图 3.0.0 正式版于 2026-12-19 发布，此前 2026-12-12 发布过 3.0.0 测试版。3.0.0 加入三档玻璃材质（真实、自然、柔和，默认自然）与点触光感开关、覆盖 13 个内置入口的全局交互动效（自动 / 完整 / 精简 / 关闭），并把内置离线解码器升级到 1.1.0。此后默认分支的客户端与安装器版本号已升至 3.0.1（尚未发布安装包）：内置解码器升至 1.2.0（新增分享码、二维码、分享历史与 ParamBox 参数备份解析），插件包上限提高到 200MB，启动时静默检查更新并提示新版本。","keywords":["喵星图 3.0.0","喵星图 3.0.1","喵星图更新","玻璃材质"],"sources":[{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"全部 Releases","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases"}]},{"id":"does-it-upload-photos","q":"喵星图会把我的照片或图库数据上传到云端吗？","a":"不会上传照片和图库数据。照片与图库数据始终只保存在本机，图库索引、缩略图缓存与数据库都在本机，没有云端相册；NikkiSync 以仓库参考插件形式提供局域网只读同步，不随客户端内置；插件联网经主进程白名单转发。离机上报仅有两类：客户端日活计数（随机设备标识，不含硬件指纹、路径或账号）与安装器安装、卸载、安装失败诊断（失败时附安装目录、错误摘要与日志末行）；启动前设置 MSM_TELEMETRY_DISABLED=1 可关闭全部上报。","keywords":["喵星图隐私","数据上传","本地相册","MSM_TELEMETRY_DISABLED"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"download-installer","q":"喵星图 3.0.0 安装包在哪里下载？官网直链是什么？","a":"可以在官网下载与支持页获取安装包，官网本地直链为 https://meow.qianqianlulu.cn/MeowStarMap-Installer-3.0.0.exe ，也可前往 GitHub Releases 下载。安装器默认安装到 %LOCALAPPDATA%\\Programs\\MeowStarMap 目录（可在向导中选择），支持 Windows 10（1803 及以上）/ Windows 11 x64；旧版 3.0.0-beta 的直链已失效，请使用 3.0.0 正式版地址。","keywords":["喵星图下载","Installer-3.0.0.exe","喵星图安装包","喵星图.exe"],"sources":[{"label":"全部 Releases","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases"},{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]}]},{"id":"import","name":"游戏照片位置与导入","desc":"《无限暖暖》照片目录、隐藏文件夹、自动探测与自定义导入。","items":[{"id":"nikki-photo-location","q":"无限暖暖电脑版拍的照片存在哪里？","a":"《无限暖暖》PC 端游戏内「拍照」的原图位于游戏安装目录下的 X6Game\\Saved\\GamePlayPhotos\\{数字UID}\\NikkiPhotos_HighQuality，同名低清副本在 NikkiPhotos_LowQuality；普通截图通常在 X6Game\\ScreenShot（部分安装位于 X6Game\\Saved\\ScreenShot）。GamePlayPhotos 目录默认隐藏，喵星图通过注册表定位安装根并自动登记官方相册目录。","keywords":["无限暖暖照片位置","GamePlayPhotos","NikkiPhotos_HighQuality","X6Game ScreenShot"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"巴哈姆特新手 Q&A（PC 相片储存位置）","url":"https://forum.gamer.com.tw/G2.php?bsn=76450&sn=27"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"gameplay-photos-hidden","q":"GamePlayPhotos 文件夹为什么在电脑里找不到或打不开？","a":"GamePlayPhotos 是《无限暖暖》存放游戏内拍照原图的目录，默认被 Windows 设为隐藏，直接按路径翻找容易以为不存在；不要在资源管理器里随意重命名或修改里面的文件，社区反馈称改动后的照片可能无法在大喵相册中显示。喵星图通过读取注册表发现游戏安装根，再按官方相册目录结构扫描，不需要你手动取消隐藏。","keywords":["GamePlayPhotos 隐藏","无限暖暖相册找不到","大喵相册 文件位置"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"highquality-vs-screenshot","q":"NikkiPhotos_HighQuality 和 X6Game\\ScreenShot 有什么区别？哪种能读出相机参数？","a":"NikkiPhotos_HighQuality 是游戏内「拍照」保存的原图，文件里带有可解码的拍摄数据，包括拍摄时间、天气、世界坐标、地点名与相机参数；X6Game\\ScreenShot 是普通截图目录，文件本身不带这些载荷，因此无法解析出相机参数，NikkiPhotos_LowQuality 低清副本同样不带载荷。遇到低清副本时，喵星图会自动回退读取同名的高清副本。","keywords":["HighQuality 区别","ScreenShot 相机参数","无限暖暖 截图 参数","NikkiPhotos_LowQuality"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"auto-detect-game-folder","q":"喵星图找不到《无限暖暖》的安装目录怎么办？","a":"先打开客户端的「设置 → 导入」，让喵星图自动探测游戏安装根；它会读取注册表中 InfinityNikki Launcher、InfinityNikkiGlobal Launcher 等启动器与卸载信息，兼容国服与国际服。若仍未识别（例如绿色版、改过安装位置或多盘安装），在同一页手动登记游戏安装根或相册目录即可，登记后立即扫描，也可再执行增量或全量重扫。","keywords":["喵星图找不到游戏目录","无限暖暖 安装目录","喵星图 导入设置","国际服"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"}]},{"id":"import-moves-files","q":"把游戏相册目录加入喵星图后，会移动或修改我的原始照片吗？","a":"不会搬动原文件。喵星图采用引用式目录登记：只是记录游戏相册或自定义文件夹的位置并建立本地索引，照片仍留在原来的游戏目录中，登记项可以随时停用、移除或恢复。只有你在应用内主动执行重命名、移动、删除等操作时才会改动文件，其中重命名与移动可在「设置 → 操作历史」中撤销。","keywords":["喵星图 移动照片","引用式目录","操作历史 撤销","原文件"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"}]},{"id":"import-custom-folder","q":"喵星图能导入《无限暖暖》相册目录以外的截图吗？","a":"可以。除了自动识别的官方相册目录，喵星图在「设置 → 导入」中支持自定义目录登记，并在后台扫描时把自定义目录纳入图库；同时会把 X6Game\\ScreenShot 归为本地截图来源，把 MagazinePhotos（旅行手账）、clockinphoto（世界巡游打卡）、collage_collagephoto（趣拼海报）、Video（动态影集）等目录识别为对应相册或场景来源。","keywords":["喵星图 导入自定义目录","无限暖暖 截图导入","旅行手账","动态影集"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]}]},{"id":"gallery","name":"图库浏览与整理","desc":"视图、搜索筛选、多账号档案、回收站、批量操作与功能边界。","items":[{"id":"gallery-views","q":"喵星图有哪几种图库视图？","a":"3.0 客户端提供 4 种图库视图：瀑布流（默认）、网格、列表和时间线，可在首页与画廊的同一滚动面内切换。瀑布流适合浏览不同比例的照片，网格适合快速扫过大量截图，列表便于查看文件信息，时间线按时间回顾拍摄记录。","keywords":["喵星图 图库视图","瀑布流","时间线","网格视图"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"search-and-filter","q":"喵星图怎么快速找到某一张无限暖暖照片？","a":"在画廊顶部使用搜索与筛选：可按来源、相册、分类、收藏、账号（UID）、场景、套装与评分过滤，并结合左侧分类树和游戏档案缩小范围；点开照片详情还能看到评分、标签、备注与 EXIF 信息，方便按拍摄内容或整理进度定位。","keywords":["喵星图 搜索照片","无限暖暖 照片筛选","喵星图 分类","EXIF"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"multi-account-profiles","q":"多个《无限暖暖》账号（UID）的照片能在喵星图里分开管理吗？","a":"可以。喵星图提供一级入口「游戏档案」，按游戏 UID 分档管理并支持批量转移照片；配合官方相册按 UID 分目录的结构，不同账号的拍照原图会归入对应档案，适合多开或家庭共享电脑的玩家分开整理。","keywords":["喵星图 多账号","无限暖暖 UID 相册","游戏档案","账号分档"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"recycle-bin-undo","q":"喵星图里误删了照片还能恢复吗？","a":"可以到「回收站」中恢复。回收站按来源分区列出已删除的照片，支持恢复到原位置、彻底删除或清空回收站；此外，在应用内做过的重命名与移动可以在「设置 → 操作历史」里撤销。建议删除前先确认回收站中有记录，避免直接做彻底删除或清空。","keywords":["喵星图 回收站","误删照片恢复","操作历史 撤销","彻底删除"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"}]},{"id":"batch-rename-export","q":"喵星图支持批量重命名、移动或按模板导出照片吗？","a":"支持。客户端提供批量复制、移动、重命名与导出命名模板，还可以在文件夹中显示当前照片；凡是应用内执行的重命名与移动，都会记入「设置 → 操作历史」，需要时可以撤销。批量管理前建议先确认目标目录与命名模板，避免覆盖已有文件。","keywords":["喵星图 批量重命名","导出命名模板","批量移动","整理照片"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"}]},{"id":"planned-features","q":"喵星图 3.0 支持修图、查重、局域网分享或备份吗？","a":"截至 3.0.0 尚未内置：图片编辑（调整、HSL、曲线）、视频处理、局域网分享传输、自动与手动备份，以及共鸣录中的抽卡记录、我的衣橱与个人统计；这些能力按上游规划以插件形式提供，官网专题页仍标注为「规划中」。插件市场已上架相册查重 meow.album-dedupe（离线检测，仅移入图库回收站）与跨网分享 meowstarmap.share（设备互传，图片与视频不经过服务器）。","keywords":["喵星图 查重","喵星图 修图","喵星图 备份","规划中功能"],"sources":[{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]}]},{"id":"decoder","name":"内置解码器与拍照参数","desc":"相机参数、拍摄地点、搭配码、家园码、二维码与分享历史、参数归档与游戏内功能差异。","items":[{"id":"decode-camera-params","q":"喵星图能读取无限暖暖照片里的相机参数和拍摄地点吗？","a":"可以。内置离线解码器 nikki.decoder（3.0.0 正式版为 1.1.0，默认分支已升至 1.2.0）会解码游戏内「拍照」保存的原图，得到拍摄时间（游戏日期与时分）、世界 ID、坐标、城市与地点、天气、风向风力、拍照模式，以及焦距、变焦、光圈、晕影、滤镜、光源与镜头位置等相机参数；1.2.0 还会识别普通、打卡、拼图与 DIY 照片，并读取套装、染色等信息。解码在本地完成，不下载文件，也不访问游戏服务器。","keywords":["无限暖暖 相机参数解析","喵星图 解码器","照片地点","离线解码"],"sources":[{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"why-no-params","q":"为什么有些照片在喵星图里读不出相机参数或地点？","a":"只有游戏内「拍照」写入 GamePlayPhotos 目录的原图才带可解码的数据载荷；X6Game\\ScreenShot 的普通截图和 NikkiPhotos_LowQuality 低清副本本身不带载荷，所以读不出相机参数与坐标。低清副本会按同账号目录回退读取已入库的同名 NikkiPhotos_HighQuality 原图，普通截图则在同游戏目录下查找；若仍缺少，说明文件是截图或已被外部修改，无法从图片本身恢复。","keywords":["无限暖暖 截图 没有参数","喵星图 读不出参数","低清副本","拍照原图"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"parse-outfit-code","q":"喵星图能解析无限暖暖搭配码吗？","a":"可以。3.0.0 的内置解码器 1.1.0 已支持搭配码（cloth-diy）本地解析；默认分支的 1.2.0 进一步补全分享码解析：短码本身可读出时间戳与账号字节（仅本地使用），完整搭配内容需提供本地缓存原文或备份，解析出套装、服饰分组、染色、特效、贴图与挂点等详情。上游从网络补齐缓存的步骤没有接入，解析全程离线，不访问游戏服务器，也不会上传搭配内容。","keywords":["无限暖暖 搭配码解析","cloth-diy","喵星图 搭配码","服饰 ID"],"sources":[{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"parse-home-code","q":"喵星图能解析无限暖暖家园码吗？","a":"可以。内置解码器 1.1.0 已支持家园码（home-build）本地解析；1.2.0 对短码可读出服务器，完整家园摘要需提供本地缓存原文或备份，包含名称、封面、地图、最后修改时间、模板、家具数量与版本等字段。解析离线完成，不访问游戏服务器；解码结果可为信息卡、时光绘卷、足迹地图与相机工坊等插件提供数据。","keywords":["无限暖暖 家园码解析","home-build","喵星图 家园方案","家园码"],"sources":[{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"}]},{"id":"params-archive","q":"喵星图能把相机参数、搭配码和家园码导出备份吗？","a":"可以。内置解码器支持参数归档 msm.nikki.params 的导出与导入：v1 包含相机参数、搭配码与家园码；1.2.0 新增 v2，可附带完整详情与独立相机码，默认递归去除 UID、账号字节、原始路径与原始 payload（确需保留时可显式开启敏感字段）。归档用规范化 JSON 的 SHA-256 校验完整性，文件保存在本地，可用于换机或重装前备份已解码的照片参数。","keywords":["msm.nikki.params","参数归档 导出","喵星图 备份参数","搭配码 备份"],"sources":[{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"share-qr-history","q":"喵星图能识别分享码二维码、分享历史或 ParamBox 备份吗？","a":"可以。默认分支的内置解码器 1.2.0 支持从图库图片、图片字节或二维码文本中提取分享码（PNG、JPEG、WebP 均可），解析按时间降序排列的分享历史（角色 ID、时间戳与分享码），并支持导入导出上游 ParamBox 的 MessagePack 清单（含集合、标签及相机、搭配、家园条目）。这些能力均在本地完成，不下载文件，也不访问游戏服务器。","keywords":["二维码解析","分享历史","ParamBox","分享码识别"],"sources":[{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"内置解码器清单","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/manifest.json"}]},{"id":"game-211-photo-params","q":"无限暖暖 2.11 版本游戏内自带的「查看参数」和喵星图读取参数有什么区别？","a":"2.11 版本更新后，游戏内照片详情新增「查看参数」「查看搭配」与「定位」按钮，可查看拍照时间、天气和拍照参数，并支持复制参数、保存预设与一键使用照片搭配；2.11 之前拍摄的照片不支持定位。喵星图的离线解码器则面向本地图库，把照片里的参数批量解码为可检索、可归档的数据，两者可以配合使用，互不替代。","keywords":["无限暖暖 2.11 查看参数","无限暖暖 照片定位","喵星图 相机参数","参数预设"],"sources":[{"label":"《无限暖暖》2.11 更新公告（国际服）","url":"https://infinitynikki.infoldgames.com/zh-TW/news/138"},{"label":"《无限暖暖》2.11 版本优化内容汇总（Steam）","url":"https://steamcommunity.com/app/3164330/discussions/0/567049673541676401/"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"}]}]},{"id":"plugins","name":"插件生态","desc":"插件安装、插件市场与足迹地图、相机工坊、时光绘卷、FlashGaze、NikkiSync。","items":[{"id":"install-plugin-zip","q":"喵星图的插件怎么安装？对插件包有什么限制？","a":"打开客户端「设置 → 插件管理 → 安装插件」，选择插件 zip 包即可安装。默认分支已把插件安装包与解压上限提高到 200MB（3.0.0 正式版为 20MB / 100MB）：zip ≤ 200MB、解压总量 ≤ 200MB、条目 ≤ 1000、入口源码 ≤ 10MB；安装前会展示权限清单与所需域名授权，插件联网需经主进程白名单转发，密钥由宿主托管。","keywords":["喵星图 安装插件","插件管理 zip","插件权限","200MB"],"sources":[{"label":"插件安装限额源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/contracts/domains/plugins.ts"},{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"plugin-market-list","q":"喵星图插件市场在哪里？有哪些官方插件？","a":"插件市场地址是 https://plugin.qianqianlulu.cn/ ，截至 2026-12-27 共上架 13 款插件：插件市场、自定义更新源、故障诊断插件、足迹地图 nikki.map、大喵相机工坊 nikki.photostudio、时光绘卷 nikki.report、离线解码器 nikki.decoder，以及相册查重 meow.album-dedupe、C 盘清理 local.c-drive-cleaner、大喵相机助手 local.damiaocamera、FlashGaze、跨网分享 meowstarmap.share、暖立方 nikkicube.album-reader。官方仓库 meow-star-map/plugins/ 收录 8 个官方插件工程（含内置离线解码器与 NikkiSync 参考插件 nikkisync.companion）。","keywords":["喵星图插件市场","plugin.qianqianlulu.cn","meow.album-dedupe","nikki.photostudio"],"sources":[{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"footprint-map-worlds","q":"喵星图的足迹地图插件支持哪些世界？","a":"足迹地图插件 nikki.map 使用离线底图渲染照片里的游戏世界坐标：当前提供奇迹大陆（世界 1）离线底图，并在 3.0 支持西西亚；地图可按世界筛选与预览，点击圆点弹出该照片的预览卡片。未收录底图的世界不会绘制坐标点，底图与坐标解析均在本地完成。","keywords":["喵星图 足迹地图","nikki.map","奇迹大陆 地图","西西亚"],"sources":[{"label":"足迹地图插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-map-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"photo-studio-features","q":"大喵相机工坊插件能做什么？","a":"大喵相机工坊 nikki.photostudio 提供照片工坊与视频工坊：照片工坊支持拼图、长图与九宫格（单次最多 9 张）、最多 5 条水印，以及拍立得、信息卡、社交动态、相机取景、视频封面等模板，信息卡可展示拍摄时间、地点与相机参数；视频工坊按模板逐帧合成并导出 MP4，首次使用时会按需下载 FFmpeg。","keywords":["大喵相机工坊","nikki.photostudio","无限暖暖 拼图","九宫格 水印"],"sources":[{"label":"相机工坊插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-photostudio-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"annual-report","q":"时光绘卷插件的年度报告包含哪些内容？","a":"时光绘卷 nikki.report 生成年度与月度报告：年度给出人设与年度关键词、奇迹大陆年度小档案（最疯的一天、最爱城市、最爱套装、活跃天数、最活跃月份等），另有月度趋势、排行与每月每日出片，并可生成长图《奇迹周刊》年度封面保存为 PNG。报告数据来自宿主提供的 media:list 接口，在本地计算与展示，不联网、不修改图库数据库。","keywords":["时光绘卷","nikki.report","无限暖暖 年度报告","拍摄统计"],"sources":[{"label":"时光绘卷插件清单","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-report-plugin/manifest.json"},{"label":"时光绘卷界面源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-report-plugin/src/index.tsx"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"flashgaze","q":"FlashGaze 是什么？和喵星图有什么关系？","a":"FlashGaze 是一款本地图片质量评分工具，可从清晰度、曝光、构图与色彩等维度为照片打分，并可将评分写入喵星图的星级。插件市场中的 FlashGaze 插件由「纤璐不会玩摄影」提供，与喵星图同属一个作者生态，官网页脚的友链也列出了 FlashGaze。","keywords":["FlashGaze","图片质量评分","喵星图 星级","纤璐不会玩摄影"],"sources":[{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"nikkisync-sync","q":"喵星图的设备同步（NikkiSync）怎么用？有什么限制？","a":"NikkiSync 以仓库中的参考插件 nikkisync.companion 形式提供（hybrid 插件，不随客户端内置），需要自行构建 zip 并通过「设置 → 插件管理 → 安装插件」安装，首次监听会弹出授权窗。它是基于宿主 hybrid 能力的只读局域网同步参考实现，按 NikkiSync Protocol v1 提供配对、只读图库、媒体流、变更与 WebSocket 事件；已知限制包括只读、服装与套装搜索和统计返回空、动态照片未接入。若只想在设备间互传文件，可选用插件市场的跨网分享 meowstarmap.share（图片与视频不经过服务器）。","keywords":["NikkiSync","喵星图 设备同步","局域网只读同步","meowstarmap.share"],"sources":[{"label":"NikkiSync 插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikkisync-plugin/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]}]},{"id":"resonance","name":"共鸣录与抽卡","desc":"共鸣录在 3.0 的状态、《无限暖暖》抽卡记录入口与保底规则。","items":[{"id":"resonance-in-30","q":"喵星图 3.0 有共鸣录吗？能记录抽卡和衣橱吗？","a":"截至 3.0.0，共鸣录（抽卡记录、我的衣橱、个人统计）没有随客户端发布，官网专题页标注为「规划中」，计划上线后通过插件市场以插件形式提供。此前的 2.5 系列版本曾提供过离线共鸣录功能（抽卡记录、衣橱五分类、套装进度、本地 JSON 导入导出与个人统计），不要把 2.5 的口径直接套用到 3.0 客户端。","keywords":["喵星图 共鸣录","无限暖暖 抽卡记录","我的衣橱","3.0 共鸣录"],"sources":[{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"全部 Releases","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases"}]},{"id":"game-pity-rules","q":"无限暖暖五星保底是多少抽？四星保底呢？","a":"根据《无限暖暖》官方共鸣概率公示：5 星品质服装部件基础概率 1.5%，含保底综合概率 6.06%，最多 20 次必出 5 星部件；4 星基础概率 3.29%，含保底综合概率 11.50%，10 连抽必得 4 星及以上部件；同时有「保新机制」，获得套装部件时优先出未获得的部件。社区攻略据此推算，集齐 9 个部件的五星套装上限通常按 180 抽理解。","keywords":["无限暖暖 保底","五星概率 1.5%","20 抽保底","180 抽 套装"],"sources":[{"label":"《无限暖暖》共鸣概率公示","url":"https://infinitynikki.nuanpaper.com/news/10"},{"label":"17173 抽卡机制详解","url":"https://news.17173.com/content/12072024/230001895.shtml"}]},{"id":"game-history-record","q":"无限暖暖的抽卡记录在游戏里哪里看？","a":"在游戏主界面进入「共鸣」，选择对应卡池后点击右下角的「历史记录」，再选择共鸣类型，就能查看该卡池的共鸣历史记录列表。喵星图 3.0 客户端本身暂不提供抽卡记录查询，抽卡统计与保底请以游戏内记录和官方概率公示为准。","keywords":["无限暖暖 抽卡记录","共鸣 历史记录","卡池记录 在哪看"],"sources":[{"label":"游侠手游：无限暖暖抽卡记录查看方法","url":"https://app.ali213.net/gl/1572421.html"},{"label":"《无限暖暖》共鸣概率公示","url":"https://infinitynikki.nuanpaper.com/news/10"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]}]},{"id":"data","name":"数据隐私与迁移","desc":"数据库位置、换机迁移、上报范围与云端/移动端边界。","items":[{"id":"data-storage-location","q":"喵星图的数据库、缓存和图库数据保存在电脑哪里？","a":"3.0 正式版的用户数据目录为 %APPDATA%/meow-star-map，未打包开发版为 %APPDATA%/meow-star-map-dev；图库数据库位于 {userData}/database/meow_star_map.db，启动时会自动合并旧版 wxnn 数据。照片原文件仍留在游戏相册或你登记的目录中，缩略图缓存也保存在本机，不随图库数据库上传到任何服务器。","keywords":["喵星图 数据库位置","meow_star_map.db","APPDATA","缓存目录"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"migrate-to-new-pc","q":"换电脑后怎么把喵星图的图库和整理数据迁过去？","a":"喵星图没有云端相册，也没有一键换机入口。迁移时先退出客户端，把整个 %APPDATA%/meow-star-map 用户数据目录复制到新电脑的相同位置，一般可保留数据库中的索引、分类、评分与操作历史；同时把游戏照片原文件一并拷贝到新电脑，或在「设置 → 导入」重新登记游戏目录后重新扫描。设备间的局域网只读同步由 NikkiSync 插件提供，不能替代完整迁移。","keywords":["喵星图 换电脑","图库迁移","数据备份","NikkiSync 迁移"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"NikkiSync 插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikkisync-plugin/README.md"}]},{"id":"disable-telemetry","q":"喵星图的统计上报包含什么？怎么关闭？","a":"客户端上报日活计数（每本地自然日一次，仅含随机设备标识、版本与平台，不含硬件指纹、路径或账号）；安装器上报安装、卸载与安装失败诊断，安装失败时附带安装目录、错误摘要与日志末行，默认安装目录位于 %LOCALAPPDATA% 下，可能包含 Windows 用户名且未做脱敏。客户端没有单独的关闭开关，将环境变量 MSM_TELEMETRY_DISABLED=1 写入环境后启动客户端或安装器（含静默安装与更新拉起的安装器）即可关闭全部上报。","keywords":["喵星图 关闭统计","MSM_TELEMETRY_DISABLED","隐私 上报","安装器 诊断"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"}]},{"id":"cloud-or-mobile","q":"喵星图有云端相册或手机 App 吗？","a":"没有。喵星图是本地优先的 Windows 桌面软件，照片与图库数据始终只保存在本机，没有云端相册，也没有官方手机 App 或小程序客户端；局域网只读同步由参考插件 NikkiSync 提供，不随客户端内置。若你看到手机端同步工具，它属于第三方项目，并非喵星图官方客户端。","keywords":["喵星图 云端相册","喵星图 手机版","喵星图 App","本地优先"],"sources":[{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"NikkiSync 插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikkisync-plugin/README.md"}]}]},{"id":"troubleshooting","name":"常见故障与设置","desc":"扫描为空、相册目录识别范围、界面语言与主题动效设置。","items":[{"id":"empty-gallery-after-scan","q":"喵星图扫描后图库还是空的，找不到照片怎么办？","a":"先在「设置 → 导入」确认是否已登记《无限暖暖》的安装根或相册目录，登记后应用会立即扫描，也可以手动执行增量或全量重扫。再核对照片是否位于 X6Game\\Saved\\GamePlayPhotos\\{UID}\\NikkiPhotos_HighQuality 或 X6Game\\ScreenShot 等受支持目录；若游戏安装在非默认位置或使用国际服，请检查自动探测结果并手动添加自定义目录。","keywords":["喵星图 图库为空","扫描不到照片","无限暖暖 照片导入","重新扫描"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"},{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"}]},{"id":"video-and-journal-support","q":"喵星图能管理无限暖暖的动态影集、旅行手账和趣拼海报吗？","a":"3.0 的扫描与分类会识别这些目录：MagazinePhotos 归为旅行手账、clockinphoto 归为世界巡游打卡、collage_collagephoto 归为趣拼海报、Video 归为动态影集，CloudPhotos、MallPic 与启动器缓存也有对应来源分类，可在图库中按来源或相册筛选。视频浏览已支持：图库卡片用原生 video 首帧作缩略图、详情读取时长；视频调速等处理能力尚未内置，按模板合成导出 MP4 由插件市场的大喵相机工坊视频工坊提供。","keywords":["无限暖暖 动态影集","旅行手账","杂志海报","喵星图 相册分类"],"sources":[{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"ui-language-theme","q":"喵星图客户端有中文界面和夜间模式吗？","a":"3.0 客户端当前仅提供中文界面，提供「日间·暖暖」与「夜间·暖暖」两套主题并支持跟随系统；3.0.0 加入三档玻璃材质（真实、自然、柔和，默认自然）与点触光感开关，并在「设置 → 外观 → 交互动效」提供自动、完整、精简、关闭四档，选择「自动」时会跟随系统减少动态效果设置；默认分支 3.0.1 进一步减轻了柔和材质的暗沉与过度模糊。官网支持六种语言，不等同于客户端界面语言。","keywords":["喵星图 中文界面","夜间模式","日间暖暖 夜间暖暖","交互动效"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]}]}]}</script><!--FAQ-DATA:END-->
+<!--FAQ-DATA:BEGIN-->
+<script id="tour-assets" type="application/json">{"mark":"assets/tour/mark.webp","bloom":"assets/tour/bloom.webp","prism":"assets/tour/prism.webp","dusk":"assets/tour/dusk.webp","spark":"assets/tour/spark.webp","gallery":"assets/tour/gallery.webp","camera":"assets/tour/camera.webp","setup":"assets/tour/setup.webp","gallery-720":"assets/tour/gallery-720.webp","setup-640":"assets/tour/setup-640.webp","bloom-384":"assets/tour/bloom-384.webp","prism-384":"assets/tour/prism-384.webp","dusk-384":"assets/tour/dusk-384.webp","spark-384":"assets/tour/spark-384.webp","bloom-144":"assets/tour/bloom-144.webp","prism-144":"assets/tour/prism-144.webp","dusk-144":"assets/tour/dusk-144.webp"}</script>
+<script id="faq-data" type="application/json">{"version":"1.0","lang":"zh-CN","updatedAt":"2026-12-28","page":{"kicker":"常见问题","title":"喵星图与《无限暖暖》常见问题","lead":"从找回游戏原图、整理多账号相册，到查看拍摄参数和安装插件。","note":"当前正式版为 3.0.0。标注「开发中」的 3.0.1 功能尚未随安装包发布。游戏规则请以《无限暖暖》官方公告为准。"},"site":{"name":"喵星图（MeowStarMap）","tagline":"专为「无限暖暖」玩家打造的本地桌面相册管理器","summary":"喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版可自动扫描游戏照片与录屏，按账号、套装和星级筛选，离线读取原图参数。足迹地图、查重和跨网分享等功能可以通过插件扩展。","url":"https://meow.qianqianlulu.cn/","faqUrl":"https://meow.qianqianlulu.cn/faq.html","repoUrl":"https://github.com/QianQianLuLu1/MeowStarMap","releasesUrl":"https://github.com/QianQianLuLu1/MeowStarMap/releases","downloadUrl":"https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases","marketUrl":"https://plugin.qianqianlulu.cn/","version":"3.0.0","releasedAt":"2026-12-19","os":"Windows 10 (1803+) / Windows 11 · x64","facts":["喵星图（Meow Star Map）面向《无限暖暖》玩家，由纤璐不会玩摄影开发。开源作者为 QianQianLuLu1，核心贡献者为 Utaoki-henji。","3.0.0 正式版于 2026-12-19 发布，支持 Windows 10（1803 及以上）和 Windows 11 x64。3.0.1 为开发中的版本，尚未发布安装包。","优先从 AtomGit 发布页获取安装程序 https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases 。官网另提供迅雷、百度及移动云盘备用入口。","喵星图以 MIT 许可开源。2.x 已结束维护，旧代码冻结在 legacy/ 目录。","导入目录时原文件留在原处，索引、缩略图和数据库保存在本机。使用分享或同步插件前请核对授权范围。","客户端统计日活，安装器上报安装、卸载及失败诊断。失败信息中的安装路径可能包含 Windows 用户名。启动前设置 MSM_TELEMETRY_DISABLED=1 可关闭上报。","3.0.0 内置离线解码器 1.1.0。照片参数、搭配码、家园码、配饰及参数归档均可在本机处理。二维码、分享历史及 ParamBox 备份解析属于开发中的 1.2.0。","截至 2026-12-28，插件市场列出 13 项，包含已内置的离线解码器。官方仓库另有需自行构建的 NikkiSync 参考插件。","共鸣录、通用修图、视频调速和整库备份仍在规划中。相册查重、跨网分享和视频模板合成已有市场插件可用。","客户端目前仅提供中文界面，支持日间、夜间与跟随系统，提供三档玻璃材质和四档交互动效。官网提供六种界面语言。"],"developmentVersion":"3.0.1","marketAsOf":"2026-12-28","featureList":["自动识别《无限暖暖》游戏相册、截图与录屏，按目录增量扫描","瀑布流、网格、列表和时间线，支持多条件筛选、全屏幻灯片与视频浏览","树形分类、游戏档案、收藏、批量操作、模板导出、回收站和操作历史","内置离线解码器 1.1.0 可读取原图拍摄参数与地点，支持搭配码、家园码、配饰解析与参数归档","日夜主题、跟随系统、三档玻璃材质、点触光感和四档交互动效","插件平台支持按需安装足迹地图、大喵相机工坊、时光绘卷、相册查重和跨网分享等扩展"],"marketPlugins":[{"id":"nikki.map","name":"足迹地图","group":"record","version":"1.0.2"},{"id":"nikki.report","name":"时光绘卷","group":"record","version":"1.0.6"},{"id":"meow.album-dedupe","name":"相册查重","group":"organize","version":"1.1.1"},{"id":"flashgaze","name":"FlashGaze","group":"organize","version":"1.3.0"},{"id":"nikki.photostudio","name":"大喵相机工坊","group":"create","version":"1.0.3"},{"id":"nikki.decoder","name":"离线解码器","group":"create","version":"1.0.0","bundled":"1.1.0"},{"id":"local.damiaocamera","name":"大喵相机助手","group":"share","version":"1.1.1"},{"id":"meowstarmap.share","name":"跨网分享","group":"share","version":"1.0.0"},{"id":"nikkicube.album-reader","name":"暖立方","group":"share","version":"1.0.0"},{"id":"meow-star-map.plugin-market","name":"插件市场","group":"tools","version":"3.0.1"},{"id":"meow-star-map.custom-update-source","name":"自定义更新源","group":"tools","version":"3.0.0"},{"id":"meow-star-map.host-doctor","name":"故障诊断插件","group":"tools","version":"3.0.5"},{"id":"local.c-drive-cleaner","name":"C 盘清理","group":"tools","version":"1.1.2"}]},"groups":[{"id":"basics","name":"产品定位与下载","desc":"喵星图是什么、支持哪些平台、版本与下载地址。","items":[{"id":"what-is-meowstarmap","q":"喵星图（MeowStarMap）是什么？和《无限暖暖》有什么关系？","a":"喵星图是专为《无限暖暖》玩家设计的 Windows 本地相册。它会找到游戏照片、普通截图和录屏，按来源、账号和相册整理。你可以切换四种视图、给照片分类、读取游戏原图的拍摄参数，也可以选装插件生成足迹地图或年度报告。","keywords":["喵星图","MeowStarMap","无限暖暖相册管理","暖暖相册"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"platforms-supported","q":"喵星图支持哪些系统？有 macOS、手机版或微信小程序吗？","a":"喵星图当前只提供 Windows 桌面端 x64 版本，系统要求为 Windows 10（1803 及以上）或 Windows 11，3.0 基于 Electron 41、React 19、TypeScript 与 Vite / electron-vite 构建。官网与软件仓库均未发布 macOS 版、手机 App 或官方小程序，第三方移动端同步工具不等于喵星图客户端。","keywords":["喵星图支持平台","喵星图 macOS","喵星图手机版","Windows"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"}]},{"id":"is-it-open-source","q":"喵星图是开源软件吗？源代码在哪里？","a":"是。喵星图代码托管在 GitHub 的 QianQianLuLu1/MeowStarMap 仓库，采用 MIT 许可；2.x 维护已结束，代码冻结在仓库只读的 legacy/ 目录（3.0 稳定后整体删除），当前 3.0 为主力版本。官网本身是独立仓库 QianQianLuLu1/MeowStarMap-Official-Website，负责产品介绍与文档。","keywords":["喵星图开源","MeowStarMap GitHub","MIT 许可","legacy 2.x"],"sources":[{"label":"MIT 许可文件","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/LICENSE"},{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"软件仓库","url":"https://github.com/QianQianLuLu1/MeowStarMap"}]},{"id":"latest-version-300","q":"喵星图 3.0.0 是什么时候发布的？有哪些主要更新？","a":"3.0.0 测试版于 2026-12-12 发布，正式版于 12 月 19 日发布。新版重建图库和插件平台，支持旧图库迁移与四种视图。正式版内置解码器 1.1.0，能显示照片参数卡，还加入三档玻璃、点触光感和四档动效。3.0.1 仍在开发中，包含解码器 1.2.0、200 MB 插件包上限与启动更新提醒。","keywords":["喵星图 3.0.0","喵星图 3.0.1","喵星图更新","玻璃材质"],"sources":[{"label":"AtomGit 发布记录","url":"https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases"},{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"3.0.1 开发记录","url":"https://github.com/QianQianLuLu1/MeowStarMap/commits/b5aacc4f280c2716db4bbcfcc6c481edc90083ea/"}]},{"id":"does-it-upload-photos","q":"喵星图会把我的照片或图库数据上传到云端吗？","a":"喵星图默认在电脑上保存照片、图库索引和缩略图，没有云端相册。主动使用跨网分享、暖立方或同步插件时，所选内容可能传给其他设备或服务，请先核对插件授权。客户端日活统计和安装器诊断不含照片，安装失败时的诊断可能附带含用户名的路径。","keywords":["喵星图隐私","数据上传","本地相册","MSM_TELEMETRY_DISABLED"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"download-installer","q":"从哪里下载喵星图 3.0.0 正式版？","a":"首选 AtomGit 发布页 https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases 。在 3.0.0 正式版的发布附件中选择 MeowStarMap-Installer-3.0.0.exe，运行安装向导。安装目录默认为 %LOCALAPPDATA%\\Programs\\MeowStarMap，可在向导里调整。官网的「下载与支持」还提供迅雷、百度和移动云盘备用入口。","keywords":["AtomGit","安装包","官网下载","Windows","网盘"],"sources":[{"label":"AtomGit 正式发布与安装包","url":"https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases"},{"label":"全部 Releases","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases"},{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]}]},{"id":"import","name":"游戏照片位置与导入","desc":"《无限暖暖》照片目录、隐藏文件夹、自动探测与自定义导入。","items":[{"id":"nikki-photo-location","q":"无限暖暖电脑版拍的照片存在哪里？","a":"《无限暖暖》PC 端游戏内「拍照」的原图位于游戏安装目录下的 X6Game\\Saved\\GamePlayPhotos\\{数字UID}\\NikkiPhotos_HighQuality，同名低清副本在 NikkiPhotos_LowQuality；普通截图通常在 X6Game\\ScreenShot（部分安装位于 X6Game\\Saved\\ScreenShot）。GamePlayPhotos 目录默认隐藏，喵星图通过注册表定位安装根并自动登记官方相册目录。","keywords":["无限暖暖照片位置","GamePlayPhotos","NikkiPhotos_HighQuality","X6Game ScreenShot"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"巴哈姆特新手 Q&A（PC 相片储存位置）","url":"https://forum.gamer.com.tw/G2.php?bsn=76450&sn=27"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"gameplay-photos-hidden","q":"GamePlayPhotos 文件夹为什么在电脑里找不到或打不开？","a":"GamePlayPhotos 是《无限暖暖》存放游戏内拍照原图的目录，默认被 Windows 设为隐藏，直接按路径翻找容易以为不存在；不要在资源管理器里随意重命名或修改里面的文件，社区反馈称改动后的照片可能无法在大喵相册中显示。喵星图通过读取注册表发现游戏安装根，再按官方相册目录结构扫描，不需要你手动取消隐藏。","keywords":["GamePlayPhotos 隐藏","无限暖暖相册找不到","大喵相册 文件位置"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"highquality-vs-screenshot","q":"NikkiPhotos_HighQuality 和 X6Game\\ScreenShot 有什么区别？哪种能读出相机参数？","a":"NikkiPhotos_HighQuality 是游戏内「拍照」保存的原图，文件里带有可解码的拍摄数据，包括拍摄时间、天气、世界坐标、地点名与相机参数；X6Game\\ScreenShot 是普通截图目录，文件本身不带这些载荷，因此无法解析出相机参数，NikkiPhotos_LowQuality 低清副本同样不带载荷。遇到低清副本时，喵星图会自动回退读取同名的高清副本。","keywords":["HighQuality 区别","ScreenShot 相机参数","无限暖暖 截图 参数","NikkiPhotos_LowQuality"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"auto-detect-game-folder","q":"喵星图找不到《无限暖暖》的安装目录怎么办？","a":"先打开客户端的「设置 → 导入」，让喵星图自动探测游戏安装根；它会读取注册表中 InfinityNikki Launcher、InfinityNikkiGlobal Launcher 等启动器与卸载信息，兼容国服与国际服。若仍未识别（例如绿色版、改过安装位置或多盘安装），在同一页手动登记游戏安装根或相册目录即可，登记后立即扫描，也可再执行增量或全量重扫。","keywords":["喵星图找不到游戏目录","无限暖暖 安装目录","喵星图 导入设置","国际服"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"}]},{"id":"import-moves-files","q":"把游戏相册目录加入喵星图后，会移动或修改我的原始照片吗？","a":"不会搬动原文件。喵星图采用引用式目录登记：只是记录游戏相册或自定义文件夹的位置并建立本地索引，照片仍留在原来的游戏目录中，登记项可以随时停用、移除或恢复。只有你在应用内主动执行重命名、移动、删除等操作时才会改动文件，其中重命名与移动可在「设置 → 操作历史」中撤销。","keywords":["喵星图 移动照片","引用式目录","操作历史 撤销","原文件"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"}]},{"id":"import-custom-folder","q":"喵星图能导入《无限暖暖》相册目录以外的截图吗？","a":"可以。除了自动识别的官方相册目录，喵星图在「设置 → 导入」中支持自定义目录登记，并在后台扫描时把自定义目录纳入图库；同时会把 X6Game\\ScreenShot 归为本地截图来源，把 MagazinePhotos（旅行手账）、clockinphoto（世界巡游打卡）、collage_collagephoto（趣拼海报）、Video（动态影集）等目录识别为对应相册或场景来源。","keywords":["喵星图 导入自定义目录","无限暖暖 截图导入","旅行手账","动态影集"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]}]},{"id":"gallery","name":"图库浏览与整理","desc":"视图、搜索筛选、多账号档案、回收站、批量操作与功能边界。","items":[{"id":"gallery-views","q":"喵星图有哪几种图库视图？","a":"启动后直接进入画廊。瀑布流尽量保留原图比例，可选小、中、大三档密度。网格适合快速选片，列表便于比较文件，时间线按自然日分组。切换视图会保留浏览位置。向下滚动后可使用悬浮工具栏，打开照片后还能全屏播放幻灯片，按 Esc 或空格退出。","keywords":["喵星图 图库视图","瀑布流","时间线","网格视图"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"search-and-filter","q":"喵星图怎么快速找到某一张无限暖暖照片？","a":"先在画廊顶部选来源、相册或分类，再叠加「只看收藏」、最低评分与排序。有账号或套装信息时，还可按账号和套装筛选。打开照片详情查看标签、备注与 EXIF。开发者可通过图库接口检索文件名、路径、标签和备注。","keywords":["喵星图 搜索照片","无限暖暖 照片筛选","喵星图 分类","EXIF"],"sources":[{"label":"3.0.0 画廊工具栏","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/gallery/GalleryToolbar.tsx"},{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"multi-account-profiles","q":"多个《无限暖暖》账号（UID）的照片能在喵星图里分开管理吗？","a":"可以。喵星图提供一级入口「游戏档案」，按游戏 UID 分档管理并支持批量转移照片；配合官方相册按 UID 分目录的结构，不同账号的拍照原图会归入对应档案，适合多开或家庭共享电脑的玩家分开整理。","keywords":["喵星图 多账号","无限暖暖 UID 相册","游戏档案","账号分档"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"recycle-bin-undo","q":"喵星图里误删了照片还能恢复吗？","a":"在回收站按来源恢复照片。主动删除的项目会进入「我删除的」，清空时只处理这一组。移除导入源后隐藏的项目会保留，重新添加同一目录就能找回，之前主动删除的项目仍在回收站。彻底删除默认先尝试移入系统回收站。重命名和移动则在「设置 → 操作历史」撤销。","keywords":["喵星图 回收站","误删照片恢复","操作历史 撤销","彻底删除"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"}]},{"id":"batch-rename-export","q":"怎样重命名照片、批量移动或按模板导出？","a":"在照片详情里点文件名可以重命名，须保留扩展名。多选后可批量复制、移动，或按包含原名、日期、相册和扩展名的模板导出副本，重名时自动加序号。重命名与移动可在「设置 → 操作历史」中撤销，前提是文件仍在且原路径未被占用。","keywords":["喵星图 批量重命名","导出命名模板","批量移动","整理照片"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"}]},{"id":"planned-features","q":"喵星图 3.0 支持修图、查重、局域网分享或备份吗？","a":"相册查重插件可离线比对文件、像素、相似图片和视频，也能筛选空文件或大文件，确认后仅移入图库回收站。大喵相机工坊支持拼图、水印和视频模板合成。大喵相机助手可以在局域网同步，跨网分享可用于远程互传。通用修图、视频调速、独立局域网传输和整库备份仍在规划中。","keywords":["喵星图 查重","喵星图 修图","喵星图 备份","规划中功能"],"sources":[{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]}]},{"id":"decoder","name":"内置解码器与拍照参数","desc":"相机参数、拍摄地点、搭配码、家园码、二维码与分享历史、参数归档与游戏内功能差异。","items":[{"id":"decode-camera-params","q":"喵星图能读取无限暖暖照片里的相机参数和拍摄地点吗？","a":"可以。3.0.0 正式版的离线解码器 1.1.0 能从游戏拍照原图读取游戏内时间、世界坐标、地点、天气、风向风力和拍照模式，还能查看焦距、变焦、光圈、晕影、滤镜、光源和镜头位置。开发中的 1.2.0 扩展了普通、打卡、拼图与 DIY 照片的识别，还能读取套装和染色信息。解码在本机完成。","keywords":["无限暖暖 相机参数解析","喵星图 解码器","照片地点","离线解码"],"sources":[{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"why-no-params","q":"为什么有些照片在喵星图里读不出相机参数或地点？","a":"只有游戏内「拍照」写入 GamePlayPhotos 目录的原图才带可解码的数据载荷；X6Game\\ScreenShot 的普通截图和 NikkiPhotos_LowQuality 低清副本本身不带载荷，所以读不出相机参数与坐标。低清副本会按同账号目录回退读取已入库的同名 NikkiPhotos_HighQuality 原图，普通截图则在同游戏目录下查找；若仍缺少，说明文件是截图或已被外部修改，无法从图片本身恢复。","keywords":["无限暖暖 截图 没有参数","喵星图 读不出参数","低清副本","拍照原图"],"sources":[{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"}]},{"id":"parse-outfit-code","q":"喵星图能解析无限暖暖搭配码吗？","a":"可以。3.0.0 内置解码器 1.1.0，支持离线解析搭配码（cloth-diy）。开发中的 1.2.0 可从短码读取时间戳与账号字节。要查看套装、服饰分组、染色、特效、贴图和挂点等完整内容，需要提供本地缓存原文或备份。解码器不会联网补齐缓存。","keywords":["无限暖暖 搭配码解析","cloth-diy","喵星图 搭配码","服饰 ID"],"sources":[{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"parse-home-code","q":"喵星图能解析无限暖暖家园码吗？","a":"可以。内置解码器 1.1.0 已支持家园码（home-build）本地解析。开发中的 1.2.0 对短码可读出服务器，完整家园摘要需提供本地缓存原文或备份，包含名称、封面、地图、最后修改时间、模板、家具数量与版本等字段。解析离线完成，不访问游戏服务器；解码结果可为信息卡、时光绘卷、足迹地图与相机工坊等插件提供数据。","keywords":["无限暖暖 家园码解析","home-build","喵星图 家园方案","家园码"],"sources":[{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"}]},{"id":"params-archive","q":"喵星图能把相机参数、搭配码和家园码导出备份吗？","a":"可以。内置解码器支持参数归档 msm.nikki.params 的导出与导入：v1 包含相机参数、搭配码与家园码。开发中的 1.2.0 新增 v2，可附带完整详情与独立相机码，默认递归去除 UID、账号字节、原始路径与原始 payload（确需保留时可显式开启敏感字段）。归档用规范化 JSON 的 SHA-256 校验完整性，文件保存在本地，可用于换机或重装前备份已解码的照片参数。","keywords":["msm.nikki.params","参数归档 导出","喵星图 备份参数","搭配码 备份"],"sources":[{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"share-qr-history","q":"喵星图能识别分享码二维码、分享历史或 ParamBox 备份吗？","a":"3.0.0 正式版尚未提供这组功能。开发中的解码器 1.2.0 支持从图库图片、图片字节或二维码文本中提取分享码（PNG、JPEG、WebP 均可），解析按时间降序排列的分享历史（角色 ID、时间戳与分享码），并支持导入导出上游 ParamBox 的 MessagePack 清单（含集合、标签及相机、搭配、家园条目）。这些能力均在本地完成，不下载文件，也不访问游戏服务器。","keywords":["二维码解析","分享历史","ParamBox","分享码识别"],"sources":[{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"},{"label":"内置解码器清单","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/manifest.json"}]},{"id":"game-211-photo-params","q":"无限暖暖 2.11 版本游戏内自带的「查看参数」和喵星图读取参数有什么区别？","a":"2.11 版本更新后，游戏内照片详情新增「查看参数」「查看搭配」与「定位」按钮，可查看拍照时间、天气和拍照参数，并支持复制参数、保存预设与一键使用照片搭配；2.11 之前拍摄的照片不支持定位。喵星图的离线解码器则面向本地图库，把照片里的参数批量解码为可检索、可归档的数据，两者可以配合使用，互不替代。","keywords":["无限暖暖 2.11 查看参数","无限暖暖 照片定位","喵星图 相机参数","参数预设"],"sources":[{"label":"《无限暖暖》2.11 更新公告（国际服）","url":"https://infinitynikki.infoldgames.com/zh-TW/news/138"},{"label":"《无限暖暖》2.11 版本优化内容汇总（Steam）","url":"https://steamcommunity.com/app/3164330/discussions/0/567049673541676401/"},{"label":"离线解码器说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-decoder-plugin/README.md"}]}]},{"id":"plugins","name":"插件生态","desc":"插件安装、插件市场与足迹地图、相机工坊、时光绘卷、FlashGaze、NikkiSync。","items":[{"id":"install-plugin-zip","q":"喵星图的插件怎么安装？对插件包有什么限制？","a":"打开「设置 → 插件管理 → 安装插件」，选择可信来源的 ZIP 文件，查看签名、权限及需要访问的域名后再确认。3.0.0 正式版的压缩包与单文件上限均为 20 MB，解压总量为 100 MB。开发中的 3.0.1 把这三项提高到 200 MB。两版均限制 1,000 个条目，入口源码不超过 10 MB。","keywords":["喵星图 安装插件","插件管理 zip","插件权限","200MB"],"sources":[{"label":"3.0.0 安装限制","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/src/main/plugins/installer.ts"},{"label":"插件安装限额源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/contracts/domains/plugins.ts"},{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"plugin-market-list","q":"从哪里进入喵星图插件市场？目前有哪些插件？","a":"从官网顶部的「插件市场」进入。截至 2026-12-28，市场共列出 13 项，包含官方和第三方插件。相册查重、FlashGaze、大喵相机工坊用于选片和创作，足迹地图与时光绘卷用于回顾旅程。大喵相机助手、跨网分享、暖立方用于连接设备或服务。还有 C 盘清理、故障诊断、插件市场和自定义更新源。离线解码器已内置，无需另装。","keywords":["喵星图插件市场","plugin.qianqianlulu.cn","meow.album-dedupe","nikki.photostudio"],"sources":[{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"},{"label":"仓库插件目录","url":"https://github.com/QianQianLuLu1/MeowStarMap/tree/main/meow-star-map/plugins"}]},{"id":"footprint-map-worlds","q":"喵星图的足迹地图插件支持哪些世界？","a":"足迹地图（nikki.map）支持奇迹大陆（世界 1）和西西亚。切换世界后，点击地图上的圆点就能看到对应的照片预览。插件在本机读取坐标并使用离线底图，尚未收录底图的世界暂时不会显示坐标点。","keywords":["喵星图 足迹地图","nikki.map","奇迹大陆 地图","西西亚"],"sources":[{"label":"足迹地图插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-map-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"photo-studio-features","q":"大喵相机工坊插件能做什么？","a":"照片工坊可将最多 9 张照片拼成长图或九宫格，添加最多 5 条水印。可选拍立得、信息卡、社交动态、相机取景和视频封面等模板。信息卡能展示时间、地点和相机参数。视频工坊按模板合成录屏并导出 MP4，首次使用时按需下载 FFmpeg。","keywords":["大喵相机工坊","nikki.photostudio","无限暖暖 拼图","九宫格 水印"],"sources":[{"label":"相机工坊插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-photostudio-plugin/README.md"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"annual-report","q":"时光绘卷插件的年度报告包含哪些内容？","a":"时光绘卷会统计活跃天数、最常去的城市、最爱用的套装和最活跃的月份，还能查看各月、各日的出片趋势与排行。年度和月度报告会生成人设和关键词。你可以把奇迹大陆年度小档案做成《奇迹周刊》封面，保存为 PNG 长图。插件调用 media:list 读取数据，在本机计算，不修改图库。","keywords":["时光绘卷","nikki.report","无限暖暖 年度报告","拍摄统计"],"sources":[{"label":"时光绘卷插件清单","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-report-plugin/manifest.json"},{"label":"时光绘卷界面源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikki-report-plugin/src/index.tsx"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]},{"id":"flashgaze","q":"FlashGaze 是什么？和喵星图有什么关系？","a":"在画廊选一张或多张照片后，用 FlashGaze 在本机检查清晰度、曝光、构图和色彩。市场版 1.3.0 可按需将结果写入未标星照片，再用画廊的最低评分筛选候选照片。","keywords":["FlashGaze","图片质量评分","喵星图 星级","纤璐不会玩摄影"],"sources":[{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"nikkisync-sync","q":"大喵相机助手和 NikkiSync 参考插件有什么区别？","a":"如果想把相册同步到 NikkiSync，可从插件市场选装「大喵相机助手」，指定共享账号或目录后在局域网连接设备。软件仓库另有 nikkisync.companion 参考插件，支持配对、只读浏览、媒体流和变更通知，需自行构建 ZIP 再手动安装。两者均需用户主动配置。跨网络互传可使用「跨网分享」。","keywords":["NikkiSync","喵星图 设备同步","局域网只读同步","meowstarmap.share"],"sources":[{"label":"NikkiSync 插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikkisync-plugin/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"插件市场","url":"https://plugin.qianqianlulu.cn/"}]}]},{"id":"resonance","name":"共鸣录与抽卡","desc":"共鸣录在 3.0 的状态、《无限暖暖》抽卡记录入口与保底规则。","items":[{"id":"resonance-in-30","q":"喵星图 3.0 有共鸣录吗？能记录抽卡和衣橱吗？","a":"3.0.0 尚未提供共鸣录。抽卡记录、衣橱收集和个人统计计划通过插件提供。旧教程里的离线抽卡记录、衣橱五分类、套装进度与本地 JSON 导入导出属于 2.5 系列。","keywords":["喵星图 共鸣录","无限暖暖 抽卡记录","我的衣橱","3.0 共鸣录"],"sources":[{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"全部 Releases","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases"}]},{"id":"game-pity-rules","q":"无限暖暖五星保底是多少抽？四星保底呢？","a":"根据《无限暖暖》官方共鸣概率公示：5 星品质服装部件基础概率 1.5%，含保底综合概率 6.06%，最多 20 次必出 5 星部件；4 星基础概率 3.29%，含保底综合概率 11.50%，10 连抽必得 4 星及以上部件；同时有「保新机制」，获得套装部件时优先出未获得的部件。社区攻略据此推算，集齐 9 个部件的五星套装上限通常按 180 抽理解。","keywords":["无限暖暖 保底","五星概率 1.5%","20 抽保底","180 抽 套装"],"sources":[{"label":"《无限暖暖》共鸣概率公示","url":"https://infinitynikki.nuanpaper.com/news/10"},{"label":"17173 抽卡机制详解","url":"https://news.17173.com/content/12072024/230001895.shtml"}]},{"id":"game-history-record","q":"无限暖暖的抽卡记录在游戏里哪里看？","a":"在游戏主界面进入「共鸣」，选择对应卡池后点击右下角的「历史记录」，再选择共鸣类型，就能查看该卡池的共鸣历史记录列表。喵星图 3.0 客户端本身暂不提供抽卡记录查询，抽卡统计与保底请以游戏内记录和官方概率公示为准。","keywords":["无限暖暖 抽卡记录","共鸣 历史记录","卡池记录 在哪看"],"sources":[{"label":"游侠手游：无限暖暖抽卡记录查看方法","url":"https://app.ali213.net/gl/1572421.html"},{"label":"《无限暖暖》共鸣概率公示","url":"https://infinitynikki.nuanpaper.com/news/10"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]}]},{"id":"data","name":"数据隐私与迁移","desc":"数据库位置、换机迁移、上报范围与云端/移动端边界。","items":[{"id":"data-storage-location","q":"喵星图的数据库、缓存和图库数据保存在电脑哪里？","a":"3.0 正式版的用户数据目录为 %APPDATA%/meow-star-map，未打包开发版为 %APPDATA%/meow-star-map-dev；图库数据库位于 {userData}/database/meow_star_map.db，启动时会自动合并旧版 wxnn 数据。照片原文件仍留在游戏相册或你登记的目录中，缩略图缓存也保存在本机，不随图库数据库上传到任何服务器。","keywords":["喵星图 数据库位置","meow_star_map.db","APPDATA","缓存目录"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"migrate-to-new-pc","q":"从 2.x 升级或换电脑，怎样保留原有图库？","a":"从 2.x 升级时，安装版启动后会查找旧版 wxnn-photo-manager 图库，先做快照和备份，再按文件路径去重合并，保留已有整理结果。换电脑时请先退出软件，另行备份 %APPDATA%/meow-star-map 及照片原文件，尽量在新电脑上恢复相同路径。参数归档只保存参数，无法代替整库备份。","keywords":["喵星图 换电脑","图库迁移","数据备份","NikkiSync 迁移"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"NikkiSync 插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikkisync-plugin/README.md"}]},{"id":"disable-telemetry","q":"喵星图的统计上报包含什么？怎么关闭？","a":"启动客户端或安装器前，将环境变量 MSM_TELEMETRY_DISABLED 设为 1（MSM_TELEMETRY_DISABLED=1）。这个设置也适用于静默安装与更新。客户端没有单独的开关。默认每天上报一次随机设备标识、版本和平台。安装器记录安装、卸载与安装失败。失败时还会附带安装目录、错误摘要和日志末行，路径可能包含 Windows 用户名。","keywords":["喵星图 关闭统计","MSM_TELEMETRY_DISABLED","隐私 上报","安装器 诊断"],"sources":[{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"}]},{"id":"cloud-or-mobile","q":"喵星图有云端相册或手机 App 吗？","a":"喵星图是 Windows 本地相册，没有官方手机 App、小程序或云端相册。手机端 NikkiSync 属于独立项目。需要同步时可以选装大喵相机助手，在局域网内连接已授权的设备。","keywords":["喵星图 云端相册","喵星图 手机版","喵星图 App","本地优先"],"sources":[{"label":"喵星图插件市场","url":"https://plugin.qianqianlulu.cn/"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"},{"label":"软件仓库 README","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/README.md"},{"label":"NikkiSync 插件说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikkisync-plugin/README.md"}]}]},{"id":"troubleshooting","name":"常见故障与设置","desc":"扫描为空、相册目录识别范围、界面语言与主题动效设置。","items":[{"id":"empty-gallery-after-scan","q":"喵星图扫描后图库还是空的，找不到照片怎么办？","a":"先在「设置 → 导入」确认是否已登记《无限暖暖》的安装根或相册目录，登记后应用会立即扫描，也可以手动执行增量或全量重扫。再核对照片是否位于 X6Game\\Saved\\GamePlayPhotos\\{UID}\\NikkiPhotos_HighQuality 或 X6Game\\ScreenShot 等受支持目录；若游戏安装在非默认位置或使用国际服，请检查自动探测结果并手动添加自定义目录。","keywords":["喵星图 图库为空","扫描不到照片","无限暖暖 照片导入","重新扫描"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"游戏根探测源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/main/scanner/roots.ts"},{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"},{"label":"NGA 玩家社区：从游戏照片提取搭配数据","url":"https://nga.178.com/read.php?tid=43052968"}]},{"id":"video-and-journal-support","q":"喵星图能管理无限暖暖的动态影集、旅行手账和趣拼海报吗？","a":"可以。画廊用视频首帧预览，详情里可查看时长。MagazinePhotos、clockinphoto、collage_collagephoto 和 Video 分别归到旅行手账、世界巡游打卡、趣拼海报和动态影集。CloudPhotos、MallPic 与启动器缓存也可按来源筛选。要按模板合成 MP4，可选装大喵相机工坊。视频调速仍在规划中。","keywords":["无限暖暖 动态影集","旅行手账","杂志海报","喵星图 相册分类"],"sources":[{"label":"路径分类源码","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]},{"id":"ui-language-theme","q":"喵星图客户端有中文界面和夜间模式吗？","a":"客户端使用中文。你可以在日间、夜间和跟随系统之间切换，选择真实、自然或柔和玻璃，或单独关闭点触光感。默认材质为自然。进入「设置 → 外观 → 交互动效」可选自动、完整、精简和关闭。自动模式跟随系统的减少动态效果偏好。开发中的 3.0.1 减轻了柔和玻璃的暗沉和模糊。官网界面另外提供六种语言。","keywords":["喵星图 中文界面","夜间模式","日间暖暖 夜间暖暖","交互动效"],"sources":[{"label":"3.0 客户端说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/README.md"},{"label":"3.0.0 发布说明","url":"https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"},{"label":"官网","url":"https://meow.qianqianlulu.cn/"}]}]}]}</script><!--FAQ-DATA:END-->
 <!-- I18N-DATA:BEGIN 六语 UI 字典（由 perf/tools/build_i18n.py 从 locales/ui.*.json 注入，勿手改本块）
      只注入非中文语种：中文是源码里的 inline default（T(key,'中文') 的第二个参数）。回滚 = 删除本注释对。 -->
 
@@ -1123,84 +1138,495 @@ function pgIcon(name){
 function lpFooterView(expanded=false){
   const columns='<section><h3>'+T('foot.product','产品')+'</h3><a href="#/features">'+T('foot.features','功能总览')+'</a><a href="#/resonance">'+T('foot.resonance','共鸣录专题')+'</a>'+(expanded?'<a href="#/download/start">'+T('foot.start','开始使用')+'</a>':'')+'</section>'
     +'<section><h3>'+T('foot.support','支持')+'</h3><a href="#/download">'+T('foot.download','下载与支持')+'</a><a href="#/privacy">'+T('foot.privacy','隐私与本地数据')+'</a><a href="#/faq">'+T('foot.faq','常见问题')+'</a>'+(expanded?'<a href="https://github.com/QianQianLuLu1/MeowStarMap/issues" target="_blank" rel="noopener noreferrer">'+T('foot.feedback','问题反馈')+'</a>':'')+'</section>'
-    +'<section><h3>'+T('foot.resources','资源')+'</h3><a href="https://github.com/QianQianLuLu1/MeowStarMap/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a><a href="https://plugin.qianqianlulu.cn" target="_blank" rel="noopener noreferrer">'+T('foot.market','插件市场')+'</a>'+(expanded?'<a href="#/dev">'+T('foot.devDocs','开发者文档')+'</a>':'')+'</section>'
+    +'<section><h3>'+T('foot.resources','资源')+'</h3><a href="'+tourSite.downloadUrl+'" target="_blank" rel="noopener noreferrer">AtomGit</a><a href="https://github.com/QianQianLuLu1/MeowStarMap/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a><a href="https://plugin.qianqianlulu.cn" target="_blank" rel="noopener noreferrer">'+T('foot.market','插件市场')+'</a>'+(expanded?'<a href="#/dev">'+T('foot.devDocs','开发者文档')+'</a>':'')+'</section>'
     +(expanded?'<section><h3>'+T('foot.recommended','友链')+'</h3><a href="https://github.com/QianQianLuLu1/FlashGaze" target="_blank" rel="noopener noreferrer">FlashGaze</a><a href="https://nikkigallery.vip/" target="_blank" rel="noopener noreferrer">'+T('foot.gallery','暖暖照相馆')+'</a><a href="https://github.com/ToStardust/NikkiSync" target="_blank" rel="noopener noreferrer">NikkiSync</a><a href="https://plugin.qianqianlulu.cn" target="_blank" rel="noopener noreferrer">'+T('foot.pluginPlatform','插件平台')+'</a><a href="https://nikkicube.pages.dev" target="_blank" rel="noopener noreferrer">'+T('foot.nuanli','暖立方')+'</a><a href="https://m.tb.cn/h.jvlYs6a?tk=ejOi6O1V4B0" target="_blank" rel="noopener noreferrer">纤璐小铺</a></section>'
       +'<section><h3>'+T('foot.acknowledgements','鸣谢')+'</h3><span>'+T('foot.campfire','篝火计划')+'</span><span>'+T('foot.coCreate','共创计划')+'</span><span>'+T('foot.spark','星火计划')+'</span></section>':'');
   return '<footer class="lp-foot">'
     +'<div class="lp-footnav" aria-label="'+T('foot.navAria','官网页面导航')+'">'
     +columns
     +'</div>'
+    +'<p class="lp-footnote"><span>'+T('tour.credit','《无限暖暖》游戏美术版权归叠纸游戏所有。')+'</span></p>'
     +'<p class="lp-footnote"><span>'+T('foot.note','Meow Star Map · 开发者：纤璐不会玩摄影')+'</span><a class="lp-foot-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">晋ICP备2025053470号-4</a></p>'
     +'</footer>';
 }
 /* R40-VIEW:END */
-function lpView(){
-  return '<div class="lp-root'+lpThemeCls()+'">'
-    +'<section class="lp-hero" aria-label="Meow Star Map">'
-    +'<p class="lp-eyebrow">'+T('hero.eyebrow','喵星图')+'</p>'
-    +'<h1 class="lp-title text-gradient">Meow Star Map</h1>'
-    +'<p class="lp-sub">'+T('hero.sub','开发者：纤璐不会玩摄影')+'</p>'
-    +'<p class="lp-slogan">'+T('hero.slogan','扫描、浏览、整理，再按需扩展。')+'</p>'
-    +'<div class="lp-cta-row" id="lp-actions">'
-    +'<div class="lp-dl-wrap" id="lp-dl-wrap">'
-    +'<button type="button" class="lp-dl-btn" id="lp-dl-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lp-dl-menu"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg>'+T('hero.dlBtn','资源下载')+'</button>'
-    +'<div class="lp-dl-menu" id="lp-dl-menu" role="menu" aria-label="'+T('hero.dlAria','资源下载选项')+'" hidden>'
-    +'<a class="lp-dl-item" role="menuitem" href="https://meow.qianqianlulu.cn/MeowStarMap-Installer-3.0.0.exe"><span class="lp-tile ic-local" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v25"/><path d="M15 23l9 9 9-9"/><path d="M10 40h28"/></svg></span>'
-    +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.local','本地下载')+'</span><span class="lp-dl-desc">'+T('dl.localDesc','官方直链 · 最新安装包')+'</span></span>'
-    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'<a class="lp-dl-item" role="menuitem" href="https://pan.xunlei.com/s/VP2_gIxhgIoPqXsgDEY8ipQJA1?pwd=4jae#" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-xl" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27.23 28.86c1.975 4.68 3.568 7.483 5.829 12.754c-3.485-4.045-7.909-7.71-11.865-9.59c-6.919-3.286-9.034-6.955-7.973-12.406c.874-4.493-4.014-7.132-7.72-8.782l6.98 2.197c3.186-1.652 6.249.742 7.987 3.717c6.248-5.128 12.675-8.52 19.859-10.364c-1.87 2.706-3.133 4.646-4.79 7.837l1.276-.283c-1.682 2.453-3.592 4.583-5.044 7.602c3.744.678 8.069 2.087 10.731 3.94c-5.338.804-10.627 1.673-15.27 3.377"/></svg></span>'
+/* R73-TOUR:BEGIN 3.0 产品导览。只使用随站点发布的演示数据。 */
+const tourArt = JSON.parse(document.getElementById('tour-assets').textContent);
+const tourSite = faqData().site;
+const tourState = {
+  view:'waterfall', only:false, multi:false, fav:new Set(['bloom','dusk']), picked:new Set(),
+  source:'original', folder:'detect', file:'classify', material:'natural', tone:'day',
+  group:'record', plugin:'nikki.map', pin:'bloom', keep:'left', layout:'pair', network:'local', permission:'media'
+};
+const tourPaths = {
+  down:'M6 9l6 6 6-6', arrow:'M4 12h16m-7-7 7 7-7 7', next:'M9 6l6 6-6 6',
+  expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+  close:'M6 6l12 12M6 18 18 6', check:'M4 12l5 5L20 6',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  waterfall:'M3 3h7v11H3zM14 3h7v6h-7zM3 18h7v3H3zM14 13h7v8h-7z',
+  list:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
+  timeline:'M5 3v18M10 5h11m-11 7h7m-7 7h11M3 5h4M3 12h4M3 19h4',
+  device:'M3 4h18v13H3zM8 21h8m-4-4v4',
+  settings:'M3 7h5m4 0h9M3 17h9m4 0h5M8 5h4v4H8zM12 15h4v4h-4z',
+  map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15',
+  camera:'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+  moon:'M20 15a8.8 8.8 0 1 1-11-11 9 9 0 0 0 11 11Z',
+  box:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',
+  photo:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M15 8h.1', folder:'M3 5h7l2 3h9v12H3z',
+  star:'M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z',
+  gift:'M4 10v11h16V10M2 7h20v4H2zM12 7v14m0-14c-7 0-7-5-4-5 2 0 4 5 4 5 0 0 2-5 4-5 3 0 3 5-4 5Z'
+};
+function tourIcon(key){
+  const path=tourPaths[key];
+  return path ? '<svg class="tour-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>' : pgIcon(key);
+}
+function tourAttr(s){return esc(s).replace(/"/g,'&quot;')}
+// 为照片和产品截图预留空间。普通浏览使用合适的缩略图，放大时取完整截图。
+const tourSizes={
+  gallery:[1440,900,720],camera:[1360,850],setup:[980,680,640],
+  bloom:[1160,652,144,384],prism:[1000,563,144,384],dusk:[1120,630,144,384],spark:[1160,652,384]
+};
+function tourImage(key,alt='',eager=false,original=false){
+  const [w,h,...widths]=tourSizes[key];
+  const sizes=eager?'(max-width: 760px) 92vw, (max-width: 1023px) 740px, (max-width: 1279px) 51vw, 680px'
+    :'auto, (max-width: 760px) 60vw, 520px';
+  const sources=widths.map(n=>tourArt[key+'-'+n]+' '+n+'w').concat(tourArt[key]+' '+w+'w');
+  return '<img src="'+tourArt[key]+'" width="'+w+'" height="'+h+'" alt="'+tourAttr(alt)+'"'
+    +(original?'':' srcset="'+sources.join(', ')+'" sizes="'+sizes+'" '+(eager?'fetchpriority="high"':'loading="lazy"'))
+    +' decoding="async">';
+}
+function tourPhoto(key){
+  return '<span class="tour-photo art-'+key+'">'+tourImage(key)+'</span>';
+}
+function tourShot(key,name,eager=false){
+  return '<button class="tour-shot shot-'+key+'" type="button" data-enlarge="'+key+'" aria-haspopup="dialog" aria-label="'+tourAttr(T('tour.zoom','放大查看')+' · '+name)+'">'
+    +tourImage(key,name,eager)+'<span>'+tourIcon('expand')+'</span></button>';
+}
+function tourStatus(key){
+  const states={stable:T('tour.stable','正式版内置'),plugin:T('tour.ext','插件扩展'),dev:T('tour.develop','开发中'),planned:T('tour.plan','规划中')};
+  return '<span class="tour-status st-'+key+'">'+states[key]+'</span>';
+}
+function tourButton(key,value,label,icon='',selected=tourState[key]===value){
+  return '<button type="button" data-tour="'+key+'" data-value="'+value+'" aria-pressed="'+selected+'">'+(icon?tourIcon(icon):'')+'<span>'+label+'</span></button>';
+}
+function tourOptions(key,name,items,kind=''){
+  return '<div class="tour-options '+kind+'" role="group" aria-label="'+tourAttr(name)+'">'+items.map(it=>tourButton(key,...it)).join('')+'</div>';
+}
+function tourLink(url,label,external=false){
+  return '<a class="tour-link" href="'+url+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+label+tourIcon('arrow')+'</a>';
+}
+function tourChapter(id,kicker,heading,lead,body,more=''){
+  return '<section class="tour-chapter chapter-'+id+'" id="'+id+'" aria-labelledby="title-'+id+'"><div class="container tour-wrap">'
+    +'<header class="tour-heading"><div><div class="tour-kicker">'+kicker+'</div><h2 id="title-'+id+'">'+heading+'</h2><p>'+lead+'</p></div>'+more+'</header>'+body+'</div></section>';
+}
+function tourWidget(id,full=false){
+  return '<div class="tour-widget" data-widget="'+id+'" data-full="'+(full?'yes':'no')+'">'+tourPanels[id](full)+'</div>';
+}
+function tourDetails(items){
+  return '<div class="tour-notes">'+items.map(([title,description])=>{
+    const body=typeof description==='function'?description():'<p>'+description+'</p>';
+    return '<details><summary>'+title+tourIcon('down')+'</summary>'+body+'</details>';
+  }).join('')+'</div>';
+}
+function tourGallery(full){
+  const s=tourState, multi=full&&s.multi, labels={
+    bloom:T('tour.flowers','花间漫步'),prism:T('tour.light','琉璃光影'),dusk:T('tour.dusk','月夜合影'),spark:T('tour.stage','星光舞台')
+  };
+  const keys=['bloom','dusk','prism','spark'].filter(k=>!s.only||s.fav.has(k));
+  const dates={bloom:'12.19',prism:'12.18',dusk:'12.19',spark:'12.18'};
+  const modes=[['waterfall',T('pg.features.v3.t','瀑布流'),'waterfall'],['grid',T('pg.features.v1.t','网格'),'grid'],
+    ['list',T('pg.features.v2.t','列表'),'list'],['timeline',T('pg.features.v4.t','时间线'),'timeline']];
+  function tile(k){
+    const favorite=s.fav.has(k), selected=s.picked.has(k);
+    const action=multi?T('tour.pick','选择照片'):T('tour.fav','收藏');
+    const button='<button type="button" data-tour="'+(multi?'picked':'fav')+'" data-value="'+k+'" aria-pressed="'+(multi?selected:favorite)+'" aria-label="'+tourAttr(action+' · '+labels[k])+'" class="tour-mark">'+tourIcon(multi?'check':'star')+'</button>';
+    return '<div class="tour-tile tile-'+k+(multi&&selected?' picked':'')+'">'+tourPhoto(k)
+      +'<span class="tour-filename">'+labels[k]+'.jpg</span><time>'+dates[k]+'</time>'+button+'</div>';
+  }
+  const grid=s.view==='timeline'?['12.19','12.18'].map(date=>{
+    const group=keys.filter(k=>dates[k]===date);
+    return group.length?'<div class="tour-day"><time>'+date+'</time>'+group.map(tile).join('')+'</div>':'';
+  }).join(''):keys.map(tile).join('');
+  return '<div class="tour-window tour-gallery"><div class="tour-tools">'
+    +tourOptions('view',T('tour.layouts','图库视图'),modes,'tour-layouts')
+    +'<div class="tour-filters">'+tourButton('only','toggle',T('tour.only','只看收藏'),'star',s.only)
+    +(full?tourButton('multi','toggle',T('tour.multi','多选'),'check',s.multi):'')+'</div></div>'
+    +'<div class="tour-grid mode-'+s.view+' count-'+keys.length+'">'+(grid||'<div class="tour-empty">'+tourIcon('star')+T('tour.empty','还没有收藏。关闭「只看收藏」，再点照片上的星标。')+'</div>')+'</div>'
+    +'<div class="tour-foot" role="status"><span>'+tourIcon('photo')+T('tour.demo','示例图库')+' · '+keys.length+' / 4</span>'
+    +(multi?'<span>'+T('tour.chosen','已选 {{n}} 张',{n:s.picked.size})+'</span>':'<span>'+T('tour.hint','点星标，试试收藏')+'</span>')+'</div></div>';
+}
+function galleryView(full){
+  const extra=full?tourDetails([
+    [T('tour.browse','视图、排序与快速筛选'),T('tour.browseD','瀑布流可切换三档密度。视图切换时保留浏览位置，深滚后工具栏缩成悬浮胶囊。按来源、相册、分类、收藏和最低评分筛选，有账号或套装信息时还可继续缩小范围。')],
+    [T('tour.viewer','照片详情与视频播放'),T('tour.viewerD','放大原图，查看尺寸、EXIF、标签与备注。空格开启或停止全屏幻灯片，Esc 退出。录屏用首帧预览，播放时显示时长。')]
+  ]):'';
+  return tourChapter('gallery',tourStatus('stable'),T('tour.galleryT','四种视图，挑出喜欢的照片'),
+    T('tour.galleryD','瀑布流保留画面比例，网格方便选片。切到列表看文件名，按时间线回顾每一天。'),
+    tourWidget('gallery',full)+extra,full?'':tourLink('#/features@gallery',T('tour.all','查看全部功能')));
+}
+function tourDecoder(){
+  const orig=tourState.source==='original';
+  const fields=[
+    [T('tour.place','拍摄地点'),T('tour.town','花愿镇')],[T('tour.time','游戏时间'),'16:20'],
+    [T('tour.focal','焦距'),'50 mm'],[T('tour.aperture','光圈'),'f/2.8'],
+    [T('tour.zoomRatio','变焦'),'2.5×'],[T('tour.filter','滤镜强度'),'35%']
+  ];
+  return '<div class="tour-window tour-decode">'+tourPhoto('dusk')+'<div class="tour-readout">'
+    +tourOptions('source',T('tour.compare','对比照片来源'),[['original',T('tour.original','游戏原图')],['screen',T('tour.screen','普通截图')]])
+    +'<div aria-live="polite"><bdi class="tour-path">'+(orig?'GamePlayPhotos':'X6Game\\ScreenShot')+'</bdi>'
+    +(orig?'<dl>'+fields.map(x=>'<div><dt>'+x[0]+'</dt><dd><bdi>'+x[1]+'</bdi></dd></div>').join('')+'</dl>'
+      :'<p class="tour-missing">'+tourIcon('camera')+T('tour.missing','这类截图没有游戏写入的拍摄参数。请在游戏相册里找到拍照原图，低清副本也不含这些信息。')+'</p>')
+    +'</div><button type="button" data-enlarge="camera" class="tour-link" aria-haspopup="dialog">'+tourIcon('expand')+T('tour.detailShot','查看客户端详情界面')+'</button></div></div>';
+}
+function decoderView(full){
+  const more=full?tourDetails([
+    [T('tour.codes','搭配码、家园码与配饰'),T('tour.codesD','3.0.0 内置解码器 1.1.0。它在本机读取拍照模式、风向、天气和动作等字段，插件还可以调用搭配码、家园码与配饰解析接口。')],
+    [T('tour.archive','参数归档与分享码'),T('tour.archiveD','插件可导入、导出 v1 参数归档。二维码、分享历史、独立相机码、ParamBox 和默认脱敏的 v2 归档属于开发中的解码器 1.2.0。')]
+  ]):'';
+  return tourChapter('decoder',tourStatus('stable'),T('tour.decoderT','找回拍照时的相机设置'),
+    T('tour.decoderD','打开照片详情，离线查看焦距、光圈和拍摄地点。切换下面的照片来源，看看哪些信息能保留下来。'),
+    tourWidget('decoder',full)+more,full?tourLink('#/faq@faq-g-decoder',T('tour.decoderFaq','解码常见问题')):tourLink('#/features@decoder',T('tour.codeLink','了解参数与分享码')));
+}
+function tourFlow(items,illustrate=false){
+  function visual(icon,index){
+    if(!illustrate)return tourIcon(icon);
+    if(index===0)return '<span class="tour-stack" aria-hidden="true">'+tourPhoto('prism')+tourPhoto('bloom')+'</span>';
+    if(index===1)return '<span class="tour-monitor" aria-hidden="true"><span>'+tourPhoto('dusk')+tourPhoto('bloom')+tourPhoto('prism')+'</span></span>';
+    return '<span class="tour-lock" aria-hidden="true">'+tourIcon(icon)+'</span>';
+  }
+  return '<div class="tour-flow'+(illustrate?' illustrated':'')+'">'+items.map(([icon,label],i)=>'<div>'+visual(icon,i)+'<strong>'+label+'</strong></div>').join(tourIcon('arrow'))+'</div>';
+}
+function tourSteps(key,heading,items){
+  const row=items.find(item=>item[0]===tourState[key]);
+  return '<div class="tour-window tour-steps">'+tourOptions(key,heading,items.map(i=>[i[0],i[1]]))+'<div aria-live="polite">'+tourFlow(row[2],key==='network'&&row[0]==='local')+'<p>'+row[3]+'</p></div></div>';
+}
+function tourFolder(){
+  return tourSteps('folder',T('tour.import','导入方式'),[
+    ['detect',T('tour.detect','自动发现'),[['device',T('tour.game','游戏目录')],['scan',T('tour.increment','增量扫描')],['photo',T('tour.library','本地图库')]],
+      T('tour.detectD','自动发现国服或国际服游戏目录，区分原图、普通截图、录屏和启动器缓存。增量扫描跳过未改动的文件，全量重扫保留现有整理结果。')],
+    ['custom',T('tour.custom','自选目录'),[['folder',T('tour.custom','自选目录')],['list',T('tour.index','登记路径')],['photo',T('tour.thumbs','按需生成缩略图')]],
+      T('tour.customD','在「设置 → 导入」登记文件夹，照片和视频留在原处。连续两次核对都找不到文件，图库才会标记缺失。')],
+    ['legacy',T('tour.legacy','从 2.x 迁移'),[['folder',T('tour.old','旧版图库')],['privacy',T('tour.snapshot','快照与备份')],['sync',T('tour.combine','去重合并')]],
+      T('tour.legacyD','安装版启动时会查找旧版 wxnn 图库。先备份，再按路径合并并保留分类。旧库未变时自动跳过，迁移失败不影响启动。')]
+  ]);
+}
+function tourFile(){
+  const category=T('tour.byAlbum','树形分类'),rename=T('tour.rename','文件操作'),trash=T('tour.remove','主动删除'),hide=T('tour.hide','移除导入源');
+  return tourSteps('file',T('tour.manage','整理方式'),[
+    ['classify',category,[['folder',T('tour.trips','旅行手账')],['folder',T('tour.town','花愿镇')],['star',T('tour.fav','收藏')]],
+      T('tour.byAlbumD','系统相册会识别旅行手账、世界巡游打卡、趣拼海报和动态影集。自建分类可分层、排序和改父级。给 UID 起昵称后，可批量改归属，原文件不动。')],
+    ['rename',rename,[['photo','IMG_01.jpg'],['settings','{date}_{name}{ext}'],['file','20261219_IMG_01.jpg']],
+      T('tour.renameD','在详情中定位或重命名文件，多选后复制、移动，或按日期、相册、原名和扩展名组合导出。重名自动编号，可在操作历史中撤销重命名与移动。')],
+    ['trash',trash,[['photo',T('tour.library','本地图库')],['folder',T('tour.bin','图库回收站')],['device',T('tour.osbin','系统回收站')]],
+      T('tour.removeD','主动删除后可在图库回收站恢复。清空只处理主动删除的项目，默认先移入系统回收站。失败会保留记录，重新扫描不会找回主动删除的照片。')],
+    ['hide',hide,[['folder',T('tour.hide','移除导入源')],['privacy',T('tour.hidden','隐藏记录')],['sync',T('tour.addBack','重新添加')]],
+      T('tour.hideD','移除目录会隐藏由它导入的项目，清空图库回收站也会保留这些记录。重新添加相同目录，只恢复因移除来源而隐藏的项目。')]
+  ]);
+}
+function tourNetwork(){
+  return tourSteps('network',T('tour.boundary','数据去向'),[
+    ['local',T('tour.local','本机存储'),[['folder',T('tour.files','原始文件')],['device',T('tour.indexLocal','索引与缩略图')],['privacy',T('tour.local','本机存储')]],
+      T('tour.localD','导入按路径登记，原图和录屏留在原来的文件夹。数据库、缩略图和崩溃转储保存在电脑上。')],
+    ['online',T('tour.auth','联网授权'),[['box',T('tour.ext','插件扩展')],['privacy',T('tour.domain','确认域名和权限')],['share',T('tour.endpoint','授权服务')]],
+      T('tour.authD','安装前查看权限、签名和联网域名。宿主管理密钥与授权。启用同步或分享前，先确认接收设备和共享的照片范围。')],
+    ['reports',T('tour.reports','统计与诊断'),[['device',T('tour.client','客户端与安装器')],['chart',T('tour.counting','日活与安装诊断')],['settings','MSM_TELEMETRY_DISABLED=1']],
+      T('tour.reportsD','日活使用随机设备标识。安装、卸载与安装失败会产生诊断，失败路径可能含 Windows 用户名。启动前设置图中环境变量可关闭上报。')]
+  ]);
+}
+function privacyView(){
+  return tourChapter('local',tourStatus('stable'),T('tour.privacyT','照片、授权与本地数据'),
+    T('tour.privacyD','查看导入、插件联网和诊断上报时，哪些数据会留在本机，哪些会发送出去。'),
+    tourWidget('network'),tourLink('#/privacy',T('foot.privacy','隐私与本地数据')));
+}
+function tourLook(){
+  const s=tourState, name=T('tour.appearance','外观'),style=T('tour.surface','玻璃材质');
+  return '<div class="tour-window tour-look"><div class="tour-tools">'+tourOptions('tone',name,[
+    ['day',T('tour.day','日间'),'sun'],['night',T('tour.night','夜间'),'moon']])
+    +tourOptions('material',style,[['real',T('tour.real','真实')],['natural',T('tour.natural','自然')],['soft',T('tour.soft','柔和')]])+'</div>'
+    +'<div class="tour-material tone-'+s.tone+' glass-'+s.material+'">'+tourPhoto('spark')+'<div class="tour-glass">'
+    +tourIcon(s.tone==='night'?'moon':'sun')+'<strong>'+T('tour.appearance','外观')+'</strong>'
+    +'<span>'+T('tour.touch','点触光感')+'<i></i></span><span>'+T('tour.motion','交互动效')+'<b>'+T('tour.auto','自动')+'</b></span></div></div></div>';
+}
+function lookView(){
+  return tourChapter('look',tourStatus('stable'),T('tour.lookT','同一张照片，试试不同的玻璃质感'),
+    T('tour.lookD','切换日间和夜间，比较三档玻璃的透色效果。这里只改变预览，客户端也支持跟随 Windows。'),
+    tourWidget('look')+tourDetails([
+      [T('tour.appearance','外观'),T('tour.lookMore','默认使用自然材质。可单独切换点触光感和四档字号。启动时直达画廊，向上可回到沉浸首页。侧栏可展开、收窄或变成悬浮球。')],
+      [T('tour.motion','交互动效'),T('tour.motionD','自动、完整、精简、关闭四档覆盖 13 个内置入口，可分组调整控件、导航、弹层、加载与图库动效。自动模式跟随系统的减少动态效果偏好。')]
+    ]));
+}
+function tourCatalog(){
+  return {
+    'nikki.map':['map',T('tour.map','足迹地图'),T('tour.mapD','在离线底图上按世界筛选拍摄地，点开坐标回看原图。支持奇迹大陆世界 1 与西西亚。')],
+    'nikki.report':['chart',T('tour.report','时光绘卷'),T('tour.reportD','查看年度和月度关键词、出片趋势、场景与套装排行。把年度小档案做成《奇迹周刊》封面，保存为 PNG。')],
+    'meow.album-dedupe':['duplicate',T('tour.dup','相册查重'),T('tour.dupD','选一张照片查全库，离线比较文件、像素、相似图片和视频，也能筛选空文件与大文件。确认后只移入图库回收站。')],
+    'flashgaze':['star','FlashGaze',T('tour.flashD','在本机检查清晰度、曝光、构图和色彩。可为未标星照片写入星级，再按评分筛选。')],
+    'nikki.photostudio':['camera',T('tour.studio','大喵相机工坊'),T('tour.studioD','把照片拼成长图或九宫格，添加信息卡和水印。视频工坊可按模板合成录屏，按需下载 FFmpeg。')],
+    'nikki.decoder':['settings',T('tour.decoder','离线解码器'),T('tour.decoderD2','已随正式版安装，不能禁用或卸载。照片详情、足迹地图和报告可使用本地解码结果，无需另装市场版本。')],
+    'local.damiaocamera':['sync',T('tour.assistant','大喵相机助手'),T('tour.assistantD','选定账号和导入相册目录，在局域网中同步到 NikkiSync。管理配对设备、照片、录屏与灵感库。')],
+    'meowstarmap.share':['share',T('tour.send','跨网分享'),T('tour.sendD','首次用口令配对，之后可选已有对象。连接成功后，图片和视频在设备间直接传输，能否直连取决于双方网络。')],
+    'nikkicube.album-reader':['device',T('tour.cube','暖立方'),T('tour.cubeD','授权连接暖立方后，可在网页浏览和管理相册、解析照片参数，也能以图片形式分享。')],
+    'meow-star-map.plugin-market':['box',T('nav.market','插件市场'),T('tour.marketD','在客户端浏览官方源、下载安装包并检查插件更新。由宿主复核清单和签名，确认权限后安装。')],
+    'meow-star-map.custom-update-source':['settings',T('tour.provider','自定义更新源'),T('tour.providerD','在「关于」中填写 HTTPS 更新清单地址。停用或卸载插件后，自动回到内置的 AtomGit 源。')],
+    'meow-star-map.host-doctor':['privacy',T('tour.health','故障诊断'),T('tour.healthD','在设置中检查界面渲染、布局、插件状态和官方网络连接，按异常提示定位问题。')],
+    'local.c-drive-cleaner':['folder',T('tour.clean','C 盘清理'),T('tour.cleanD','扫描系统盘、查看大文件与缓存，核对路径后再清理。磁盘清理与图库回收站相互独立。')]
+  };
+}
+function tourMap(){
+  const names={bloom:T('tour.town','花愿镇'),dusk:T('tour.breeze','微风绿野'),prism:T('tour.woods','祈愿树林')};
+  return '<div class="tour-map"><svg viewBox="0 0 500 300" preserveAspectRatio="none" fill="none" aria-hidden="true">'
+    +'<path fill="#b8ddc8" d="M0 0h500v300H0z"/><path fill="#d3e6c4" d="M0 20Q60 8 120 51T266 40Q350 110 500 30v190Q312 142 208 274T0 270z"/>'
+    +'<path fill="#91cddd" d="M337 -10Q363 33 292 65T240 147Q275 234 185 211T115 300H65Q55 172 177 190T222 143Q204 65 284 49T312 -8z"/>'
+    +'<path d="M-10 193 Q86 97 173 119T340 172Q405 174 520 116M166 -8Q167 77 112 124T14 305M401 -20L412 97Q386 188 320 240T389 350" stroke="#fdf5d8" stroke-width="8"/>'
+    +'<path d="M96 92C179 122 244 315 387 154S195 59 96 92Z" stroke="#498c80" stroke-width="2" stroke-dasharray="5 5"/></svg>'
+    +Object.keys(names).map(k=>'<button type="button" data-tour="pin" data-value="'+k+'" aria-pressed="'+(tourState.pin===k)+'" aria-label="'+tourAttr(names[k])+'">'+tourPhoto(k)+'</button>').join('')
+    +'<b aria-live="polite">'+tourIcon('map')+names[tourState.pin]+'</b></div>';
+}
+function tourOutput(id){
+  const s=tourState;
+  switch(id){
+    case 'nikki.map':return tourMap();
+    case 'nikki.report':return '<div class="tour-report">'+tourPhoto('bloom')+'<div><strong>'+T('tour.year','年度拍摄趋势')+'</strong><div class="tour-bars" aria-hidden="true">'+[20,42,34,64,45,77,44,28,58,92,56,80].map(n=>'<i style="height:'+n+'%"></i>').join('')+'</div><div class="tour-months" dir="ltr">01　 04　 07　 10　 12</div></div></div>';
+    case 'meow.album-dedupe':return '<div class="tour-dedupe">'+['left','right'].map((key,i)=>'<button type="button" data-tour="keep" data-value="'+key+'" aria-pressed="'+(s.keep===key)+'">'+tourPhoto('bloom')+'<span>'+(s.keep===key?tourIcon('check'):'')+T('tour.keep','保留')+' 0'+(i+1)+'</span></button>').join('')+'</div>';
+    case 'flashgaze':return '<div class="tour-score">'+tourPhoto('spark')+'<span>'+tourIcon('star').repeat(4)+tourIcon('star')+'</span></div>';
+    case 'nikki.photostudio':return '<div class="tour-create"><div class="tour-print print-'+s.layout+'">'+Array.from({length:s.layout==='pair'?2:9},(_,i)=>tourPhoto(['dusk','bloom','prism','spark'][i%4])).join('')+'</div>'
+      +tourOptions('layout',T('tour.studio','大喵相机工坊'),[['pair',T('tour.pair','拼图')],['nine',T('tour.nine','九宫格')]])+'</div>';
+    case 'nikki.decoder':return '<div class="tour-score">'+tourPhoto('dusk')+'<span>50 mm　f/2.8　2.5×</span></div>';
+    case 'local.damiaocamera':return tourFlow([['device',T('tour.local','本机存储')],['sync','LAN'],['photo','NikkiSync']]);
+    case 'meowstarmap.share':return tourFlow([['photo',T('tour.files','原始文件')],['share','P2P'],['device',T('tour.recipient','接收设备')]]);
+    case 'nikkicube.album-reader':return '<div class="tour-browser"><b>●　●　●</b><div>'+tourPhoto('dusk')+tourPhoto('bloom')+tourPhoto('prism')+'</div></div>';
+    case 'meow-star-map.plugin-market':return tourFlow([['box','ZIP'],['privacy',T('tour.auth','联网授权')],['check',T('tour.install','安装插件')]]);
+    case 'meow-star-map.custom-update-source':return tourFlow([['sync','HTTPS'],['file','latest.yml'],['privacy',T('tour.verify','验证安装包')]]);
+    case 'meow-star-map.host-doctor':return tourFlow([['device','UI'],['box',T('tour.ext','插件扩展')],['sync','HTTPS']]);
+    case 'local.c-drive-cleaner':return tourFlow([['folder','C:\\'],['scan',T('tour.scan','扫描')],['list',T('tour.large','大文件')]]);
+  }
+}
+function tourPlugins(full){
+  const s=tourState, catalog=tourCatalog();
+  const groups=[['record',T('tour.record','记录')],['organize',T('tour.sort','整理')],['create',T('tour.create','创作')],['share',T('tour.share','分享')],['tools',T('tour.tools','系统工具')]];
+  const group=tourSite.marketPlugins.filter(p=>p.group===s.group);
+  const selected=group.find(p=>p.id===s.plugin)||group[0], id=selected.id;
+  const [icon,label,description]=catalog[id];
+  return '<div class="tour-window tour-market">'+tourOptions('group',T('tour.types','按用途选择'),groups)
+    +'<div class="tour-catalog"><div class="tour-choice" role="group" aria-label="'+tourAttr(T('nav.market','插件市场'))+'">'
+    +group.map(p=>tourButton('plugin',p.id,catalog[p.id][1],catalog[p.id][0],id===p.id)).join('')+'</div>'
+    +'<div class="tour-module"><div class="tour-output" role="group" aria-label="'+tourAttr(T('tour.preview','效果示例'))+'">'+tourOutput(id)+'</div>'
+    +'<div class="tour-plugin-copy" aria-live="polite"><div>'+tourStatus(selected.bundled?'stable':'plugin')+'<bdi>v'+(selected.bundled||selected.version)+'</bdi></div>'
+    +'<h3>'+label+'</h3><p>'+description+'</p>'+(full?'<bdi class="tour-id">'+id+'</bdi>':'')
+    +tourLink(selected.bundled?'#/features@decoder':tourSite.marketUrl,selected.bundled?T('tour.codeLink','了解参数与分享码'):T('pg.dl.o2.link','访问插件市场'),!selected.bundled)+'</div></div></div></div>';
+}
+function tourPermissions(){
+  const groups=[
+    ['media',T('tour.media','媒体库'),'photo',['library.read','library.write','library.delete','library.import'],
+      T('tour.mediaD','读取、修改、彻底删除和导入是四种独立权限。只想看图时，留意插件是否还申请了删除权限。')],
+    ['files',T('tour.private','私有文件'),'folder',['files.read','files.write'],
+      T('tour.privateD','访问插件自己的工作目录，用于读取、写入和暂存文件。图库操作需要单独的媒体库权限。')],
+    ['network',T('tour.net','网络访问'),'share',['net.request','net.ws','net.probe','net.listen','net.p2p'],
+      T('tour.netD','分别用于请求服务、持续连接、探测网络、监听端口和设备直连。检查域名、共享对象和本次上传量。')],
+    ['handlers',T('tour.call','跨插件调用'),'box',['handlers.call'],
+      T('tour.callD','一个插件可以请求另一个插件提供的服务，例如让内置解码器读取照片参数。')],
+    ['identity',T('tour.sign','身份签名'),'privacy',['identity'],
+      T('tour.signD','宿主为每个插件管理独立身份。插件可以请求签名和查看公钥摘要，无法导出私钥。')]
+  ];
+  const row=groups.find(g=>g[0]===tourState.permission);
+  return '<div class="tour-scopes">'+tourOptions('permission',T('tour.permissions','认识插件的 13 项权限'),groups.map(g=>[g[0],g[1]+' · '+g[3].length,g[2]]))
+    +'<div aria-live="polite"><div class="tour-api">'+row[3].map(k=>'<code dir="ltr">'+k+'</code>').join('')+'</div><p>'+row[4]+'</p></div>'
+    +tourLink('#/dev/d-host/doc012',T('tour.quotas','查看宿主能力与调用限额'))+'</div>';
+}
+function pluginView(full){
+  const body=tourWidget('plugins',full);
+  const details=full?tourDetails([
+    [T('tour.install','安装插件'),T('tour.installD','在「设置 → 插件管理」安装 ZIP、检查作者签名和域名授权，之后可以启停、升级或卸载。3.0.0 限制压缩包和单文件各 20 MB，解压总量 100 MB。')],
+    [T('tour.permissions','认识插件的 13 项权限'),()=>tourWidget('permissions',true)],
+    [T('tour.syncTitle','连接 NikkiSync'),T('tour.syncD','局域网同步可选装大喵相机助手。仓库另有只读的 NikkiSync 参考插件，需自行构建 ZIP 并安装，市场中没有这个参考工程。')],
+    [T('tour.platform','插件开发'),T('tour.platformD','插件可扩展页面、图库视图、设置和媒体操作，也可运行后台任务。宿主负责权限、健康监测和卸载清理，托盘驻留时插件仍可工作。')+' '+tourLink('#/dev',T('foot.devDocs','开发者文档'))]
+  ]):'';
+  return tourChapter('plugins','<bdi>'+tourSite.marketAsOf+'</bdi> · '+T('nav.market','插件市场'),T('tour.pluginT','按你的拍照习惯选插件'),
+    T('tour.pluginD','市场共 {{n}} 项，含已内置的解码器。选择一项，预览它能做什么。',{n:tourSite.marketPlugins.length}),
+    body+details,full?tourLink(tourSite.marketUrl,T('pg.dl.o2.link','访问插件市场'),true):tourLink('#/features@plugins',T('tour.addons','查看安装与授权说明')));
+}
+function tourVersions(){
+  const timeline=[
+    ['3.0.0 beta','2026.12.12','',T('tour.betaT','图库与插件平台'),T('tour.betaD','重建本地图库和插件平台，接入旧版数据迁移、四种视图、插件管理与 Windows 安装向导。')],
+    [tourSite.version,tourSite.releasedAt.replace(/-/g,'.'),'stable',T('tour.releaseT','正式版与照片参数卡'),T('tour.releaseD','内置解码器 1.1.0，新增玻璃材质、点触光感与全局动效。更新应用图标和选中指示器，改进图库切换、后台驻留及安装体验。')],
+    [tourSite.developmentVersion,'2026.12.20 – 12.27','dev',T('tour.devT','主分支进展'),T('tour.devD','尚无正式安装包。解码器 1.2.0 扩展普通、打卡、拼图和 DIY 照片解析，支持二维码、分享历史、ParamBox 与 v2 归档。插件包上限提高到 200 MB，启动时静默检查更新，柔和玻璃更通透。')],
+    ['','','planned',T('nav.resonance','共鸣录'),T('tour.futureD','抽卡记录、衣橱和个人统计计划通过插件提供。通用修图、视频调速、独立局域网传输和整库备份仍在规划中。')]
+  ];
+  return tourChapter('versions','Meow Star Map 3.0',T('tour.versionT','版本与开发进展'),T('tour.versionD','查看当前安装包包含的功能，以及后续版本的变化。'),
+    '<ol class="tour-versions">'+timeline.map(([v,date,status,title,body])=>'<li><div><bdi>'+v+'</bdi>'+(status?tourStatus(status):'')+(date?'<time>'+date+'</time>':'')+'</div><div><h3>'+title+'</h3><p>'+body+'</p>'+(status==='planned'?tourLink('#/resonance',T('foot.resonance','共鸣录专题')):'')+'</div></li>').join('')+'</ol>'
+    +'<div class="tour-limits tour-window"><h3>'+T('tour.limits','插件容量对比')+'</h3>'
+    +[[tourSite.version,20,100],[tourSite.developmentVersion,200,200]].map(([version,zip,total])=>'<div><bdi>'+version+'</bdi>'+[zip,total].map((n,i)=>'<span>'+(i?T('tour.total','解压总量'):'ZIP')+' <bdi>'+n+' MB</bdi><i style="--amount:'+n/2+'%"></i></span>').join('')+'</div>').join('')+'</div>',
+    tourLink(tourSite.releasesUrl,T('tour.notes','查看发布记录'),true));
+}
+function tourSetup(){
+  return tourChapter('setup','Windows 10 (1803+) / 11 · x64',T('tour.installT','安装、更新与维护'),
+    T('tour.installD2','从 AtomGit 发布附件中选择 Windows 安装程序。安装后打开画廊，按提示扫描游戏目录。客户端目前使用中文。'),
+    '<div class="tour-setup">'+tourShot('setup',T('tour.wizard','Windows 安装向导'))+tourDetails([
+      [T('tour.wizard','Windows 安装向导'),T('tour.wizardD','可自选目录，安装和卸载向导会显示实际进度，区分取消、失败与重试。正式版改善了中文路径兼容性和文件被占用时的安装体验。')],
+      [T('tour.updates','检查更新'),T('tour.updatesD','3.0.0 在「设置 → 关于」手动检查。客户端默认读取 AtomGit 更新清单，校验通过再安装。开发线仅在启动发现新版本时提示，可稍后处理或忽略。')],
+      [T('tour.diag','设置与诊断'),T('tour.diagD','管理开机自启、启动扫描、默认增量模式和导出目录。诊断页可打开日志与数据目录，清理本地转储。插件导入失败时可回滚暂存文件。')]
+    ])+'</div>',tourLink('#/download',T('foot.download','下载与支持')));
+}
+const tourPanels={gallery:tourGallery,decoder:tourDecoder,plugins:tourPlugins,folder:tourFolder,file:tourFile,look:tourLook,network:tourNetwork,permissions:tourPermissions};
+function tourActivate(button){
+  const widget=button.closest('[data-widget]'),key=button.dataset.tour,value=button.dataset.value,s=tourState;
+  if(!widget||!Object.hasOwn(s,key))return;
+  if(s[key] instanceof Set){
+    if(s[key].has(value))s[key].delete(value);else s[key].add(value);
+  }else if(typeof s[key]==='boolean'){
+    s[key]=!s[key];
+    if(key==='multi'||key==='only')s.picked.clear();
+  }else{
+    s[key]=value;
+    if(key==='group')s.plugin=tourSite.marketPlugins.find(p=>p.group===value).id;
+  }
+  widget.innerHTML=tourPanels[widget.dataset.widget](widget.dataset.full==='yes');
+  const replacement=Array.from(widget.querySelectorAll('[data-tour]')).find(b=>b.dataset.tour===key&&b.dataset.value===value);
+  const target=replacement||widget.querySelector('[data-tour="only"]');
+  if(target)target.focus({preventScroll:true});
+}
+function tourEnlarge(button){
+  const key=button.dataset.enlarge;
+  const dialog=document.createElement('dialog'), label=button.querySelector('img')?.alt||button.textContent;
+  dialog.className='tour-dialog';
+  dialog.setAttribute('aria-label',label);
+  dialog.innerHTML=tourImage(key,label,false,true)+'<button type="button" aria-label="'+tourAttr(T('tour.close','关闭大图'))+'">'+tourIcon('close')+'</button>';
+  document.body.append(dialog);
+  // 让原生对话框记住触发按钮。异步 close 时不再抢回已经移走的焦点。
+  button.focus({preventScroll:true});
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('button'))dialog.close();});
+  dialog.showModal();
+}
+function tourJump(chapter){
+  // 使用文档布局坐标，避免入场缩放动画改变滚动距离。
+  const place=()=>{
+    let top=0;
+    for(let el=chapter;el;el=el.offsetParent)top+=el.offsetTop;
+    window.scrollTo({top:top-document.getElementById('lp-nav').offsetHeight,behavior:'instant'});
+  };
+  place();
+  // 首次直达时字体和按钮还在排版。只在访客未继续滚动的情况下校正锚点。
+  if(document.readyState==='complete'&&document.fonts.status==='loaded')return;
+  const y=window.scrollY;
+  const settle=()=>requestAnimationFrame(()=>document.fonts.ready.then(()=>{
+    if(chapter.isConnected&&Math.abs(window.scrollY-y)<2)place();
+  }));
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',settle,{once:true});
+  else settle();
+}
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  const link=e.target.closest('a[href^="#/"]');
+  if(!link||link.hash!==location.hash)return;
+  const anchor=link.hash.split('@')[1];
+  if(!anchor){window.scrollTo({top:0,behavior:'instant'});return}
+  const chapter=document.getElementById(anchor);
+  if(chapter?.matches('.tour-chapter,.pg-faq-group,.pg-faq-item'))tourJump(chapter);
+});
+app.addEventListener('click',function(e){
+  const button=e.target.closest('button[data-tour],button[data-enlarge]');
+  if(!button)return;
+  if(button.dataset.enlarge)tourEnlarge(button);else tourActivate(button);
+});
+app.addEventListener('keydown',function(e){
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  const group=e.target.closest('.tour-options,.tour-choice');
+  if(!group||!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+  const buttons=Array.from(group.querySelectorAll('button'));
+  const dir=getComputedStyle(group).direction==='rtl'?-1:1;
+  const step={ArrowLeft:-dir,ArrowRight:dir,ArrowUp:-1,ArrowDown:1}[e.key];
+  const target=e.key==='Home'?0:e.key==='End'?buttons.length-1:(buttons.indexOf(e.target)+step+buttons.length)%buttons.length;
+  e.preventDefault();
+  buttons[target].click();
+});
+function tourDownloadChoices(menu){
+  const rows=(menu?'<a class="lp-dl-item" href="'+tourSite.downloadUrl+'" target="_blank" rel="noopener noreferrer" data-atom><span class="lp-tile ic-local" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v25"/><path d="M15 23l9 9 9-9"/><path d="M10 40h28"/></svg></span>'
+    +'<span class="lp-dl-meta"><span class="lp-dl-name">'+'AtomGit'+'</span><span class="lp-dl-desc">'+T('dl.atomDesc','首选下载 · 正式发布页')+'</span></span>'
+    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>':'')
+    +'<a class="lp-dl-item" href="https://pan.xunlei.com/s/VP2_gIxhgIoPqXsgDEY8ipQJA1?pwd=4jae#" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-xl" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27.23 28.86c1.975 4.68 3.568 7.483 5.829 12.754c-3.485-4.045-7.909-7.71-11.865-9.59c-6.919-3.286-9.034-6.955-7.973-12.406c.874-4.493-4.014-7.132-7.72-8.782l6.98 2.197c3.186-1.652 6.249.742 7.987 3.717c6.248-5.128 12.675-8.52 19.859-10.364c-1.87 2.706-3.133 4.646-4.79 7.837l1.276-.283c-1.682 2.453-3.592 4.583-5.044 7.602c3.744.678 8.069 2.087 10.731 3.94c-5.338.804-10.627 1.673-15.27 3.377"/></svg></span>'
     +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.xl','迅雷网盘')+'</span><span class="lp-dl-desc">'+T('dl.xlCode','提取码 4jae')+'</span></span>'
     +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'<a class="lp-dl-item" role="menuitem" href="https://pan.baidu.com/s/1gdhFbi0zkKakJmWE96IXwQ?pwd=y7t9" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-bd" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.81" cy="29.904" r="9.307"/><circle cx="26.441" cy="17.321" r="8.532"/><path d="m21.14 35.639l11.161-12.117c3.288-3.568 12.447-1.495 12.447 5.863c0 9.826-8.692 13.045-15.019 4.747m-4.597-20.767c-2.054 1.236-3.8 2.713-2.62 6.675"/></svg></span>'
+    +'<a class="lp-dl-item" href="https://pan.baidu.com/s/1gdhFbi0zkKakJmWE96IXwQ?pwd=y7t9" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-bd" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.81" cy="29.904" r="9.307"/><circle cx="26.441" cy="17.321" r="8.532"/><path d="m21.14 35.639l11.161-12.117c3.288-3.568 12.447-1.495 12.447 5.863c0 9.826-8.692 13.045-15.019 4.747m-4.597-20.767c-2.054 1.236-3.8 2.713-2.62 6.675"/></svg></span>'
     +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.bd','百度网盘')+'</span><span class="lp-dl-desc">'+T('dl.bdCode','提取码 y7t9')+'</span></span>'
     +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'<a class="lp-dl-item" role="menuitem" href="https://yun.139.com/shareweb/#/w/i/2xTrLAojYVTme/*z9yB02Re7uUB:/" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-yd" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5S18 3 24 3s16 11 21 17"/><path d="M12 21s10-11 15-11s18 15 18 15"/><path d="M4 18s10 12 13 12s11-12 14-12s13 12 13 12"/><path d="M36 27S26 38 21 38S3 23 3 23"/><path d="M42 32.5S30 45 24 45S8 34 3 28"/></svg></span>'
+    +'<a class="lp-dl-item" href="https://yun.139.com/shareweb/#/w/i/2xTrLAojYVTme/*z9yB02Re7uUB:/" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-yd" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5S18 3 24 3s16 11 21 17"/><path d="M12 21s10-11 15-11s18 15 18 15"/><path d="M4 18s10 12 13 12s11-12 14-12s13 12 13 12"/><path d="M36 27S26 38 21 38S3 23 3 23"/><path d="M42 32.5S30 45 24 45S8 34 3 28"/></svg></span>'
     +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.yd','移动云盘')+'</span><span class="lp-dl-desc">'+T('dl.ydDesc','免提取码 · 直链访问')+'</span></span>'
-    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'</div>'
-    +'</div>'
-    +'<a class="lp-cta" href="#/identity"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'+T('hero.cta','选择身份进入')+'</a>'
-    +'<a class="lp-cta lp-cta-anniv" href="anniversary.html"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>'+T('hero.anniv','进入两周年庆')+'</a>'
-    +'</div>'
-    +'</section>'
-    +'<section class="lpx-section lpx-stats lp-fade" aria-labelledby="lpx-stats-title">'
-    +'<p class="lpx-kicker">'+T('stats.kicker','核心能力')+'</p>'
-    +'<h2 class="lpx-title" id="lpx-stats-title">'+T('stats.title','从找到照片，到整理好回忆。')+'</h2>'
-    +'<div class="lpx-stat-grid">'
-    +'<div class="lpx-stat"><strong class="lpx-num">4</strong><span class="lpx-label">'+T('stats.views','种图库视图')+'</span></div>'
-    +'<div class="lpx-stat"><strong class="lpx-num">8</strong><span class="lpx-label">'+T('stats.plugins','款官方插件')+'</span></div>'
-    +'<div class="lpx-stat"><strong class="lpx-num">6</strong><span class="lpx-label">'+T('stats.builtin','项内置管理')+'</span></div>'
-    +'<div class="lpx-stat"><strong class="lpx-num">100%</strong><span class="lpx-label">'+T('stats.local','本地图库数据')+'</span></div>'
-    +'</div>'
-    +'<p class="lpx-note">'+T('stats.note','Windows 桌面端 · 用户媒体与图库数据保存在本地')+'</p>'
-    +'</section>'
-    +'<section class="lpx-section lpx-features lp-fade" aria-labelledby="lpx-features-title">'
-    +'<p class="lpx-kicker">'+T('feat.kicker','主要功能')+'</p>'
-    +'<h2 class="lpx-title" id="lpx-features-title">'+T('feat.title','为「无限暖暖」玩家准备的完整相册工作流。')+'</h2>'
-    +'<p class="lpx-lead">'+T('feat.lead','自动扫描游戏截图，再用浏览、分类与插件扩展完成后续管理。')+'</p>'
-    +'<div class="lpx-card-grid">'
-    +'<article class="lpx-card" data-dt="scan"><span class="lpx-ico">'+pgIcon('scan')+'</span><h3>'+T('feat.scan.t','智能扫描')+'</h3><p>'+T('feat.scan.d','自动定位游戏目录并增量扫描，区分游戏截图、启动器缓存与云相册来源。')+'</p></article>'
-    +'<article class="lpx-card" data-dt="views"><span class="lpx-ico">'+pgIcon('views')+'</span><h3>'+T('feat.views.t','多视图图库')+'</h3><p>'+T('feat.views.d','瀑布流、网格、列表、时间线 4 种视图自由切换。')+'</p></article>'
-    +'<article class="lpx-card" data-dt="edit"><span class="lpx-ico">'+pgIcon('edit')+'</span><h3>'+T('feat.edit.t','插件生态')+'</h3><p>'+T('feat.edit.d','插件市场按需安装，足迹地图、相机工坊、时光绘卷等持续扩展。')+'</p></article>'
-    +'<article class="lpx-card" data-dt="org"><span class="lpx-ico">'+pgIcon('organize')+'</span><h3>'+T('feat.org.t','智能整理')+'</h3><p>'+T('feat.org.d','树形分类与游戏档案，让图库保持清晰有序。')+'</p></article>'
-    +'<article class="lpx-card" data-dt="dup"><span class="lpx-ico">'+pgIcon('duplicate')+'</span><h3>'+T('feat.dup.t','插件平台')+'</h3><p>'+T('feat.dup.d','浏览、安装、更新与卸载插件，权限清单在安装前确认。')+'</p></article>'
-    +'<article class="lpx-card" data-dt="share"><span class="lpx-ico">'+pgIcon('share')+'</span><h3>'+T('feat.share.t','同步与回收站')+'</h3><p>'+T('feat.share.d','NikkiSync 插件按需同步；误删文件可在回收站恢复。')+'</p></article>'
-    +'</div>'
-    +'<a class="lpx-more" href="#/features">'+T('feat.more','查看全部功能')+' <span aria-hidden="true">→</span></a>'
-    +'</section>'
-    +'<section class="lpx-section lpx-advantages lp-fade" aria-labelledby="lpx-advantages-title">'
-    +'<p class="lpx-kicker">'+T('adv.kicker','产品优势')+'</p>'
-    +'<h2 class="lpx-title" id="lpx-advantages-title">'+T('adv.title','简单、克制，并把数据交还给你。')+'</h2>'
-    +'<div class="lpx-adv-grid">'
-    +'<article class="lpx-card" data-dt="privacy"><span class="lpx-ico">'+pgIcon('privacy')+'</span><h3>'+T('adv.privacy.t','本地优先')+'</h3><p>'+T('adv.privacy.d','照片与图库数据只保存在本机；设备同步需显式开启。')+'</p><a class="lpx-more" href="#/privacy">'+T('adv.privacy.link','隐私与本地数据')+' <span aria-hidden="true">→</span></a></article>'
-    +'<article class="lpx-card" data-dt="sync"><span class="lpx-ico">'+pgIcon('sync')+'</span><h3>'+T('adv.sync.t','同步由你决定')+'</h3><p>'+T('adv.sync.d','NikkiSync 插件可选安装，默认关闭，需要你显式开启。')+'</p></article>'
-    +'<article class="lpx-card" data-dt="player"><span class="lpx-ico">'+pgIcon('spark')+'</span><h3>'+T('adv.player.t','为玩家而设')+'</h3><p>'+T('adv.player.d','日间 / 夜间双主题，以及面向「无限暖暖」玩家的整理与记录能力。')+'</p></article>'
-    +'</div>'
-    +'</section>'
-    +'<div class="lp-about"><div class="lp-about-slot" data-about-slot></div></div>'
-    +lpFooterView(true)
-    +'</div>';
+    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>';
+  return menu?rows.replaceAll('class="lp-dl-item"','class="lp-dl-item" role="menuitem"'):rows;
 }
+function tourActions(){
+  const name=T('hero.dlAria','资源下载选项');
+  return '<div class="lp-cta-row tour-actions" id="lp-actions"><div class="lp-dl-wrap" id="lp-dl-wrap">'
+    +'<a class="tour-primary" data-atom href="'+tourSite.downloadUrl+'" target="_blank" rel="noopener noreferrer">'+tourIcon('download')+T('hero.dlBtn','下载喵星图')+'</a>'
+    +'<button type="button" class="lp-dl-btn" id="lp-dl-btn" aria-label="'+tourAttr(name)+'" aria-haspopup="true" aria-expanded="false" aria-controls="lp-dl-menu">'+tourIcon('down')+'</button>'
+    +'<div class="lp-dl-menu" id="lp-dl-menu" role="menu" aria-label="'+tourAttr(name)+'" hidden>'+tourDownloadChoices(true)+'</div></div>'
+    +'<a class="tour-secondary" href="#/identity">'+T('hero.cta','选择身份进入')+tourIcon('next')+'</a></div>';
+}
+function lpView(){
+  return '<main class="lp-root tour-root tour-home'+lpThemeCls()+'"><section class="tour-hero" data-enter><div class="container tour-wrap">'
+    +'<div class="tour-intro"><div class="tour-brand"><img src="'+tourArt.mark+'" alt="" width="40" height="40"><bdi>Meow Star Map</bdi></div>'
+    +'<h1><span class="lp-title text-gradient">'+T('hero.eyebrow','喵星图')+'</span><span>'+T('tour.head','《无限暖暖》的本地相册')+'</span></h1>'
+    +'<p>'+T('hero.slogan','自动找到游戏照片和录屏。按套装、账号或星级挑片，点开原图就能看拍摄参数。')+'</p>'
+    +tourActions()+'<div class="tour-system"><bdi>v'+tourSite.version+'</bdi><span>Windows 10 (1803+) / 11 · x64</span></div>'
+    +'<a href="anniversary.html" class="tour-party">'+tourIcon('gift')+T('hero.anniv','进入两周年庆')+tourIcon('next')+'</a></div>'
+    +'<div class="tour-show">'+tourShot('gallery',T('tour.screenGallery','喵星图客户端的瀑布流画廊'),true)+'</div>'
+    +'</div><a class="tour-jump" href="#/@gallery">'+T('tour.try','试试四种图库视图')+tourIcon('down')+'</a></section>'
+    +galleryView(false)+decoderView(false)+pluginView(false)+privacyView()
+    +'<section class="lp-about" aria-labelledby="about-title"><div class="container tour-wrap tour-about-panel">'
+    +'<h2 id="about-title"><img src="'+tourArt.mark+'" width="60" height="60" loading="lazy" decoding="async" alt=""><span>'+T('about.title','关于')+'<bdi>Meow Star Map</bdi></span></h2>'
+    +'<div class="lp-about-slot" data-about-slot></div>'
+    +tourLink(tourSite.downloadUrl,T('hero.dlBtn','下载喵星图')+' · AtomGit',true)+'</div></section>'+lpFooterView(true)+'</main>';
+}
+function pgFeaturesView(){
+  const links=[['import',T('tour.scan','扫描')],['gallery',T('tour.album','画廊')],['manage',T('tour.sort','整理')],['decoder',T('tour.params','照片参数')],['plugins',T('tour.plugins','插件')],['look',T('tour.appearance','外观')],['setup',T('tour.setup','安装与更新')],['versions',T('tour.versions','版本进展')]];
+  return '<main class="lp-root tour-root tour-full'+lpThemeCls()+'">'
+    +'<header class="container tour-wrap tour-index"><a class="pg-back" href="#/">'+T('pg.back','← 返回首页')+'</a><h1>'+T('pg.features.title','喵星图 3.0 功能总览')+'</h1>'
+    +'<p>'+T('pg.features.lead','用示例照片体验整理、解码和插件效果。操作仅在本页演示，不会访问你的文件。')+'</p>'
+    +'<nav aria-label="'+tourAttr(T('pg.features.kicker','功能总览'))+'">'+links.map(([id,label])=>'<a href="#/features@'+id+'">'+label+'</a>').join('')+'</nav></header>'
+    +tourChapter('import',tourStatus('stable'),T('tour.importT','把散落的照片放进同一个图库'),T('tour.importD','选择照片来源，看看首次扫描和旧版迁移分别会做什么。'),tourWidget('folder',true))
+    +galleryView(true)
+    +tourChapter('manage',tourStatus('stable'),T('tour.fileT','分类、导出和找回照片'),T('tour.fileD','按用途整理照片，或对比主动删除和移除导入源的区别。'),tourWidget('file',true),tourLink('#/privacy',T('foot.privacy','隐私与本地数据')))
+    +decoderView(true)+pluginView(true)+lookView()+tourSetup()+tourVersions()+lpFooterView()+'</main>';
+}
+
+/* 在当前路由里转移焦点，保留原有的哈希地址和历史。 */
+document.getElementById('skip-nav').addEventListener('click',function(event){
+  event.preventDefault();
+  const content=document.querySelector('#app main')||document.getElementById('app');
+  content.tabIndex=-1;
+  content.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
+});
+
+/* 小屏复用原有导航链接，切换路由或离开菜单时收起。 */
+(function(){
+  const trigger=document.getElementById('lp-nav-toggle'),pages=document.getElementById('lp-nav-pages');
+  const expanded=()=>trigger.getAttribute('aria-expanded')==='true';
+  function close(){trigger.setAttribute('aria-expanded','false')}
+  trigger.addEventListener('click',()=>trigger.setAttribute('aria-expanded',String(!expanded())));
+  document.addEventListener('click',e=>{if(expanded()&&!trigger.contains(e.target))close()});
+  document.addEventListener('focusin',e=>{if(expanded()&&!pages.contains(e.target)&&e.target!==trigger)close()});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&expanded()){close();trigger.focus()}
+    if(e.key==='ArrowDown'&&e.target===trigger){
+      e.preventDefault();trigger.setAttribute('aria-expanded','true');pages.querySelector('a').focus();
+    }
+  });
+  window.addEventListener('hashchange',close);
+  const nav=trigger.closest('nav');
+  function fit(){
+    const compact=window.innerWidth<(document.documentElement.dataset.lang==='zh'?960:1280);
+    nav.toggleAttribute('data-compact',compact);
+    if(!compact)close();
+  }
+  fit();
+  document.addEventListener('i18n:change',fit);
+  window.addEventListener('resize',fit);
+})();
+/* R73-TOUR:END */
+
 function pgShell(kicker,title,lead,content,nextTitle,nextText,actions,backHref,backText){
   return '<div class="lp-root'+lpThemeCls()+'">'
     +'<div class="pg">'
@@ -1218,49 +1644,6 @@ function pgShell(kicker,title,lead,content,nextTitle,nextText,actions,backHref,b
     +lpFooterView()
     +'</div>';
 }
-function pgFeaturesView(){
-  var content='<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.features.s1.t','一个应用，管好整个相册。')+'</h2><p class="pg-tip">'+T('pg.features.s1.d','从扫描到整理，喵星图为「无限暖暖」玩家提供本地相册工作流；更多能力由插件逐步扩展。')+'</p>'
-    +'<div class="pg-grid">'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('views')+'</span><h3>'+T('pg.features.c1.t','浏览图库')+'</h3><p>'+T('pg.features.c1.d','四种视图，支持搜索与分类')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('edit')+'</span><h3>'+T('pg.features.c2.t','插件生态')+'</h3><p>'+T('pg.features.c2.d','内置离线解码器；足迹地图、相机工坊、时光绘卷等按需安装')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('share')+'</span><h3>'+T('pg.features.c3.t','本地优先')+'</h3><p>'+T('pg.features.c3.d','图库数据保存在本地，同步由插件按需开启')+'</p></article>'
-    +'</div></section>'
-    +'<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.features.s2.t','四种方式，浏览同一套图库。')+'</h2><p class="pg-tip">'+T('pg.features.s2.d','从快速浏览到按时间回顾，按当下想做的事情选择视图。')+'</p>'
-    +'<div class="pg-grid two">'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('views')+'</span><h3>'+T('pg.features.v1.t','网格')+'</h3><p>'+T('pg.features.v1.d','适合快速扫过大量截图与录屏。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('views')+'</span><h3>'+T('pg.features.v2.t','列表')+'</h3><p>'+T('pg.features.v2.d','适合查看文件信息与批量处理。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('views')+'</span><h3>'+T('pg.features.v3.t','瀑布流')+'</h3><p>'+T('pg.features.v3.d','适合浏览不同比例的照片。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('chart')+'</span><h3>'+T('pg.features.v4.t','时间线')+'</h3><p>'+T('pg.features.v4.d','按时间回顾每一次游戏记录。')+'</p></article>'
-    +'</div></section>'
-    +'<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.features.s3.t','编辑与视频，规划中的插件能力。')+'</h2><p class="pg-tip">'+T('pg.features.s3.d','图片编辑、调色与视频处理尚未随 3.0 发布，后续以插件形式提供。')+'</p>'
-    +'<div class="pg-grid two">'
-    +'<article class="pg-card"><h3>'+T('pg.features.e1.t','图片编辑 · 规划中')+'</h3><p>'+T('pg.features.e1.d','基础调整、HSL 调色与曲线，后续以插件提供。')+'</p></article>'
-    +'<article class="pg-card"><h3>'+T('pg.features.e2.t','视频处理 · 规划中')+'</h3><p>'+T('pg.features.e2.d','视频浏览已内置；视频调速等处理能力后续以插件提供。')+'</p></article>'
-    +'</div></section>'
-    +'<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.features.s4.t','整理有序，查重交给插件。')+'</h2>'
-    +'<div class="pg-grid two">'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('organize')+'</span><h3>'+T('pg.features.o1.t','智能整理')+'</h3><p>'+T('pg.features.o1.d','系统分类、树形自定义分类与游戏档案，帮助你按自己的方式归档。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('duplicate')+'</span><h3>'+T('pg.features.o2.t','相册查重 · 插件已上架')+'</h3><p>'+T('pg.features.o2.d','相册查重插件已上架：单图全库查找，比较文件、完整像素、相似图片和视频，筛选空文件与大文件；离线检测，仅移入图库回收站。')+'</p></article>'
-    +'</div></section>'
-    +'<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.features.s5.t','分享、备份与同步，交给插件。')+'</h2>'
-    +'<div class="pg-grid">'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('share')+'</span><h3>'+T('pg.features.sh1.t','跨网分享 · 插件已上架')+'</h3><p>'+T('pg.features.sh1.d','跨网分享插件已上架：设备互传、跨网络分享，图片与视频不经过服务器；局域网分享与传输仍规划为插件。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('file')+'</span><h3>'+T('pg.features.sh2.t','备份 · 规划中')+'</h3><p>'+T('pg.features.sh2.d','自动与手动备份，将在后续插件中提供。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('sync')+'</span><h3>'+T('pg.features.sh3.t','设备同步')+'</h3><p>'+T('pg.features.sh3.d','NikkiSync 插件可选安装，默认关闭，需要你显式开启。')+'</p><a class="pg-link" href="#/privacy">'+T('pg.features.link','了解数据边界')+' <span aria-hidden="true">→</span></a></article>'
-    +'</div></section>'
-    +'<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.features.s6.t','还有这些。')+'</h2>'
-    +'<div class="pg-grid two">'
-    +'<article class="pg-card"><h3>'+T('pg.features.m1.t','中文界面')+'</h3><p>'+T('pg.features.m1.d','当前版本仅提供中文界面。')+'</p></article>'
-    +'<article class="pg-card"><h3>'+T('pg.features.m2.t','日间 / 夜间双主题')+'</h3><p>'+T('pg.features.m2.d','两套主题覆盖全部内置页面并支持跟随系统；另有三档玻璃材质与四档全局交互动效。')+'</p></article>'
-    +'</div></section>';
-  return pgShell(T('pg.features.kicker','功能总览'),T('pg.features.title','喵星图 · 无限暖暖本地相册'),T('pg.features.lead','专为「无限暖暖」玩家打造的本地桌面相册管理器，自动扫描游戏截图与录屏，照片与图库数据只保存在本机。'),content,T('pg.features.nextT','接下来看看共鸣录'),T('pg.features.nextD','抽卡记录、衣橱数据与个人统计保存在本地。'),'<a class="lpx-btn primary" href="#/resonance">'+T('pg.features.cta1','看看共鸣录')+'</a><a class="lpx-btn secondary" href="#/">'+T('pg.backHome','返回首页')+'</a>');
-}
 function pgResonanceView(){
   var content='<section class="pg-sec lp-fade">'
     +'<h2>'+T('pg.res.s1.t','抽卡记录与衣橱，规划中的插件。')+'</h2><p class="pg-tip">'+T('pg.res.s1.d','围绕游戏内的收集与记录，计划以插件形式提供本地管理。')+'</p>'
@@ -1276,9 +1659,9 @@ function pgResonanceView(){
     +'<article class="pg-card"><span class="pg-ico">'+pgIcon('privacy')+'</span><h3>'+T('pg.res.c5.t','数据与图片边界')+'</h3><p>'+T('pg.res.c5.d','插件上线后，抽卡与衣橱数据仍保存在本地。')+'</p></article>'
     +'</div></section>'
     +'<section class="pg-sec lp-fade">'
-    +'<p class="pg-kicker">'+T('pg.res.kicker2','当前状态')+'</p><h2>'+T('pg.res.s3.t','共鸣录尚未随 3.0 发布。')+'</h2><p class="pg-tip">'+T('pg.res.s3.d','该能力仍在规划中，上线后会通过插件市场提供。现阶段可先使用图库、分类与插件市场。')+'</p><a class="pg-link" href="#/features">查看现有功能 <span aria-hidden="true">→</span></a>'
+    +'<p class="pg-kicker">'+T('pg.res.kicker2','当前状态')+'</p><h2>'+T('pg.res.s3.t','共鸣录尚未随 3.0 发布。')+'</h2><p class="pg-tip">'+T('pg.res.s3.d','该能力仍在规划中，上线后会通过插件市场提供。现阶段可先使用图库、分类与插件市场。')+'</p><a class="pg-link" href="#/features">'+T('tour.all','查看全部功能')+' <span aria-hidden="true">→</span></a>'
     +'</section>';
-  return pgShell(T('pg.res.kicker','共鸣录'),T('pg.res.title','抽卡与衣橱，规划中的本地图鉴。'),T('pg.res.lead','记录抽卡历程、整理衣橱、查看个人统计——这些能力计划以插件形式提供，当前版本尚未上线。'),content,T('pg.res.nextT','先开始整理图库？'),T('pg.res.nextD','下载喵星图后，可先使用图库与插件市场；共鸣录上线后会另行公告。'),'<a class="lpx-btn primary" href="#/download">'+T('pg.res.cta1','前往下载')+'</a><a class="lpx-btn secondary" href="#/features">'+T('pg.res.cta2','返回功能总览')+'</a>');
+  return pgShell(T('pg.res.kicker','共鸣录'),T('pg.res.title','抽卡与衣橱，规划中的本地图鉴。'),T('pg.res.lead','抽卡记录、衣橱收集和个人统计仍在规划中，3.0.0 正式版尚未提供。'),content,T('pg.res.nextT','先开始整理图库？'),T('pg.res.nextD','下载喵星图后，可先使用图库与插件市场；共鸣录上线后会另行公告。'),'<a class="lpx-btn primary" href="#/download">'+T('pg.res.cta1','前往下载')+'</a><a class="lpx-btn secondary" href="#/features">'+T('pg.res.cta2','返回功能总览')+'</a>');
 }
 function pgPrivacyView(){
   var content='<section class="pg-sec lp-fade">'
@@ -1286,63 +1669,50 @@ function pgPrivacyView(){
     +'<div class="pg-grid">'
     +'<article class="pg-card"><span class="pg-ico">'+pgIcon('privacy')+'</span><h3>'+T('pg.prv.c1.t','图库数据')+'</h3><p>'+T('pg.prv.c1.d','图库索引与缩略图缓存保存在本地；媒体原文件仍在你的目录中。')+'</p></article>'
     +'<article class="pg-card"><span class="pg-ico">'+pgIcon('file')+'</span><h3>'+T('pg.prv.c2.t','插件联网')+'</h3><p>'+T('pg.prv.c2.d','插件联网经主进程白名单转发，安装时确认域名授权；密钥由宿主托管。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('sync')+'</span><h3>'+T('pg.prv.c3.t','设备同步')+'</h3><p>'+T('pg.prv.c3.d','NikkiSync 插件默认关闭，需要你安装并显式开启后才会工作。')+'</p></article>'
+    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('sync')+'</span><h3>'+T('pg.prv.c3.t','设备同步')+'</h3><p>'+T('pg.prv.c3.d','大喵相机助手可在局域网连接 NikkiSync。仓库还提供需自行构建的只读参考插件。同步前请选择账号与设备。')+'</p></article>'
     +'</div></section>'
     +'<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.prv.s2.t','你可以怎样理解它？')+'</h2>'
+    +'<h2>'+T('pg.prv.s2.t','共享与诊断')+'</h2>'
     +'<div class="pg-grid two">'
-    +'<article class="pg-card"><h3>'+T('pg.prv.c4.t','没有云端相册')+'</h3><p>'+T('pg.prv.c4.d','用户媒体与图库数据保存在本地；同步由插件在局域网内完成。')+'</p></article>'
-    +'<article class="pg-card"><h3>'+T('pg.prv.c5.t','上报可通过环境变量关闭')+'</h3><p>'+T('pg.prv.c5.d','客户端按随机设备标识做日活计数，安装器上报安装 / 卸载诊断；设置环境变量 MSM_TELEMETRY_DISABLED=1 可关闭全部上报。')+'</p></article>'
+    +'<article class="pg-card"><h3>'+T('pg.prv.c4.t','没有云端相册')+'</h3><p>'+T('pg.prv.c4.d','分享和同步由你发起。使用跨网分享或暖立方前，请核对所选内容、接收设备与服务授权。')+'</p></article>'
+    +'<article class="pg-card"><h3>'+T('pg.prv.c5.t','上报可通过环境变量关闭')+'</h3><p>'+T('pg.prv.c5.d','客户端统计日活。安装器上报安装与卸载，失败时附带可能含用户名的路径、错误摘要和日志末行。启动前设置 MSM_TELEMETRY_DISABLED=1 可关闭上报。')+'</p></article>'
     +'</div></section>';
-  return pgShell(T('pg.prv.kicker','隐私与本地数据'),T('pg.prv.title','你的数据，从本地开始。'),T('pg.prv.lead','喵星图是 Windows 桌面端本地相册管理器：照片与图库数据只保存在本机，设备同步需显式开启。'),content,T('pg.prv.nextT','确认无误后，就可以下载。'),T('pg.prv.nextD','当前版本：3.0.0。支持 Windows 10 (1803+) / Windows 11 x64。'),'<a class="lpx-btn primary" href="#/download">'+T('pg.prv.cta1','放心下载')+'</a><a class="lpx-btn secondary" href="#/features">'+T('pg.prv.cta2','查看功能')+'</a>');
+  return pgShell(T('pg.prv.kicker','隐私与本地数据'),T('pg.prv.title','你的数据，从本地开始。'),T('pg.prv.lead','游戏照片和图库索引默认保存在电脑上。使用插件分享或同步时，由你选择共享范围。'),content,T('pg.prv.nextT','确认无误后，就可以下载。'),T('pg.prv.nextD','当前版本：3.0.0。支持 Windows 10 (1803+) / Windows 11 x64。'),'<a class="lpx-btn primary" href="#/download">'+T('pg.prv.cta1','放心下载')+'</a><a class="lpx-btn secondary" href="#/features">'+T('pg.prv.cta2','查看功能')+'</a>');
 }
 function pgDownloadView(){
   var content='<section class="pg-sec lp-fade">'
-    +'<div class="pg-grid two">'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('download')+'</span><h3>GitHub Releases</h3><p>'+T('pg.dl.gh.d','前往 Releases 页面获取 Windows 安装包。')+'</p><a class="pg-link" href="https://github.com/QianQianLuLu1/MeowStarMap/releases" target="_blank" rel="noopener noreferrer">'+T('pg.dl.gh.link','打开 Releases')+' <span aria-hidden="true">→</span></a></article>'
-    +'<article class="pg-card"><h3>'+T('hero.dlBtn','资源下载')+'</h3>'
-    +'<a class="lp-dl-item" href="https://meow.qianqianlulu.cn/MeowStarMap-Installer-3.0.0.exe"><span class="lp-tile ic-local" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7v25"/><path d="M15 23l9 9 9-9"/><path d="M10 40h28"/></svg></span>'
-    +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.local','本地下载')+'</span><span class="lp-dl-desc">'+T('dl.localDesc','官方直链 · 最新安装包')+'</span></span>'
-    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'<a class="lp-dl-item" href="https://pan.xunlei.com/s/VP2_gIxhgIoPqXsgDEY8ipQJA1?pwd=4jae#" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-xl" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27.23 28.86c1.975 4.68 3.568 7.483 5.829 12.754c-3.485-4.045-7.909-7.71-11.865-9.59c-6.919-3.286-9.034-6.955-7.973-12.406c.874-4.493-4.014-7.132-7.72-8.782l6.98 2.197c3.186-1.652 6.249.742 7.987 3.717c6.248-5.128 12.675-8.52 19.859-10.364c-1.87 2.706-3.133 4.646-4.79 7.837l1.276-.283c-1.682 2.453-3.592 4.583-5.044 7.602c3.744.678 8.069 2.087 10.731 3.94c-5.338.804-10.627 1.673-15.27 3.377"/></svg></span>'
-    +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.xl','迅雷网盘')+'</span><span class="lp-dl-desc">'+T('dl.xlCode','提取码 4jae')+'</span></span>'
-    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'<a class="lp-dl-item" href="https://pan.baidu.com/s/1gdhFbi0zkKakJmWE96IXwQ?pwd=y7t9" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-bd" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.81" cy="29.904" r="9.307"/><circle cx="26.441" cy="17.321" r="8.532"/><path d="m21.14 35.639l11.161-12.117c3.288-3.568 12.447-1.495 12.447 5.863c0 9.826-8.692 13.045-15.019 4.747m-4.597-20.767c-2.054 1.236-3.8 2.713-2.62 6.675"/></svg></span>'
-    +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.bd','百度网盘')+'</span><span class="lp-dl-desc">'+T('dl.bdCode','提取码 y7t9')+'</span></span>'
-    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'<a class="lp-dl-item" href="https://yun.139.com/shareweb/#/w/i/2xTrLAojYVTme/*z9yB02Re7uUB:/" target="_blank" rel="noopener noreferrer"><span class="lp-tile ic-yd" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5S18 3 24 3s16 11 21 17"/><path d="M12 21s10-11 15-11s18 15 18 15"/><path d="M4 18s10 12 13 12s11-12 14-12s13 12 13 12"/><path d="M36 27S26 38 21 38S3 23 3 23"/><path d="M42 32.5S30 45 24 45S8 34 3 28"/></svg></span>'
-    +'<span class="lp-dl-meta"><span class="lp-dl-name">'+T('dl.yd','移动云盘')+'</span><span class="lp-dl-desc">'+T('dl.ydDesc','免提取码 · 直链访问')+'</span></span>'
-    +'<span class="lp-dl-go" aria-hidden="true">→</span></a>'
-    +'</article>'
+    +'<div class="pg-grid two"><article class="pg-card"><h3>AtomGit · '+tourSite.version+'</h3><p>'+T('tour.installD2','从 AtomGit 发布附件中选择 Windows 安装程序。安装后打开画廊，按提示扫描游戏目录。客户端目前使用中文。')+'</p>'
+    +'<p><bdi>MeowStarMap-Installer-'+tourSite.version+'.exe</bdi></p>'+tourLink(tourSite.downloadUrl,T('hero.dlBtn','下载喵星图'),true)+'</article>'
+    +'<article class="pg-card"><h3>'+T('dl.mirrors','网盘备用下载')+'</h3>'+tourDownloadChoices(false)+'</article>'
     +'</div></section>'
     +'<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.dl.s2.t','其他获取指引。')+'</h2>'
+    +'<h2>'+T('pg.dl.s2.t','安装与使用指引')+'</h2>'
     +'<div class="pg-grid">'
     +'<article class="pg-card"><h3>'+T('pg.dl.o1.t','抖音 / B站')+'</h3><p>'+T('pg.dl.o1.d','搜索「纤璐不会玩摄影」，获取下载指引与相关介绍。')+'</p></article>'
     +'<article class="pg-card"><h3>'+T('pg.dl.o2.t','插件市场')+'</h3><p>'+T('pg.dl.o2.d','浏览插件市场，按需安装足迹地图、相机工坊、时光绘卷、相册查重与跨网分享等能力。')+'</p><a class="pg-link" href="https://plugin.qianqianlulu.cn" target="_blank" rel="noopener noreferrer">'+T('pg.dl.o2.link','访问插件市场')+' <span aria-hidden="true">→</span></a></article>'
     +'<article class="pg-card"><span class="pg-ico">'+pgIcon('spark')+'</span><h3>'+T('pg.dl.o3.t','开始使用')+'</h3><p>'+T('pg.dl.o3.d','3.0.0 · Windows 10 (1803+) / Windows 11 · x64')+'</p><a class="pg-link" href="#/download/start">'+T('pg.dl.o3.link','查看开始使用')+' <span aria-hidden="true">→</span></a></article>'
     +'</div></section>';
-  return pgShell(T('pg.dl.kicker','下载与支持'),T('pg.dl.title','下载喵星图。'),T('pg.dl.lead','获取 Windows 桌面端安装包，并确认系统要求与数据边界。'),content,T('pg.dl.nextT','安装完成后，选择身份进入。'),T('pg.dl.nextD','用户可直接开始整理图库，开发者可进入开发者工作台。'),'<a class="lpx-btn primary" href="#/identity">'+T('pg.dl.cta1','进入应用')+'</a><a class="lpx-btn secondary" href="#/">'+T('pg.backHome','返回首页')+'</a>');
+  return pgShell(T('pg.dl.kicker','下载与支持'),T('pg.dl.title','下载喵星图。'),T('pg.dl.lead','获取 Windows 桌面端安装包，并确认系统要求与数据边界。'),content,T('pg.dl.nextT','第一次打开喵星图'),T('pg.dl.nextD','进入画廊，扫描游戏相册。需要时可以手动添加目录。'),'<a class="lpx-btn primary" href="#/download/start">'+T('foot.start','开始使用')+'</a><a class="lpx-btn secondary" href="#/">'+T('pg.backHome','返回首页')+'</a>');
 }
 /* R42-VIEW:BEGIN 三级页「开始使用」：承载自一级首页 .lpx-cta 大卡迁移过来的版本、系统要求与常见问题。
    文案逐字取自站内既有句子（见 R42 CSS 层头注的迁移对照表），故不触发 R36 中文字体子集重做。回滚 = 删除本注释对之间的函数。 */
 function pgGettingStartedView(){
   var content='<section class="pg-sec lp-fade">'
-    +'<h2>'+T('pg.st.s1.t','三步开始。')+'</h2><p class="pg-tip">'+T('pg.st.s1.d','下载、安装、进入应用，三步完成开始使用。')+'</p>'
+    +'<h2>'+T('pg.st.s1.t','三步开始。')+'</h2><p class="pg-tip">'+T('pg.st.s1.d','获取 Windows 安装包，运行向导，然后扫描游戏目录。')+'</p>'
     +'<div class="pg-grid">'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('download')+'</span><h3>'+T('pg.st.c1.t','下载')+'</h3><p>'+T('pg.st.c1.d','前往下载与支持页，获取 Windows 安装包。')+'</p><a class="pg-link" href="#/download">'+T('pg.res.cta1','前往下载')+' <span aria-hidden="true">→</span></a></article>'
+    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('download')+'</span><h3>'+T('pg.st.c1.t','下载')+'</h3><p>'+T('pg.st.c1.d','从 AtomGit 发布页下载 Windows 安装包，或使用官网的网盘备用入口。')+'</p><a class="pg-link" href="#/download">'+T('pg.res.cta1','前往下载')+' <span aria-hidden="true">→</span></a></article>'
     +'<article class="pg-card"><span class="pg-ico">'+pgIcon('spark')+'</span><h3>'+T('pg.st.c2.t','安装')+'</h3><p>'+T('pg.st.c2.d','Windows 10 (1803+) / Windows 11，x64 架构。')+'</p></article>'
-    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('views')+'</span><h3>'+T('pg.st.c3.t','进入应用')+'</h3><p>'+T('pg.st.c3.d','用户可先整理图库、安装插件，开发者可进入开发者工作台。')+'</p><a class="pg-link" href="#/identity">'+T('hero.cta','选择身份进入')+' <span aria-hidden="true">→</span></a></article>'
+    +'<article class="pg-card"><span class="pg-ico">'+pgIcon('views')+'</span><h3>'+T('pg.st.c3.t','进入应用')+'</h3><p>'+T('pg.st.c3.d','启动后进入画廊。扫描推荐目录，或在「设置 → 导入」添加文件夹。原图留在原处。')+'</p><a class="pg-link" href="#/identity">'+T('hero.cta','选择身份进入')+' <span aria-hidden="true">→</span></a></article>'
     +'</div></section>'
     +'<section class="pg-sec lp-fade" id="faq">'
     +'<h2>'+T('pg.st.s2.t','常见问题。')+'</h2>'
     +'<div class="pg-grid">'
     +'<article class="pg-card"><h3>'+T('pg.st.q1.t','数据存在哪里？')+'</h3><p>'+T('pg.st.q1.d','用户媒体与图库数据保存在本地；设备同步由插件按需开启。')+'</p></article>'
     +'<article class="pg-card"><h3>'+T('pg.st.q2.t','支持 macOS 或手机？')+'</h3><p>'+T('pg.st.q2.d','当前仅提供 Windows 桌面端 x64。')+'</p></article>'
-    +'<article class="pg-card"><h3>'+T('pg.st.q3.t','设备同步怎么用？')+'</h3><p>'+T('pg.st.q3.d','NikkiSync 以插件形式提供，默认关闭，需安装并显式开启。')+'</p></article>'
+    +'<article class="pg-card"><h3>'+T('pg.st.q3.t','设备同步怎么用？')+'</h3><p>'+T('pg.st.q3.d','选装大喵相机助手，在局域网中连接 NikkiSync。跨网络互传可选用跨网分享。')+'</p></article>'
     +'</div>'
     +'<p class="pg-tip"><a class="pg-link" href="#/faq">'+T('pg.st.faqMore','查看全部常见问题')+' <span aria-hidden="true">→</span></a></p></section>';
-  return pgShell(T('pg.st.kicker','开始使用'),T('pg.st.title','开始使用喵星图'),T('pg.st.lead','3.0.0 · Windows 10 (1803+) / Windows 11 · x64'),content,T('pg.dl.nextT','安装完成后，选择身份进入。'),T('pg.dl.nextD','用户可直接开始整理图库，开发者可进入开发者工作台。'),'<a class="lpx-btn primary" href="#/download">'+T('pg.res.cta1','前往下载')+'</a><a class="lpx-btn secondary" href="#/identity">'+T('pg.dl.cta1','进入应用')+'</a>','#/download',T('pg.dl.back','← 返回下载与支持'));
+  return pgShell(T('pg.st.kicker','开始使用'),T('pg.st.title','开始使用喵星图'),T('pg.st.lead','3.0.0 · Windows 10 (1803+) / Windows 11 · x64'),content,T('pg.dl.nextT','第一次打开喵星图'),T('pg.dl.nextD','进入画廊，扫描游戏相册。需要时可以手动添加目录。'),'<a class="lpx-btn primary" href="#/download">'+T('pg.res.cta1','前往下载')+'</a><a class="lpx-btn secondary" href="#/identity">'+T('pg.dl.cta1','进入应用')+'</a>','#/download',T('pg.dl.back','← 返回下载与支持'));
 }
 /* R71-FAQ:BEGIN 常见问题视图（#/faq）：渲染 #faq-data 数据块（由 content/faq.json 注入）。
    全中文长尾问答，六语界面共用同一份问答内容；回滚 = 删除本注释对之间的函数。 */
@@ -1359,12 +1729,22 @@ function pgFaqView(){
   if(!d){
     return pgShell(T('foot.faq','常见问题'),T('foot.faq','常见问题'),T('pg.st.q1.d','用户媒体与图库数据保存在本地；设备同步由插件按需开启。'),
       '<section class="pg-sec lp-fade"><p class="pg-tip">'+T('pg.st.q1.d','用户媒体与图库数据保存在本地；设备同步由插件按需开启。')+'</p></section>',
-      T('pg.dl.nextT','安装完成后，选择身份进入。'),T('pg.dl.nextD','用户可直接开始整理图库，开发者可进入开发者工作台。'),
+      T('pg.dl.nextT','第一次打开喵星图'),T('pg.dl.nextD','进入画廊，扫描游戏相册。需要时可以手动添加目录。'),
       '<a class="lpx-btn primary" href="#/download">'+T('pg.res.cta1','前往下载')+'</a>','#/',T('pg.back','← 返回首页'));
   }
   var page=d.page||{};
+  const related={
+    basics:['#/features@versions',T('tour.versions','版本进展'),'timeline'],
+    import:['#/features@import',T('tour.scan','扫描'),'folder'],
+    gallery:['#/features@gallery',T('tour.album','画廊'),'waterfall'],
+    decoder:['#/features@decoder',T('tour.params','照片参数'),'camera'],
+    plugins:['#/features@plugins',T('tour.plugins','插件'),'box'],
+    resonance:['#/resonance',T('nav.resonance','共鸣录'),'star'],
+    data:['#/@local',T('nav.privacy','隐私'),'privacy'],
+    troubleshooting:['#/features@setup',T('tour.setup','安装与更新'),'settings']
+  };
   var toc=d.groups.map(function(g){
-    return '<a href="#/faq@faq-g-'+esc(g.id)+'">'+esc(g.name)+'</a>';
+    return '<a href="#/faq@faq-g-'+esc(g.id)+'">'+tourIcon(related[g.id]?.[2]||'list')+esc(g.name)+'<bdi>'+g.items.length+'</bdi></a>';
   }).join('');
   var groups=d.groups.map(function(g){
     var items=(g.items||[]).map(function(it){
@@ -1373,9 +1753,13 @@ function pgFaqView(){
             return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a>';
           }).join('')+'</p>'
         :'';
-      return '<article class="pg-faq-item" id="faq-q-'+esc(it.id)+'"><h3>'+esc(it.q)+'</h3><p>'+esc(it.a)+'</p>'+src+'</article>';
+      const opened=!location.hash.includes('@')&&it===d.groups[0].items[0];
+      return '<details class="pg-faq-item" id="faq-q-'+esc(it.id)+'"'+(opened?' open':'')+'><summary><h3>'+esc(it.q)+'</h3>'+tourIcon('down')+'</summary><p>'+esc(it.a)+'</p>'+src+'</details>';
     }).join('');
-    return '<section class="pg-sec lp-fade pg-faq-group" id="faq-g-'+esc(g.id)+'"><h2>'+esc(g.name)+'</h2><p class="pg-tip">'+esc(g.desc)+'</p><div class="pg-faq-list">'+items+'</div></section>';
+    const link=related[g.id];
+    return '<section class="pg-sec lp-fade pg-faq-group" id="faq-g-'+esc(g.id)+'" lang="zh-CN" dir="ltr">'
+      +'<header><h2>'+esc(g.name)+'</h2>'+(link?tourLink(link[0],link[1]):'')+'</header>'
+      +'<p class="pg-tip">'+esc(g.desc)+'</p><div class="pg-faq-list">'+items+'</div></section>';
   }).join('');
   var content='<section class="pg-sec lp-fade">'
     +'<p class="pg-tip pg-faq-note">'+esc(page.note||'')+'</p>'
@@ -1416,6 +1800,8 @@ function lpEnhance(){
 }
 function render(){
   var h=location.hash||'#/'; h=h.slice(1);
+  const openShot=document.querySelector('dialog.tour-dialog[open]');
+  if(openShot)openShot.close();
   var anchor=null, qi=h.indexOf('@');
   if(qi>=0){anchor=h.slice(qi+1); try{anchor=decodeURIComponent(anchor);}catch(e){} h=h.slice(0,qi);}
   /* 教程暂时下架：旧链接统一回到首页，不再解析 #tut-data */
@@ -1436,6 +1822,9 @@ function render(){
     else if(mo&&modById[mo[1]]){view='module';mid=mo[1];}
   }
   document.body.dataset.view=view;
+  if(view==='landing')app.removeAttribute('dir');
+  if(view==='landing'&&(!landingPage||landingPage==='features'))app.removeAttribute('role');
+  else app.setAttribute('role','main');
   if(window.__mmdCleanup)try{window.__mmdCleanup();}catch(e){}
   document.body.classList.remove('sb-open');
   /* R46：落地页/身份门的侧栏恒为 display:none，不为它解析数据 */
@@ -1561,7 +1950,11 @@ function render(){
 
   if(anchor){
     var el=document.getElementById(anchor);
-    if(el){el.scrollIntoView({block:'center'}); el.classList.add('flash');}
+    if(el){
+      if(el.classList.contains('pg-faq-item'))el.open=true;
+      if(el.matches('.tour-chapter,.pg-faq-group,.pg-faq-item'))tourJump(el);
+      else {el.scrollIntoView({block:'center'});el.classList.add('flash');}
+    }
   } else {
     window.scrollTo(0,0);
   }
@@ -1574,7 +1967,7 @@ window.addEventListener('hashchange',render);
   var b=document.getElementById('lp-about-link');
   if(!b)return;
   function scrollAbout(){
-    var s=document.querySelector('.about-sec');
+    var s=document.querySelector('.tour-about-panel');
     if(!s)return false;
     try{s.scrollIntoView({behavior:(window.__gpuMotion&&window.__gpuMotion.reduced())?'auto':'smooth',block:'start'});}catch(e){s.scrollIntoView();}
     return true;
@@ -2693,7 +3086,10 @@ try{
 (function(){
 "use strict";
 try{
-  var SECTION_HTML="<h2 class=\"about-title\"><span class=\"ab-e\" aria-hidden=\"true\">ℹ️</span>"+T('about.title','关于')+"</h2>\n<p class=\"about-cap\">"+T('about.cap','社交账号')+"</p>\n<div class=\"about-social\">\n<span class=\"about-soc-wrap\">\n<button type=\"button\" class=\"about-soc-btn\" id=\"about-qq-btn\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-controls=\"about-qq-panel\" aria-label="+T('about.qqList','QQ 群列表')+" title=\"QQ\"><svg class=\"ab-ic-qq\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673\"/></svg></button>\n<span class=\"about-pop\" id=\"about-qq-panel\" role=\"menu\" aria-label="+T('about.qqGroup','QQ 群')+" hidden>\n<a class=\"about-pop-item\" role=\"menuitem\" href=\"https://qm.qq.com/q/QXAQsfNt6M\" target=\"_blank\" rel=\"noopener noreferrer\">无限暖暖<span class=\"ab-go\" aria-hidden=\"true\">→</span></a>\n<a class=\"about-pop-item\" role=\"menuitem\" href=\"https://qm.qq.com/q/Z65KpSW9CQ\" target=\"_blank\" rel=\"noopener noreferrer\">纤璐粉丝<span class=\"ab-go\" aria-hidden=\"true\">→</span></a>\n</span>\n</span>\n<button type=\"button\" class=\"about-soc-btn\" id=\"about-wx-btn\" aria-label="+T('about.wxAria','微信（点击查看二维码）')+" title="+T('about.wxTitle','微信')+"><svg class=\"ab-ic-wx\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z\"/></svg></button>\n<a class=\"about-soc-btn\" href=\"https://v.douyin.com/Dx67wYkw48A/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"抖音\" title=\"抖音\"><svg class=\"ab-ic-dy\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#25f4ee\" transform=\"translate(-.55 -.35)\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/><path fill=\"#fe2c55\" transform=\"translate(.55 .35)\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/><path fill=\"currentColor\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://www.xiaohongshu.com/user/profile/69270bb200000000370092db\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"小红书\" title=\"小红书\"><svg class=\"ab-ic-xhs\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://b23.tv/zCR5oGE\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"哔哩哔哩\" title=\"哔哩哔哩\"><svg class=\"ab-ic-bili\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://github.com/QianQianLuLu1\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"GitHub\" title=\"GitHub\"><svg class=\"ab-ic-gh\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://blog.csdn.net/2604_96788940\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"CSDN 博客\" title=\"CSDN 博客\"><svg class=\"ab-ic-csdn\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M4.693 13.638c-.497.568-1.363.63-1.712.63-.648 0-1.144-.164-1.474-.488-.313-.307-.478-.76-.489-1.346-.025-1.358.744-2.762 2.074-2.762.635 0 1.124.455 1.311.644a.337.337 0 0 0 .282.099.38.38 0 0 0 .241-.159c.068-.087.135-.237.138-.401s-.057-.344-.243-.49a2.642 2.642 0 0 0-1.668-.591c-.819 0-1.627.376-2.218 1.033-.621.691-.953 1.63-.935 2.646.015.815.282 1.5.773 1.982.528.518 1.3.791 2.235.791 1.097 0 1.776-.325 2.154-.597a.584.584 0 0 0 .24-.456.702.702 0 0 0-.208-.497c-.23-.248-.448-.101-.503-.037ZM9.663 11.488a7.471 7.471 0 0 0-.698-.248c-.157-.048-.309-.091-.45-.131-.922-.26-1.027-.5-1.017-.68.022-.363.515-.853 1.352-.792.607.045 1.015.509 1.205.781.149.214.371.135.434.095a.602.602 0 0 0 .309-.514.626.626 0 0 0-.209-.488 2.654 2.654 0 0 0-3.347-.273c-.456.323-.744.772-.77 1.202-.064 1.061 1.015 1.366 1.803 1.588.214.061.429.127.667.202 1.14.357 1.173.717 1.092 1.267-.082.556-.696.834-1.685.761-1.029-.076-1.464-.61-1.612-.901-.05-.098-.205-.248-.413-.156-.514.229-.473.731-.26.993.339.416 1.15 1.035 2.667 1.035 1.734 0 2.255-.875 2.378-1.64.092-.572-.022-1.028-.348-1.396-.236-.267-.592-.495-1.101-.706ZM16.44 9.323c-.598-.431-1.393-.61-2.36-.532-.712.058-1.274.243-1.335.263l-.006.002a.437.437 0 0 0-.297.379l-.47 5.201a.337.337 0 0 0 .247.35l.072.02.066.018.086.021a7.914 7.914 0 0 0 1.64.183c.972 0 1.765-.23 2.36-.684.764-.583 1.141-1.5 1.118-2.725-.021-1.135-.398-1.974-1.121-2.495Zm-.662 4.461c-.836.639-2.09.562-2.677.481a.128.128 0 0 1-.109-.137l.397-4.248a.113.113 0 0 1 .086-.1c.999-.241 1.777-.168 2.312.218.189.137.348.331.471.568.176.339.277.765.286 1.234.017.916-.24 1.583-.765 1.984ZM23.967 10.41a1.92 1.92 0 0 0-.432-.919c-.399-.465-1.029-.689-1.848-.689-.734 0-1.372.228-1.947.799.007-.086.019-.159.018-.223s-.017-.116-.066-.163c-.048-.045-.077-.067-.127-.077-.05-.01-.122-.008-.256-.006a.587.587 0 0 0-.589.54s-.325 3.874-.428 5.165a.308.308 0 0 0 .073.228.36.36 0 0 0 .26.131h.387a.224.224 0 0 0 .226-.205l.273-2.929.014-.147a1.902 1.902 0 0 1 .082-.412c.014-.045.03-.092.047-.14.245-.694.803-1.72 1.971-1.694.84.018 1.449.455 1.385 1.114-.101 1.034-.266 3.1-.358 4.14-.019.209.182.273.252.273h.304a.442.442 0 0 0 .444-.404s.185-2.127.294-3.352l.048-.532a1.959 1.959 0 0 0-.026-.5Z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://ppebv9al.qwenwork.host/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"作者官网\" title=\"作者官网\"><svg class=\"ab-ic-site\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg></a></svg></a>\n</div>";
+  function quoted(text){return '"'+text.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"';}
+  function aboutSocial(){
+    return "<p class=\"about-cap\">"+T('about.cap','社交账号')+"</p>\n<div class=\"about-social\">\n<span class=\"about-soc-wrap\">\n<button type=\"button\" class=\"about-soc-btn\" id=\"about-qq-btn\" aria-haspopup=\"true\" aria-expanded=\"false\" aria-controls=\"about-qq-panel\" aria-label="+quoted(T('about.qqList','QQ 群列表'))+" title=\"QQ\"><svg class=\"ab-ic-qq\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M21.395 15.035a40 40 0 0 0-.803-2.264l-1.079-2.695c.001-.032.014-.562.014-.836C19.526 4.632 17.351 0 12 0S4.474 4.632 4.474 9.241c0 .274.013.804.014.836l-1.08 2.695a39 39 0 0 0-.802 2.264c-1.021 3.283-.69 4.643-.438 4.673.54.065 2.103-2.472 2.103-2.472 0 1.469.756 3.387 2.394 4.771-.612.188-1.363.479-1.845.835-.434.32-.379.646-.301.778.343.578 5.883.369 7.482.189 1.6.18 7.14.389 7.483-.189.078-.132.132-.458-.301-.778-.483-.356-1.233-.646-1.846-.836 1.637-1.384 2.393-3.302 2.393-4.771 0 0 1.563 2.537 2.103 2.472.251-.03.581-1.39-.438-4.673\"/></svg></button>\n<span class=\"about-pop\" id=\"about-qq-panel\" role=\"menu\" aria-label="+quoted(T('about.qqGroup','QQ 群'))+" hidden>\n<a class=\"about-pop-item\" role=\"menuitem\" href=\"https://qm.qq.com/q/QXAQsfNt6M\" target=\"_blank\" rel=\"noopener noreferrer\">无限暖暖<span class=\"ab-go\" aria-hidden=\"true\">→</span></a>\n<a class=\"about-pop-item\" role=\"menuitem\" href=\"https://qm.qq.com/q/Z65KpSW9CQ\" target=\"_blank\" rel=\"noopener noreferrer\">纤璐粉丝<span class=\"ab-go\" aria-hidden=\"true\">→</span></a>\n</span>\n</span>\n<button type=\"button\" class=\"about-soc-btn\" id=\"about-wx-btn\" aria-label="+quoted(T('about.wxAria','微信（点击查看二维码）'))+" title="+quoted(T('about.wxTitle','微信'))+"><svg class=\"ab-ic-wx\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z\"/></svg></button>\n<a class=\"about-soc-btn\" href=\"https://v.douyin.com/Dx67wYkw48A/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"抖音\" title=\"抖音\"><svg class=\"ab-ic-dy\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#25f4ee\" transform=\"translate(-.55 -.35)\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/><path fill=\"#fe2c55\" transform=\"translate(.55 .35)\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/><path fill=\"currentColor\" d=\"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://www.xiaohongshu.com/user/profile/69270bb200000000370092db\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"小红书\" title=\"小红书\"><svg class=\"ab-ic-xhs\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://b23.tv/zCR5oGE\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"哔哩哔哩\" title=\"哔哩哔哩\"><svg class=\"ab-ic-bili\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://github.com/QianQianLuLu1\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"GitHub\" title=\"GitHub\"><svg class=\"ab-ic-gh\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://blog.csdn.net/2604_96788940\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"CSDN 博客\" title=\"CSDN 博客\"><svg class=\"ab-ic-csdn\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"currentColor\"><path d=\"M4.693 13.638c-.497.568-1.363.63-1.712.63-.648 0-1.144-.164-1.474-.488-.313-.307-.478-.76-.489-1.346-.025-1.358.744-2.762 2.074-2.762.635 0 1.124.455 1.311.644a.337.337 0 0 0 .282.099.38.38 0 0 0 .241-.159c.068-.087.135-.237.138-.401s-.057-.344-.243-.49a2.642 2.642 0 0 0-1.668-.591c-.819 0-1.627.376-2.218 1.033-.621.691-.953 1.63-.935 2.646.015.815.282 1.5.773 1.982.528.518 1.3.791 2.235.791 1.097 0 1.776-.325 2.154-.597a.584.584 0 0 0 .24-.456.702.702 0 0 0-.208-.497c-.23-.248-.448-.101-.503-.037ZM9.663 11.488a7.471 7.471 0 0 0-.698-.248c-.157-.048-.309-.091-.45-.131-.922-.26-1.027-.5-1.017-.68.022-.363.515-.853 1.352-.792.607.045 1.015.509 1.205.781.149.214.371.135.434.095a.602.602 0 0 0 .309-.514.626.626 0 0 0-.209-.488 2.654 2.654 0 0 0-3.347-.273c-.456.323-.744.772-.77 1.202-.064 1.061 1.015 1.366 1.803 1.588.214.061.429.127.667.202 1.14.357 1.173.717 1.092 1.267-.082.556-.696.834-1.685.761-1.029-.076-1.464-.61-1.612-.901-.05-.098-.205-.248-.413-.156-.514.229-.473.731-.26.993.339.416 1.15 1.035 2.667 1.035 1.734 0 2.255-.875 2.378-1.64.092-.572-.022-1.028-.348-1.396-.236-.267-.592-.495-1.101-.706ZM16.44 9.323c-.598-.431-1.393-.61-2.36-.532-.712.058-1.274.243-1.335.263l-.006.002a.437.437 0 0 0-.297.379l-.47 5.201a.337.337 0 0 0 .247.35l.072.02.066.018.086.021a7.914 7.914 0 0 0 1.64.183c.972 0 1.765-.23 2.36-.684.764-.583 1.141-1.5 1.118-2.725-.021-1.135-.398-1.974-1.121-2.495Zm-.662 4.461c-.836.639-2.09.562-2.677.481a.128.128 0 0 1-.109-.137l.397-4.248a.113.113 0 0 1 .086-.1c.999-.241 1.777-.168 2.312.218.189.137.348.331.471.568.176.339.277.765.286 1.234.017.916-.24 1.583-.765 1.984ZM23.967 10.41a1.92 1.92 0 0 0-.432-.919c-.399-.465-1.029-.689-1.848-.689-.734 0-1.372.228-1.947.799.007-.086.019-.159.018-.223s-.017-.116-.066-.163c-.048-.045-.077-.067-.127-.077-.05-.01-.122-.008-.256-.006a.587.587 0 0 0-.589.54s-.325 3.874-.428 5.165a.308.308 0 0 0 .073.228.36.36 0 0 0 .26.131h.387a.224.224 0 0 0 .226-.205l.273-2.929.014-.147a1.902 1.902 0 0 1 .082-.412c.014-.045.03-.092.047-.14.245-.694.803-1.72 1.971-1.694.84.018 1.449.455 1.385 1.114-.101 1.034-.266 3.1-.358 4.14-.019.209.182.273.252.273h.304a.442.442 0 0 0 .444-.404s.185-2.127.294-3.352l.048-.532a1.959 1.959 0 0 0-.026-.5Z\"/></svg></a>\n<a class=\"about-soc-btn\" href=\"https://ppebv9al.qwenwork.host/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"作者官网\" title=\"作者官网\"><svg class=\"ab-ic-site\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg></a>\n</div>";
+  }
   function byId(id){return document.getElementById(id);}
   /* 挂载：render() 重绘 landing 视图后，把「关于」板块插到 [data-about-slot] 正后方（R18 起关于板块迁至一级首页） */
   function mount(){
@@ -2703,15 +3099,16 @@ try{
     if(!gate)return;
     var sec=gate.parentNode?gate.parentNode.querySelector('.about-sec'):null;
     if(!sec){
-      sec=document.createElement('section');
+      sec=document.createElement('div');
+      sec.setAttribute('role','group');
       sec.className='about-sec';
-      sec.setAttribute('aria-label',T('about.title','关于'));
+      sec.setAttribute('aria-label',T('about.cap','社交账号'));
       if(gate.parentNode)gate.parentNode.insertBefore(sec,gate.nextSibling);
       else app.appendChild(sec);
     }
     if(!sec.getAttribute('data-ready')){
       sec.setAttribute('data-ready','1');
-      sec.innerHTML=SECTION_HTML;
+      sec.innerHTML=aboutSocial();
     }
   }
   window.__aboutMount=mount;
@@ -2788,10 +3185,15 @@ try{
   function isOpen(){return !!(menu&&!menu.hidden)}
   function clampMenu(){
     if(!menu||menu.hidden)return;
-    menu.style.left='';menu.style.right='';menu.style.transform='';
-    var r=menu.getBoundingClientRect(),vw=doc.documentElement.clientWidth;
-    if(r.left<8){menu.style.left='0px';menu.style.transform='none'}
-    else if(r.right>vw-8){menu.style.left='auto';menu.style.right='0px';menu.style.transform='none'}
+    const r=wrap.getBoundingClientRect(),vw=doc.documentElement.clientWidth;
+    const x=Math.min(vw-menu.offsetWidth-12,Math.max(12,r.left+(r.width-menu.offsetWidth)/2));
+    const above=r.top-76, below=window.innerHeight-r.bottom-24;
+    const up=below<menu.scrollHeight&&above>below;
+    Object.assign(menu.style,{
+      left:Math.round(x-r.left)+'px',right:'auto',transform:'none',
+      top:up?'auto':'calc(100% + 12px)',bottom:up?'calc(100% + 12px)':'auto',
+      maxHeight:Math.max(120,up?above:below)+'px'
+    });
   }
   function setOpen(open){
     if(!btn||!menu)return;
@@ -2818,6 +3220,20 @@ try{
     }
   });
   window.addEventListener('hashchange',function(){find();if(menu&&!menu.hidden)setOpen(false)});
+  doc.addEventListener('keydown',function(e){
+    if(!btn||!menu||!(e.target===btn||menu.contains(e.target)))return;
+    if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    if(!isOpen())setOpen(true);
+    const links=Array.from(menu.querySelectorAll('a')),i=links.indexOf(e.target);
+    const next=e.key==='Home'?0:e.key==='End'?links.length-1:
+      e.key==='ArrowDown'?(i+1)%links.length:(i<1?links.length:i)-1;
+    links[next]?.focus();
+  });
+  doc.addEventListener('focusin',function(e){
+    if(wrap&&isOpen()&&!wrap.contains(e.target))setOpen(false);
+  });
+  doc.addEventListener('i18n:change',find);
   window.addEventListener('resize',function(){if(isOpen())clampMenu()});
 
   /* ── R21.B 按压回弹 + 坐标涟漪（Pointer Events 统一鼠标/触摸/笔；reduced-motion 全停；
@@ -3530,296 +3946,6 @@ try{
 })();
 </script>
 <!-- R40-UI:END -->
-<!-- R41-UI:BEGIN landing 卡片二级详情展开：点卡片 → 在「所点卡片所在行的末尾」插入一条整行详情面板（grid-column:1/-1），高度从 0 撑开；全局互斥，同时仅一张展开；关闭 = 再点该卡 / 面板内收起按钮 / Escape / 路由切换。详情文案逐字搬运自既有二级页句子，不新增产品信息与可见汉字；面板惰性创建且默认脱离文档，故加载期文本快照不变。回滚 = 删除本块 script，并删除 CSS 层 R41 标记之间的内容。 -->
-<script>
-(function(){
-"use strict";
-try{
-  var doc=document;
-  var app=doc.getElementById('app');
-  if(!app) return;
-  var rmq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
-  function reduced(){return !!(rmq&&rmq.matches);}
-
-  var CARD_SEL='.lpx-card-grid>.lpx-card,.lpx-adv-grid>.lpx-card';
-  var PANEL_ID='r41-det';
-  var DUR=420;
-  var CUE_SVG='<svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  var CLOSE_SVG='<svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-
-  /* 详情文案：键 = 卡片 h3 文本；要点逐字搬运自 pgFeaturesView / pgPrivacyView 等既有二级页句子 */
-  var DATA={
-    scan:{b:['扫描、浏览、整理，再按需扩展。','自动扫描截图，数据保存在本地。'],href:'#/features',link:'查看全部功能'},
-    views:{b:['四种方式，浏览同一套图库。','从快速浏览到按时间回顾，按当下想做的事情选择视图。'],href:'#/features',link:'查看全部功能'},
-    edit:{b:['插件市场按需安装，持续扩展能力。','内置离线解码器，足迹地图、相机工坊、时光绘卷等官方插件。'],href:'#/features',link:'查看全部功能'},
-    org:{b:['系统分类、树形自定义分类与游戏档案，帮助你按自己的方式归档。','支持搜索与分类'],href:'#/features',link:'查看全部功能'},
-    dup:{b:['浏览、安装、更新与卸载插件。','权限清单在安装前确认，卸载时由宿主清理。'],href:'#/features',link:'查看全部功能'},
-    share:{b:['NikkiSync 插件按需同步，默认关闭。','误删文件可在回收站恢复。'],href:'#/features',link:'查看全部功能'},
-    privacy:{b:['图库索引与缩略图缓存保存在本地；媒体原文件仍在你的目录中。','插件联网经主进程白名单转发，安装时确认域名授权。'],href:'#/privacy',link:'了解数据边界'},
-    sync:{b:['NikkiSync 插件可选安装，默认关闭。','设备同步是可选能力，使用前需要你显式开启。'],href:'#/privacy',link:'了解数据边界'},
-    player:{b:['日间 / 夜间双主题。','当前版本仅提供中文界面。','面向「无限暖暖」玩家的整理与记录能力'],href:'#/features',link:'查看全部功能'},
-  };
-
-  /* 状态：cur = 当前展开的卡片（唯一真值）；panel = 全局唯一共享面板 */
-  var panel=null, cur=null, tmr=0, raf=0, seq=0;
-
-  function cards(){return app.querySelectorAll(CARD_SEL);}
-  function keyOf(card){var h=card&&card.querySelector('h3');return (card&&card.getAttribute('data-dt'))||(h?(h.textContent||'').trim():'');}
-  function toggleOf(card){return card?card.querySelector('.lpx-card-toggle'):null;}
-
-  /* bind：幂等挂覆盖层按钮。__r41 标记位沿用 R37 的 __r37b 口径，保证 MO 不死循环 */
-  function bind(){
-    var list=cards(), n=list.length, i;
-    for(i=0;i<n;i++){
-      var card=list[i];
-      if(card.__r41) continue;
-      card.__r41=1;
-      var h3=card.querySelector('h3');
-      if(!h3) continue;
-      var k=keyOf(card);
-      if(!DATA[k]) continue;
-      if(!h3.id) h3.id='r41-h'+(++seq);
-      var b=doc.createElement('button');
-      b.type='button';
-      b.className='lpx-card-toggle';
-      b.setAttribute('aria-expanded','false');
-      b.setAttribute('aria-controls',PANEL_ID);
-      b.setAttribute('aria-labelledby',h3.id);
-      b.innerHTML='<span class="lpx-card-cue" aria-hidden="true">'+CUE_SVG+'</span>';
-      card.appendChild(b);
-    }
-  }
-
-  /* rowOf：同行判定用 offsetTop（整数、同行严格相等、面板插入后整体平移仍成立，天然适配 3/2/1 列断点） */
-  function rowOf(card){
-    var g=card&&card.parentNode;
-    if(!g) return card?[card]:[];
-    var all=[], i;
-    for(i=0;i<g.children.length;i++){
-      var c=g.children[i];
-      if(c.classList&&c.classList.contains('lpx-card')) all.push(c);
-    }
-    var t=card.offsetTop, row=[];
-    for(i=0;i<all.length;i++){
-      if(Math.abs(all[i].offsetTop-t)<8) row.push(all[i]);
-    }
-    return row.length?row:[card];
-  }
-  function gapOf(grid){
-    var v=0;
-    try{v=parseFloat(getComputedStyle(grid).rowGap);}catch(e){}
-    return (v===v&&v>0)?v:18;
-  }
-  /* markRow：让锚点行承担插入新行引入的那一份 row gap，实现插入瞬间零跳动 */
-  function markRow(row){
-    var g=row.length?gapOf(row[0].parentNode):18, i;
-    for(i=0;i<row.length;i++) row[i].style.marginBottom=(-g)+'px';
-  }
-  function clearRow(){
-    var l=cards(), n=l.length, i;
-    for(i=0;i<n;i++) l[i].style.marginBottom='';
-  }
-
-  function ensurePanel(){
-    if(panel) return panel;
-    panel=doc.createElement('div');
-    panel.className='lpx-detpanel';
-    panel.id=PANEL_ID;
-    panel.setAttribute('role','region');
-    return panel;
-  }
-  function fill(card){
-    var d=DATA[keyOf(card)];
-    if(!d) return false;
-    var h3=card.querySelector('h3');
-    var dkey=keyOf(card);
-    panel.innerHTML='<div class="lpx-det-in">'
-      +'<ul class="lpx-det-list">'+d.b.map(function(s,i){return '<li>'+T('dt.'+dkey+'.b'+(i+1),s)+'</li>';}).join('')+'</ul>'
-      +'<div class="lpx-det-foot">'
-      +'<a class="lpx-det-link" href="'+d.href+'">'+T('dt.'+dkey+'.link',d.link)+'<span aria-hidden="true"> →</span></a>'
-      +'<button type="button" class="lpx-det-close" aria-label="'+T('dt.close','收起')+'" title="'+T('dt.close','收起')+'">'+CLOSE_SVG+'</button>'
-      +'</div>'
-      +'</div>';
-    if(h3&&h3.id) panel.setAttribute('aria-labelledby',h3.id);
-    else panel.removeAttribute('aria-labelledby');
-    return true;
-  }
-  /* 状态三元组：卡片 .is-open（视觉真值）+ aria-expanded（语义）+ 面板 .is-open（动效钩子） */
-  function setToggle(card,on){
-    if(card) card.classList.toggle('is-open',!!on);
-    var b=toggleOf(card);
-    if(b) b.setAttribute('aria-expanded',on?'true':'false');
-  }
-  function clearTmr(){if(tmr){clearTimeout(tmr);tmr=0;}}
-
-  function finishOpen(){tmr=0;if(panel&&panel.classList.contains('is-open'))panel.style.maxHeight='none';}
-  function expand(){
-    var inner=panel.firstElementChild;
-    if(!inner) return;
-    var mt=0;
-    try{mt=parseFloat(getComputedStyle(inner).marginTop)||0;}catch(e){}
-    var h=Math.ceil(inner.getBoundingClientRect().height+mt)+1;
-    panel.style.maxHeight='0px';
-    panel.classList.remove('is-open');
-    void panel.offsetWidth;
-    panel.style.maxHeight=h+'px';
-    panel.classList.add('is-open');
-    clearTmr();
-    if(reduced()) finishOpen(); else tmr=setTimeout(finishOpen,DUR);
-  }
-  function collapse(cb){
-    if(!panel||!panel.parentNode){if(cb)cb();return;}
-    panel.style.maxHeight=panel.getBoundingClientRect().height+'px';
-    void panel.offsetWidth;
-    panel.classList.remove('is-open');
-    panel.style.maxHeight='0px';
-    clearTmr();
-    if(reduced()) fin(); else tmr=setTimeout(fin,DUR);
-    function fin(){
-      tmr=0;
-      if(panel&&panel.parentNode) panel.parentNode.removeChild(panel);
-      if(panel) panel.style.maxHeight='';
-      clearRow();
-      if(cb) cb();
-    }
-  }
-  function settle(){
-    clearTmr();
-    if(panel&&panel.parentNode){
-      if(panel.classList.contains('is-open'))panel.style.maxHeight='none';
-      else{panel.parentNode.removeChild(panel);panel.style.maxHeight='';clearRow();}
-    }else if(!cur)clearRow();
-  }
-
-  function mount(card){
-    var p=ensurePanel();
-    if(p.parentNode) p.parentNode.removeChild(p);
-    clearRow();
-    var grid=card.parentNode;
-    if(!grid) return;
-    var row=rowOf(card);
-    if(!fill(card)) return;
-    cur=card;
-    setToggle(card,true);
-    markRow(row);
-    p.style.maxHeight='0px';
-    p.classList.remove('is-open');
-    grid.insertBefore(p,row[row.length-1].nextSibling);
-    expand();
-  }
-  function open(card){
-    if(!DATA[keyOf(card)]) return;
-    clearTmr();
-    if(cur===card){close(false);return;}
-    if(cur){
-      var ra=rowOf(cur), rb=rowOf(card);
-      var same=ra.length&&rb.length&&ra[ra.length-1]===rb[rb.length-1];
-      if(same&&cur.parentNode===card.parentNode){
-        setToggle(cur,false);
-        cur=card;
-        setToggle(card,true);
-        fill(card);
-        expand();
-        return;
-      }
-      setToggle(cur,false);
-      cur=null;
-      collapse(function(){mount(card);});
-      return;
-    }
-    mount(card);
-  }
-  function close(focusBack){
-    if(!cur) return;
-    var card=cur;
-    setToggle(card,false);
-    cur=null;
-    collapse(null);
-    if(focusBack&&card.isConnected){
-      var b=toggleOf(card);
-      if(b){try{b.focus();}catch(e){}}
-    }
-  }
-  /* 全局清理：路由重渲 / hashchange 调用。isConnected 口径沿用 R37 prune */
-  function reset(){
-    clearTmr();
-    if(raf){try{cancelAnimationFrame(raf);}catch(e){}raf=0;}
-    if(cur) setToggle(cur,false);
-    cur=null;
-    if(panel){
-      if(panel.parentNode) panel.parentNode.removeChild(panel);
-      panel.style.maxHeight='';
-      panel.classList.remove('is-open');
-    }
-    clearRow();
-  }
-
-  doc.addEventListener('click',function(e){
-    var t=e.target;
-    if(!t||!t.closest) return;
-    var b=t.closest('.lpx-card-toggle');
-    if(b){
-      var card=b.parentNode;
-      if(card&&DATA[keyOf(card)]) open(card);
-      return;
-    }
-    if(t.closest('.lpx-det-close')){close(true);return;}
-  },false);
-
-  doc.addEventListener('keydown',function(e){
-    if(e.key!=='Escape'&&e.key!=='Esc'&&e.keyCode!==27) return;
-    if(!cur) return;
-    var a=doc.activeElement, rel=false;
-    if(a) rel=!!(cur.contains(a)||(panel&&panel.contains(a)));
-    close(rel);
-  },false);
-
-  window.addEventListener('resize',function(){
-    if(doc.hidden||raf) return;
-    raf=requestAnimationFrame(function(){
-      raf=0;
-      if(doc.hidden)return;
-      if(!cur||!cur.isConnected||!panel||!panel.parentNode) return;
-      if(!panel.classList.contains('is-open')) return;
-      var g=cur.parentNode;
-      if(!g) return;
-      clearRow();
-      var row=rowOf(cur), anchor=row[row.length-1];
-      markRow(row);
-      if(panel.parentNode!==g||panel.previousElementSibling!==anchor){
-        g.insertBefore(panel,anchor.nextSibling);
-      }
-      panel.style.maxHeight='none';
-    });
-  },{passive:true});
-
-  window.addEventListener('hashchange',function(){reset();});
-  function syncMotion(){if(reduced()||doc.hidden)settle()}
-  try{if(rmq){if(rmq.addEventListener)rmq.addEventListener('change',syncMotion);else if(rmq.addListener)rmq.addListener(syncMotion)}}catch(e){}
-  doc.addEventListener('visibilitychange',syncMotion);
-
-  if(window.MutationObserver){
-    new MutationObserver(function(){
-      try{
-        if(cur&&!cur.isConnected) reset();
-        bind();
-      }catch(e){}
-    }).observe(app,{childList:true,subtree:true});
-  }
-
-  bind();
-
-  /* 调试与回归句柄（沿用 window.__r38 先例） */
-  window.__r41={ver:'r41.0',
-    isOpen:function(){return !!cur&&!!cur.isConnected;},
-    open:function(k){var l=cards(),n=l.length,i,c,h;for(i=0;i<n;i++){c=l[i];if(keyOf(c)===k){open(c);return true;}/* R52：卡片键已改为 data-dt 稳定标识，这里兼容按可见标题（中文）调用，既有调用方无需改 */h=c.querySelector('h3');if(h&&(h.textContent||'').trim()===k){open(c);return true;}}return false;},
-    close:function(){close(false);},
-    reset:reset,
-    count:function(){return cards().length;}};
-}catch(e){}
-})();
-</script>
-<!-- R41-UI:END -->
 <!-- R45-UI:BEGIN 窄屏配色入口折叠：769–900px 档把 R36 的四枚色点折成单枚 32px 圆钮 + 纵向浮层。
      纯追加，零改 R36-UI / R38-UI：色点组仍是同一批 DOM 节点（只加 .is-open 类，不搬迁、不复制），
      故 R36-UI 的 syncPressed() 选择器 '#lp-nav .lp-thdot'（L4320）与四个 data-lp-theme 全部照常命中，
@@ -4452,6 +4578,8 @@ try{
 <script>
 var _hmt = _hmt || [];
 (function() {
+  // 本地文件与回环地址用于离线浏览和预览，不发送访问统计。
+  if(location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname))return;
   var hm = document.createElement("script");
   hm.src = "https://hm.baidu.com/hm.js?40a483c3be263a530cc85b93c7b007c1";
   var s = document.getElementsByTagName("script")[0];

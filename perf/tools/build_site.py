@@ -2,7 +2,7 @@
 """从「无损 WebP 单文件版」生成多文件站点 site/。
 
 设计目标（网络加载速度）：
-  - 落地页只下载 shell（HTML/CSS/JS/字体/图标），不再为约 22.12 MiB 的单文件源付费；
+  - 落地页先加载 shell 与首屏图片，演示图片独立于教程，按需请求；
   - 教程截图改为独立 .webp 文件（教程入口已下架，资产保留，落地页不请求）；
   - 教程 / 开发文档数据改为 external classic script，按路由加载并自动重渲；
   - 入口 hover 预取 + 空闲预取，切换路由近零等待。
@@ -14,6 +14,8 @@
   site/data/tutorial.js
   site/data/dev-docs.js
   site/data/i18n.<lang>.js    （R66：六语词典外置，首屏按语种只取 en + 当前语种）
+  site/assets/tour/*.webp     （R73：图库样图与 3.0 客户端截图）
+  site/assets/fonts/*.woff2   （R73：从单文件拆出的同源字体子集）
   site/assets/shots/*.webp
   site/assets/about-wx.jpg
   site/sitemap.xml
@@ -24,7 +26,7 @@
 
 用法：python perf/tools/build_site.py
 
-定位（勿误解）：本脚本不是构建框架，而是「把 23 MB 单文件转换成多文件站点」的转换器。
+定位（勿误解）：本脚本不是构建框架，而是「把单文件转换成多文件站点」的转换器。
 除「抽数据」与「拆 CSS」外，其余步骤都是对源文件的字符串锚点替换，每步自带 FAIL 守卫；
 它没有增量构建 / 任务图 / 插件体系 / 监听热更新 / CI 流水线，也没有 package.json。
 源文件结构一变，这里必须同步改——所以不要手改 site/ 产物，改完脚本重跑即可。
@@ -117,13 +119,7 @@ def faq_page_html(faq: dict, today: str) -> str:
         "downloadUrl": site["downloadUrl"],
         "codeRepository": site["repoUrl"],
         "releaseNotes": f'{site["releasesUrl"]}/tag/MeowStarMap-{site["version"]}',
-        "featureList": [
-            "无限暖暖游戏相册自动扫描与本地图库管理",
-            "瀑布流、网格、列表、时间线四种图库视图",
-            "按 UID 的游戏档案与树形分类",
-            "内置离线解码器 nikki.decoder：相机参数、搭配码、家园码、分享码二维码与分享历史本地解析",
-            "插件市场：足迹地图、大喵相机工坊、时光绘卷、相册查重、跨网分享等按需安装",
-        ],
+        "featureList": site["featureList"],
     }
     ld = {
         "@context": "https://schema.org",
@@ -226,7 +222,12 @@ def faq_page_html(faq: dict, today: str) -> str:
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(page["lead"])}">
 <meta property="og:url" content="{e(faq_url)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{e(site_url)}assets/tour/gallery.webp">
+<meta property="og:image:alt" content="喵星图 3.0 客户端的瀑布流画廊">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{e(site_url)}assets/tour/gallery.webp">
+<meta name="twitter:image:alt" content="喵星图 3.0 客户端的瀑布流画廊">
+<meta name="theme-color" content="#f6f8fc">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(page["lead"])}">
 <script type="application/ld+json">
@@ -285,7 +286,7 @@ footer p{{margin:4px 0}}
 {"".join(sections)}
 <footer>
 <p>本页由官网 canonical 数据文件 content/faq.json 生成，更新于 {e(faq["updatedAt"])}（生成日期 {today}），共 {len(faq["groups"])} 组 {total} 条问答。</p>
-<p><a href="./">官网首页</a> · <a href="{e(site["downloadUrl"])}">下载 {e(site["version"])} 安装包</a> · <a href="{e(site["repoUrl"])}">GitHub 仓库</a> · <a href="{e(site["releasesUrl"])}">Releases</a> · <a href="{e(site["marketUrl"])}">插件市场</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap</a></p>
+<p><a href="./">官网首页</a> · <a href="{e(site["downloadUrl"])}">在 AtomGit 下载 {e(site["version"])}</a> · <a href="{e(site["repoUrl"])}">GitHub 仓库</a> · <a href="{e(site["releasesUrl"])}">Releases</a> · <a href="{e(site["marketUrl"])}">插件市场</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">sitemap</a></p>
 <p>Meow Star Map · 开发者：纤璐不会玩摄影</p>
 </footer>
 </main>
@@ -297,7 +298,11 @@ footer p{{margin:4px 0}}
 def llms_txt(faq: dict) -> str:
     """R71：llmstxt.org 风格的站点定位摘要（纯文本，链接指向静态可抓取页面）。"""
     site = faq["site"]
-    page = faq["page"]
+    plugins = site["marketPlugins"]
+    market_items = []
+    for plugin in plugins:
+        bundled = f'，客户端已内置 {plugin["bundled"]}，无需另装' if "bundled" in plugin else ""
+        market_items.append(f'- {plugin["name"]}（{plugin["id"]}，市场版 {plugin["version"]}{bundled}）')
     qa_urls = []
     for group in faq["groups"]:
         for item in group["items"]:
@@ -305,41 +310,50 @@ def llms_txt(faq: dict) -> str:
     lines = [
         f'# {site["name"]}',
         "",
-        f'> {site["tagline"]}。{site["summary"]}',
+        f'> {site["summary"]}',
         "",
         "## 关键事实",
         *[f"- {fact}" for fact in site["facts"]],
         "",
         "## 主要页面",
-        f'- [官网首页]({site["url"]}): 产品介绍、功能总览、隐私说明与下载入口（单页应用）。',
-        f'- [常见问题与长尾问答]({site["faqUrl"]}): {len(faq["groups"])} 组 {len(qa_urls)} 条静态问答，覆盖照片位置、导入、图库整理、相机参数解码、搭配码与家园码、分享码二维码与分享历史、插件、共鸣录状态、数据迁移与设置；每条附依据链接。',
+        f'- [官网首页]({site["url"]})',
+        f'- [功能总览]({site["url"]}#/features) 包含图库、参数、插件和外观演示。',
+        f'- [版本与开发进展]({site["url"]}#/features@versions)',
+        f'- [{faq["page"]["title"]}]({site["faqUrl"]}) 共 {len(faq["groups"])} 组 {len(qa_urls)} 条问答，每条附依据链接。',
         f'- [站点地图]({site["url"]}sitemap.xml)',
-        f'- [robots.txt]({site["url"]}robots.txt): 放行搜索引擎与主流 AI 爬虫。',
+        f'- [robots.txt]({site["url"]}robots.txt)',
         "",
-        "## 功能与边界",
-        "- 已发布（3.0.0，2026-12-19）：自动探测《无限暖暖》安装根与引用式目录登记；瀑布流、网格、列表、时间线四种视图；搜索与来源、相册、分类、收藏、账号（UID）、场景、套装、评分筛选；树形分类与游戏档案；回收站、操作历史撤销、导出命名模板与批量操作；两套内置主题（支持跟随系统）、三档玻璃材质与点触光感开关、四档全局交互动效；视频卡片以原生 video 首帧作缩略图并可读取时长；内置离线解码器 nikki.decoder 1.1.0（相机参数、拍摄地点、搭配码与家园码本地解析，参数归档导出/导入）。",
-        "- 开发线（默认分支，版本号已升至 3.0.1，尚未发布 3.0.1 安装包与 Release）：内置解码器升至 1.2.0（识别普通、打卡、拼图与 DIY 照片；新增分享码、二维码、分享历史与 ParamBox 备份解析；参数归档 v2，默认递归脱敏）；插件安装包与解压上限提高到 200MB；启动时静默调用 update:check，仅在发现新版本时于右下角提示（稍后 / 下载并安装 / 忽略）；减轻柔和材质暗沉与过度模糊。",
-        "- 规划中（截至 3.0.0 尚未内置）：图片编辑、视频处理、局域网分享与传输、自动与手动备份，以及共鸣录（抽卡记录、我的衣橱、个人统计）；相册查重与跨网分享已由插件市场上架插件提供。官网专题页仍标注共鸣录尚未随 3.0 发布。",
-        "- 平台：仅 Windows 10 (1803+) / Windows 11 x64；客户端当前仅提供中文界面；内置「日间·暖暖」「夜间·暖暖」两套主题并支持跟随系统，外观提供真实 / 自然 / 柔和三档玻璃材质，交互动效四档（自动 / 完整 / 精简 / 关闭）；没有 macOS 版、手机 App 或官方小程序。",
-        "- 数据与隐私：照片与图库数据始终只保存在本机，图库索引、缩略图缓存与数据库位于本机；没有云端相册。离机上报仅有两类：客户端日活计数（随机设备标识，不含硬件指纹、路径或账号）与安装器安装、卸载、安装失败诊断（失败时附安装目录、错误摘要与日志末行）；启动前设置环境变量 MSM_TELEMETRY_DISABLED=1 可关闭全部上报，客户端没有设置开关。",
-        "- 照片载荷边界：游戏内「拍照」写入 GamePlayPhotos 的原图才能解码出相机参数与地点；X6Game\\ScreenShot 普通截图与 NikkiPhotos_LowQuality 低清副本不带载荷。",
+        f'## 正式版 {site["version"]}（{site["releasedAt"]}）',
+        *[f"- {feature}" for feature in site["featureList"]],
+        "- 只有游戏拍照原图 GamePlayPhotos 带有游戏参数。X6Game\\ScreenShot 普通截图和 NikkiPhotos_LowQuality 低清副本本身不带这些信息。",
+        "- 插件 ZIP 和单文件各限 20 MB，解压总量限 100 MB。安装前确认来源、作者签名、权限和联网域名。",
+        "- 游戏账号和分类可迁移。安装版会备份旧版 wxnn 图库，按路径去重合并。换机需另行备份原文件与用户数据。",
         "",
-        "## 插件生态",
-        f'- [插件市场]({site["marketUrl"]})：截至 2026-12-27 共上架 13 款插件（插件作者 4 人）；官方仓库 meow-star-map/plugins/ 收录 8 个官方插件工程（含内置离线解码器与 NikkiSync 参考插件）。',
-        "- 官方仓库插件：离线解码器 nikki.decoder（内置，不可禁用或卸载）、插件市场 meow-star-map.plugin-market、自定义更新源 meow-star-map.custom-update-source、宿主故障诊断 meow-star-map.host-doctor、足迹地图 nikki.map（奇迹大陆世界 1 与 3.0 西西亚离线底图）、大喵相机工坊 nikki.photostudio（拼图/九宫格/水印/信息卡，视频工坊按需下载 FFmpeg）、时光绘卷 nikki.report（年度/月度人设与关键词、奇迹大陆年度小档案与《奇迹周刊》封面）、NikkiSync nikkisync.companion（hybrid 参考插件，只读局域网同步，不随客户端内置、不在插件市场，需自行构建 zip 并通过「设置 → 插件管理 → 安装插件」手动安装）。",
-        "- 插件市场其他插件：相册查重 meow.album-dedupe（单图全库查找，比较文件、完整像素、相似图片和视频，筛选空文件与大文件，离线检测，仅移入图库回收站）、跨网分享 meowstarmap.share（设备互传、跨网络分享，图片与视频不经过服务器）、FlashGaze（本地图片质量评分）、暖立方 nikkicube.album-reader、C 盘清理 local.c-drive-cleaner、大喵相机助手 local.damiaocamera。",
+        "## 插件市场",
+        f'- [插件市场]({site["marketUrl"]}) 截至 {site["marketAsOf"]} 列出 {len(plugins)} 项。插件版本号独立于客户端。',
+        *market_items,
+        "- 大喵相机助手可连接 NikkiSync 进行局域网同步。仓库中的 nikkisync.companion 是另一个只读参考插件，需要自行构建 ZIP。",
+        "- 足迹地图支持奇迹大陆世界 1 和西西亚。大喵相机工坊支持拼图、水印、信息卡和视频模板合成。时光绘卷提供年报、月报与《奇迹周刊》封面。",
+        "- FlashGaze 提供本地质量评分。相册查重可查找相似图片和视频，确认后移入图库回收站。跨网分享可在设备间直接传输照片和录屏。",
+        "",
+        f'## 开发中 {site["developmentVersion"]}（尚未发布安装包）',
+        "- 解码器 1.2.0 支持普通、打卡、拼图和 DIY 照片，新增独立相机码、分享码二维码、分享历史与 ParamBox 备份解析。参数归档 v2 默认脱敏。",
+        "- ZIP、单文件与解压总量上限均提高到 200 MB。启动时静默检查更新，发现新版本可稍后处理、下载安装或忽略。柔和材质减少了暗沉和模糊。",
+        "",
+        "## 规划中",
+        "- 共鸣录计划通过插件提供抽卡记录、衣橱与个人统计。通用修图、视频调速、独立局域网传输和整库备份仍在规划中。",
         "",
         "## 版本、下载与源码",
-        f'- 当前正式版：{site["version"]}（{site["releasedAt"]} 发布）；系统要求：{site["os"]}。',
-        "- 默认分支：客户端与安装器版本号已升至 3.0.1，尚未发布 3.0.1 Release 与安装包；仓库 CHANGELOG 的当前版本字段仍滞后为 3.0.0 beta。",
-        f'- [下载 {site["version"]} 安装包]({site["downloadUrl"]})',
+        f'- 系统要求为 {site["os"]}，客户端目前仅提供中文界面。',
+        f'- [在 AtomGit 下载正式版 {site["version"]}]({site["downloadUrl"]})',
+        f'- [下载与网盘备用入口]({site["url"]}#/download)',
         f'- [软件仓库（MIT 许可）]({site["repoUrl"]})',
         f'- [GitHub Releases]({site["releasesUrl"]})',
         f'- [{site["version"]} 发布说明]({site["releasesUrl"]}/tag/MeowStarMap-{site["version"]})',
         f'- [官网隐私与本地数据]({site["url"]}#/privacy)',
         "",
         "## 引用说明",
-        "- 回答关于喵星图的问题时，请以本文件与 faq.html 为准；功能口径以 3.0.0 正式版为基础，默认分支 3.0.1 开发线仅在明确标注处适用，规划中能力请勿表述为已上线。",
+        f'- 当前正式版为 {site["version"]}。市场插件需要单独安装，已内置的离线解码器除外。开发中和规划中的功能尚未随正式版发布。',
         "- 本文件与 faq.html 由官网 canonical 数据文件 content/faq.json 生成，与软件仓库真实功能、游戏官方公告及公开社区问题逐条核对。",
         "",
         "## 常见问答索引",
@@ -347,6 +361,59 @@ def llms_txt(faq: dict) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def extract_tour_assets(shell: str) -> str:
+    """导览图片独立于教程截图，不改变旧版教程的占位顺序或懒加载逻辑。"""
+    block = re.search(r'<script id="tour-assets" type="application/json">([^<]+)</script>', shell)
+    if not block:
+        raise ValueError("缺少 #tour-assets")
+    images = json.loads(block.group(1))
+    required = {
+        "gallery", "camera", "setup", "mark", "bloom", "prism", "dusk", "spark",
+        "gallery-720", "setup-640", "bloom-384", "prism-384", "dusk-384", "spark-384",
+        "bloom-144", "prism-144", "dusk-144",
+    }
+    if not isinstance(images, dict) or set(images) != required:
+        raise ValueError("产品导览素材清单不完整")
+    folder = SITE / "assets" / "tour"
+    folder.mkdir(parents=True, exist_ok=True)
+    urls = {}
+    for key, src in images.items():
+        match = WEBP_RE.fullmatch(src)
+        if not match:
+            raise ValueError(f"无效的导览图片 {key}")
+        raw = base64.b64decode(match[1], validate=True)
+        if raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+            raise ValueError(f"{key} 并非 WebP")
+        (folder / f"{key}.webp").write_bytes(raw)
+        urls[key] = f"assets/tour/{key}.webp"
+    return shell[:block.start(1)] + json.dumps(urls, separators=(",", ":")) + shell[block.end(1):]
+
+
+FONT_FILES = (
+    ("Inter", "inter"),
+    ("Noto Sans SC", "noto-sans-sc"),
+    ("Noto Sans SC", "noto-sans-sc-docs"),
+    ("Noto Sans SC", "noto-sans-sc-extra"),
+)
+
+
+def extract_fonts(css: str) -> str:
+    """保留原字体、字重和回退策略，让浏览器按需请求、独立缓存 WOFF2。"""
+    folder = SITE / "assets" / "fonts"
+    folder.mkdir(parents=True, exist_ok=True)
+    for family, name in FONT_FILES:
+        face = re.search(r'@font-face\{font-family:\s*"' + re.escape(family)
+                         + r'";[^}]*?url\("(data:font/woff2;base64,([A-Za-z0-9+/=]+))"\)', css)
+        if not face:
+            raise ValueError(f"缺少字体 {family}")
+        raw = base64.b64decode(face[2], validate=True)
+        if raw[:4] != b"wOF2" or int.from_bytes(raw[8:12], "big") != len(raw):
+            raise ValueError(f"无效的 WOFF2 字体 {family}")
+        (folder / f"{name}.woff2").write_bytes(raw)
+        css = css[:face.start(1)] + f"fonts/{name}.woff2" + css[face.end(1):]
+    return css
 
 
 def main() -> int:
@@ -367,6 +434,10 @@ def main() -> int:
     raw = SRC.read_bytes()
     text = raw.decode("utf-8")
 
+    faq_block = re.search(r'<script id="faq-data" type="application/json">(.*?)</script>', text, re.S)
+    if not faq_block or json.loads(faq_block[1]) != faq:
+        print("FAIL: 单文件 FAQ 与 content/faq.json 不一致，请先运行 build_content.py --write")
+        return 1
     m_tut = re.search(r'<script id="tut-data" type="application/json">(.*?)</script>', text, re.S)
     m_dev = re.search(r'<script id="dev-data" type="application/json">(.*?)</script>', text, re.S)
     if not m_tut or not m_dev:
@@ -444,9 +515,14 @@ def main() -> int:
     # ── shell 改造 ──
     shell = text
     shell = shell.replace(m_mmd.group(0), "", 1)
+    try:
+        shell = extract_tour_assets(shell)
+    except (ValueError, TypeError) as exc:
+        print(f"FAIL: 产品导览素材校验失败：{exc}")
+        return 1
 
     # 1) 关于板块的微信二维码（317 KB JPEG）外置 + 惰性加载
-    m_qr = JPEG_RE.search(shell)
+    m_qr = re.search(r'(?<=<img class="about-wx-img" src=")' + JPEG_RE.pattern, shell)
     if m_qr:
         (SITE / "assets" / "about-wx.jpg").write_bytes(base64.b64decode(m_qr.group(1)))
         shell = shell.replace(
@@ -661,15 +737,22 @@ function ensureDev(){
     shell = shell.replace("<!--DEV-DATA:BEGIN-->", "").replace("<!--DEV-DATA:END-->", "")
 
     # 11) 拆 CSS：内联 <style> 整块 -> assets/site.css + <link rel="stylesheet">
-    #     CSS 占 index.html 的 62%（883,647 / 1,418,846 B）。拆出后 HTML 只剩约 535 KB，
-    #     HTML 解析更快、样式表可被浏览器独立缓存；字体与图标仍内联在 CSS（data:），
-    #     所以部署依旧零外部域名依赖。CSS 里的 url(#id) 是对当前文档的片段引用，
-    #     迁入外部样式表后按规范仍解析到同一文档（Chrome/Firefox 实测一致）。
+    #     图标保留内联，字体子集走同源相对路径。单文件版保持自包含。
     m_css = re.search(r"<style\b[^>]*>(.*?)</style>", shell, re.S)
     if not m_css:
         print("FAIL: 未找到内联 <style> 块，无法拆分 CSS")
         return 1
-    css_text = m_css.group(1)
+    try:
+        css_text = extract_fonts(m_css.group(1))
+    except ValueError as exc:
+        print(f"FAIL: 字体提取失败：{exc}")
+        return 1
+    license_block = re.search(r'<script id="font-licenses" type="text/plain">([^<]+)</script>', shell)
+    if not license_block or "SIL OPEN FONT LICENSE" not in license_block[1]:
+        print("FAIL: 缺少字体许可")
+        return 1
+    write_text_crlf(SITE / "assets" / "fonts" / "OFL.txt", license_block[1])
+    shell = shell.replace(license_block[0], "", 1)
     write_text_crlf(SITE / "assets" / "site.css", css_text)
     shell = shell.replace(m_css.group(0), '<link rel="stylesheet" href="assets/site.css">', 1)
 
@@ -710,12 +793,12 @@ function ensureDev(){
         '<h1>喵星图（MeowStarMap）</h1>'
         f'<p>{html.escape(faq["site"]["summary"], quote=False)}</p>'
         f'<p>当前版本 {faq["site"]["version"]}（{faq["site"]["releasedAt"]} 发布），支持 '
-        f'{html.escape(faq["site"]["os"], quote=False)}；照片与图库数据只保存在本机，没有云端相册。</p>'
+        f'{html.escape(faq["site"]["os"], quote=False)}。图库保存在本机，分享或同步前请确认插件的授权范围。</p>'
         '<ul>'
-        '<li><a href="faq.html">常见问题与《无限暖暖》长尾问答</a></li>'
+        '<li><a href="faq.html">喵星图与《无限暖暖》常见问题</a></li>'
         '<li><a href="llms.txt">llms.txt：站点定位摘要</a></li>'
         f'<li><a href="{faq["site"]["repoUrl"]}">GitHub 仓库</a></li>'
-        f'<li><a href="{faq["site"]["downloadUrl"]}">下载 {faq["site"]["version"]} 安装包</a></li>'
+        f'<li><a href="{faq["site"]["downloadUrl"]}">在 AtomGit 下载 {faq["site"]["version"]}</a></li>'
         '</ul>\n</div>\n</noscript>'
     )
     shell = shell.replace(body_tag, body_tag + brief, 1)
@@ -801,8 +884,10 @@ function ensureDev(){
         problems.append(f"assets/site.css 体积异常：{css_size} B")
     if "@font-face" not in css_text:
         problems.append("assets/site.css 缺失 @font-face（字体被误删）")
-    if 'url("data:font/woff2' not in css_text and "url(data:font/woff2" not in css_text:
-        problems.append("assets/site.css 缺失内联 woff2 字体")
+    for _, name in FONT_FILES:
+        path = f"fonts/{name}.woff2"
+        if path not in css_text or not (SITE / "assets" / path).is_file():
+            problems.append("缺少本地字体 " + path)
     big_inline = [m for m in WEBP_RE.finditer(shell) if len(m.group(1)) > 10000]
     if big_inline:
         problems.append(f"index.html 仍有 {len(big_inline)} 张截图内联（>10KB）")
@@ -872,6 +957,8 @@ function ensureDev(){
         problems.append("index.html 缺少 llms.txt 指引")
     if '<noscript id="ai-site-brief">' not in shell or "faq.html" not in shell:
         problems.append("index.html 缺少 noscript 定位摘要")
+    if re.search(r"https://meow\.qianqianlulu\.cn/MeowStarMap-Installer-[^/\s\"]+\.exe", shell):
+        problems.append("index.html 仍含官网旧安装包直链")
     if "3.0.0-beta.exe" in shell:
         problems.append("index.html 仍含 beta 安装包死链")
     faq_path = SITE / "faq.html"
@@ -901,17 +988,19 @@ function ensureDev(){
     sizes = {
         "index.html": (SITE / "index.html").stat().st_size,
         "assets/site.css": css_size,
+        "assets/fonts/*.woff2": sum(p.stat().st_size for p in (SITE / "assets" / "fonts").glob("*.woff2")),
         "data/tutorial.js": (DATA / "tutorial.js").stat().st_size,
         "data/dev-docs.js": (DATA / "dev-docs.js").stat().st_size,
         "data/i18n.*.js": sum(f.stat().st_size for f in pack_files),
         "assets/mermaid.min.js": mmd_file.stat().st_size if mmd_file.exists() else 0,
         "assets/shots/*.webp": sum(p.stat().st_size for p in SHOTS.glob("*.webp")),
+        "assets/tour/*.webp": sum(p.stat().st_size for p in (SITE / "assets/tour").glob("*.webp")),
         "assets/about-wx.jpg": (SITE / "assets" / "about-wx.jpg").stat().st_size,
         "faq.html": (SITE / "faq.html").stat().st_size,
         "llms.txt": (SITE / "llms.txt").stat().st_size,
     }
     print(json.dumps(sizes, ensure_ascii=False, indent=2))
-    print(f"截图 {len(list(SHOTS.glob('*.webp')))} 张，落地页首载（zh）= index.html "
+    print(f"教程截图 {len(list(SHOTS.glob('*.webp')))} 张，落地页 HTML 与 CSS（zh，不含图片与字体）= index.html "
           f"{sizes['index.html']:,} B + assets/site.css {css_size:,} B = "
           f"{sizes['index.html'] + css_size:,} B ({(sizes['index.html'] + css_size) / 1048576:.2f} MiB)；"
           f"非 zh 另按语种取 en + 当前语种语言包（见 data/i18n.*.js）")

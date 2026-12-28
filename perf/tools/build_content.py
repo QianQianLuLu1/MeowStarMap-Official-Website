@@ -23,6 +23,7 @@ BLOCK_RE = re.compile(
 )
 
 FAQ_ALLOWED_HOSTS = {
+    "atomgit.com",
     "github.com",
     "plugin.qianqianlulu.cn",
     "meow.qianqianlulu.cn",
@@ -137,6 +138,8 @@ def _faq_url_allowed(raw: object) -> bool:
         return False
     if parsed.hostname not in FAQ_ALLOWED_HOSTS:
         return False
+    if parsed.hostname == "atomgit.com":
+        return raw == "https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases"
     if parsed.hostname == "github.com":
         return parsed.path.startswith("/QianQianLuLu1/MeowStarMap")
     return True
@@ -189,6 +192,32 @@ def validate_faq(faq: dict) -> None:
         raise ValueError("site.faqUrl must be https://meow.qianqianlulu.cn/faq.html")
     if "3.0.0-beta" in site["downloadUrl"]:
         raise ValueError("site.downloadUrl must not point to the removed beta installer")
+    if urlparse(site["downloadUrl"]).hostname != "atomgit.com":
+        raise ValueError("site.downloadUrl must be the project's AtomGit releases page")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", site.get("developmentVersion", "")):
+        raise ValueError("invalid developmentVersion")
+    if not FAQ_DATE_RE.match(site.get("marketAsOf", "")):
+        raise ValueError("invalid marketAsOf")
+    features = site.get("featureList")
+    if not isinstance(features, list) or not features:
+        raise ValueError("missing software featureList")
+    for feature in features:
+        _faq_check_text(feature, "featureList", 4, 160)
+    plugins = site.get("marketPlugins")
+    if not isinstance(plugins, list) or not plugins:
+        raise ValueError("missing marketPlugins")
+    plugin_ids = set()
+    for plugin in plugins:
+        pid = plugin.get("id", "")
+        if not re.fullmatch(r"[a-z0-9.-]+", pid) or pid in plugin_ids:
+            raise ValueError(f"invalid or duplicate plugin id: {pid}")
+        plugin_ids.add(pid)
+        _faq_check_text(plugin.get("name"), f"{pid}.name", 2, 64)
+        if plugin.get("group") not in ("organize", "create", "record", "share", "tools"):
+            raise ValueError(f"invalid group for {pid}")
+        for version in (plugin.get("version", ""), plugin.get("bundled", "0.0.0")):
+            if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+                raise ValueError(f"invalid version for {pid}")
     if not FAQ_DATE_RE.match(site["releasedAt"]):
         raise ValueError("site.releasedAt must be YYYY-MM-DD")
     facts = site.get("facts")
