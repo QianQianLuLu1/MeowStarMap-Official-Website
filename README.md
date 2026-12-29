@@ -28,10 +28,16 @@
 | `#/identity` · `#/dev` | 身份选择与开发者工作区，含 22 篇文档和 3 张 Mermaid 图 |
 | `#/tutorial` · `#/mX` · `#/mX/mYpZ` · `#/all` | 历史教程已下架，旧链接返回首页 |
 
+## 交互与动效
+
+首页、功能演示、导航、弹窗和开发者工作区使用同一套交互节奏。图库支持在移动途中再次切换布局。切换语言时保留展开的内容，系统开启减少动态效果后直接显示最终状态。周年庆仍由访客点击进入，普通模式保留原有演出。
+
+实现边界、组件维护和验证步骤见 [R74 交互动效](docs/plans/R74-motion.md)。
+
 ## 交付与维护
 
-- 单文件源 `Meow Star Map 官网.html` 约 **26.23 MiB**，内嵌导览、字体、词典、FAQ、历史教程素材和 Mermaid 运行时，可离线双击。直接打开本地文件或通过回环地址预览时跳过百度统计。
-- [部署目录](site/README.md)由 `perf/tools/build_site.py` 生成。HTML 与 CSS 合计 **0.80 MiB**，字体与演示图片从本站按需加载，开发文档和 Mermaid 独立加载。48 张历史教程截图与 3.0 导览分开管理。
+- 单文件源 `Meow Star Map 官网.html` 约 **26.17 MiB**，内嵌导览、字体、词典、FAQ、历史教程素材和 Mermaid 运行时，可离线双击。直接打开本地文件或通过回环地址预览时跳过百度统计。
+- [部署目录](site/README.md)由 `perf/tools/build_site.py` 生成。HTML 与 CSS 合计 **0.74 MiB**，字体与演示图片从本站按需加载，开发文档和 Mermaid 独立加载。48 张历史教程截图与 3.0 导览分开管理。
 - [FAQ 和产品资料](content/faq.json)、[开发文档](content/dev-docs.json)、[历史教程](content/tutorial.json)由 `build_content.py` 注入单文件。[外语词典](locales/README.md)由 `build_i18n.py` 注入。
 
 ## 本地运行
@@ -39,7 +45,7 @@
 无需安装任何依赖、无需构建：
 
 1. 直接用浏览器打开 `Meow Star Map 官网.html` 即可（`file://` 协议完整可用）。
-2. 线上部署请用多文件版 `site/`（HTML 与 CSS 合计 0.80 MiB，开发者文档与 Mermaid 运行时按需加载）：
+2. 线上部署请用多文件版 `site/`（HTML 与 CSS 合计 0.74 MiB，开发者文档与 Mermaid 运行时按需加载）：
    `python perf/tools/build_site.py` 重新生成，或直接部署已入库的 `site/`。
 3. 如需 HTTP 方式访问，在本目录起静态服务器即可，例如：
 
@@ -79,6 +85,7 @@
 | `perf/tools/build_site.py` | 由单文件生成多文件版 `site/`。拆出数据、字体、导览、教程图片和 Mermaid，生成 robots.txt、sitemap.xml、faq.html、llms.txt |
 | `perf/tools/test_i18n.mjs` | 六语全场景回归（首帧/切换/RTL/复数/布局；直接驱动本机 Chrome） |
 | `tests/persistent_nav_check.mjs` | 导航、FAQ、移动菜单、产品演示和下载回归，可用 `--tour-only` 单测导览 |
+| `tests/motion_check.mjs` | 动效中断、焦点、触屏、语言切换、减少动态效果、静态 FAQ 与周年庆回归 |
 | `tests/look_menu_glass_check.mjs` | 顶栏「视觉风格」弹窗 iOS 毛玻璃回归（视觉/交互/降级；`--target site\|single`） |
 | `tests/mermaid_render_check.mjs` | 开发者文档 Mermaid 渲染回归（渲染/交互/失败回退；`--target site\|single`） |
 | `tests/robots_sitemap_check.mjs` | AI 爬虫抓取策略回归（robots 放行 / sitemap 校验 / 生成器一致性；`node --test`） |
@@ -99,6 +106,9 @@ python perf/tools/build_i18n.py --write      # 注入单文件
 python perf/tools/build_site.py              # 再生 site/
 node --test tests/robots_sitemap_check.mjs
 node --test tests/ai_faq_check.mjs
+node tests/motion_check.mjs --target site
+node tests/motion_check.mjs --target single
+node tests/motion_check.mjs --target site --standalone-only --webgl --full-intro  # 软件 WebGL 与原速开场
 node tests/look_menu_glass_check.mjs --target site
 node tests/look_menu_glass_check.mjs --target single
 node tests/persistent_nav_check.mjs --target site
@@ -149,7 +159,8 @@ CODE_OF_CONDUCT.md        行为准则
 
 | 资产 | 来源 | 许可证 |
 |------|------|--------|
-| GSAP 3.13.0（核心 + ScrollTrigger） | GreenSock | [GreenSock Standard License](https://gsap.com/standard-license) |
+| GSAP 3.13.0（核心） | GreenSock | [GreenSock Standard License](https://gsap.com/standard-license) |
+| morphdom 2.7.8（UMD 内嵌） | [patrick-steele-idem/morphdom](https://github.com/patrick-steele-idem/morphdom) | [MIT](https://github.com/patrick-steele-idem/morphdom/blob/v2.7.8/LICENSE) |
 | i18next 23.16.8（UMD 内嵌） | i18next（unpkg `i18next@23.16.8`） | MIT |
 | Mermaid 11.12.2（单文件内嵌 / 多文件 `assets/mermaid.min.js`） | mermaid-js/mermaid | MIT |
 | Inter v4.1 可变字体 | rsms/inter | [SIL OFL 1.1](site/assets/fonts/OFL.txt) |

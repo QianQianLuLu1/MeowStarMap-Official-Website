@@ -15,163 +15,12 @@
  *   CHROME=/path/to/chrome node tests/persistent_nav_check.mjs
  */
 
-import { spawn } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
-import { homedir, tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(HERE, "..");
-const argv = process.argv.slice(2);
-const target = argv.includes("--target") ? argv[argv.indexOf("--target") + 1] : "site";
-
-function findChrome() {
-  const cands = [];
-  if (process.env.CHROME) cands.push(process.env.CHROME);
-  const pw = join(homedir(), "AppData", "Local", "ms-playwright");
-  if (existsSync(pw)) {
-    for (const d of readdirSync(pw).filter((x) => x.startsWith("chromium-")).sort().reverse()) {
-      cands.push(join(pw, d, "chrome-win64", "chrome.exe"));
-      cands.push(join(pw, d, "chrome-win", "chrome.exe"));
-      cands.push(join(pw, d, "chrome-linux", "chrome"));
-      cands.push(join(pw, d, "chrome-mac", "Chromium.app", "Contents", "MacOS", "Chromium"));
-    }
-  }
-  cands.push(
-    "C:/Program Files/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
-    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-    "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
-    "/usr/bin/google-chrome",
-    "/usr/bin/chromium",
-    "/usr/bin/chromium-browser",
-    "/opt/google/chrome/chrome",
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-  );
-  return cands.find((p) => existsSync(p)) || "";
-}
-
-const CHROME = findChrome();
-const PAGE_PATH = target === "single"
-  ? resolve(ROOT, "Meow Star Map 官网.html")
-  : resolve(ROOT, "site", "index.html");
-const BASE_URL = pathToFileURL(PAGE_PATH).href;
-
-if (!CHROME) {
-  console.error("FAIL 找不到 Chromium/Chrome（用 CHROME= 指定路径）");
-  process.exit(1);
-}
-if (!existsSync(PAGE_PATH)) {
-  console.error("FAIL 找不到页面：" + PAGE_PATH);
-  process.exit(1);
-}
-
-/* ── 最小 CDP 客户端 ── */
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const PORT = 9600 + Math.floor(Math.random() * 300);
-const profile = join(tmpdir(), `msm-nav-test-${process.pid}`);
-let chrome, ws, seq = 0;
-const pending = new Map();
-
-function send(method, params = {}) {
-  return new Promise((res, rej) => {
-    const i = ++seq;
-    pending.set(i, { res, rej });
-    ws.send(JSON.stringify({ id: i, method, params }));
-  });
-}
-
-async function evaluate(expression) {
-  const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
-  if (r.result?.exceptionDetails) {
-    throw new Error(r.result.exceptionDetails.exception?.description || r.result.exceptionDetails.text || "evaluate failed");
-  }
-  return r.result?.result?.value;
-}
-
-async function launch() {
-  chrome = spawn(
-    CHROME,
-    [
-      "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-      "--disable-extensions", "--allow-file-access-from-files",
-      "--window-size=1440,900", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-      "about:blank",
-    ],
-    { stdio: ["ignore", "pipe", "pipe"] },
-  );
-  chrome.stderr.on("data", () => {});
-  for (let i = 0; i < 100; i++) {
-    try { await fetch(`http://127.0.0.1:${PORT}/json/version`); break; } catch { await sleep(120); }
-  }
-  const tgt = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: "PUT" })).json();
-  ws = new WebSocket(tgt.webSocketDebuggerUrl);
-  await new Promise((r) => ws.addEventListener("open", r, { once: true }));
-  ws.addEventListener("message", (ev) => {
-    const m = JSON.parse(ev.data);
-    if (m.id && pending.has(m.id)) {
-      const { res, rej } = pending.get(m.id);
-      pending.delete(m.id);
-      if (m.error) rej(new Error(m.error.message)); else res(m);
-    }
-  });
-  await send("Page.enable");
-  await send("Runtime.enable");
-  await send("Page.addScriptToEvaluateOnNewDocument", {
-    source: `
-window.__pageErrors = [];
-window.addEventListener('error', function(e){ window.__pageErrors.push(String(e.message || e.error || 'error')); });
-window.addEventListener('unhandledrejection', function(e){ window.__pageErrors.push('rejection:' + String(e.reason)); });
-`,
-  });
-}
-
-async function viewport(width, height = 900) {
-  await send("Emulation.setDeviceMetricsOverride", {
-    width, height, deviceScaleFactor: 1, mobile: width < 700,
-  });
-}
+import { argv, target, BASE_URL, CHROME, sleep, launch, closeBrowser, send, evaluate, viewport, goto, waitRoute } from "./browser_session.mjs";
 
 const results = [];
 function record(name, ok, detail) {
   results.push({ name, ok, detail });
   console.log(`${ok ? "PASS" : "FAIL"} ${name}${ok || !detail ? "" : "  → " + detail}`);
-}
-
-const EXPECTED_VIEW = (hash) => {
-  if (hash === "#/identity") return "identity";
-  if (hash === "#/dev" || hash.startsWith("#/dev/")) return "dev";
-  return "landing";
-};
-
-async function waitRoute(hash, timeout = 9000) {
-  const t0 = Date.now();
-  const view = EXPECTED_VIEW(hash);
-  while (Date.now() - t0 < timeout) {
-    const st = await evaluate(`(() => {
-      const app = document.getElementById('app');
-      return {
-        ready: document.readyState,
-        h: location.hash || '#/',
-        view: document.body ? document.body.dataset.view : '',
-        appReady: !!app && !app.querySelector('.skel') && !/加载中/.test(app.textContent || '') && app.children.length > 0
-      };
-    })()`);
-    if (st.ready === "complete" && st.h === hash && st.view === view && st.appReady) {
-      await sleep(180);
-      return;
-    }
-    await sleep(80);
-  }
-  const diag = await evaluate(`JSON.stringify({h:location.hash,view:document.body&&document.body.dataset.view,text:(document.getElementById('app')||{}).textContent&&document.getElementById('app').textContent.slice(0,120)})`);
-  throw new Error(`waitRoute 超时 ${hash} ${diag}`);
-}
-
-async function goto(hash) {
-  await send("Page.navigate", { url: BASE_URL + hash });
-  await waitRoute(hash);
 }
 
 const CAPTURE_JS = `(() => {
@@ -954,8 +803,8 @@ async function testProductTour() {
 /* ── 主流程 ── */
 async function main() {
   console.log(`R67 常驻任务栏回归 · 目标 ${target} · Chrome ${CHROME}`);
-  await launch();
   try {
+    await launch();
     if (!argv.includes("--tour-only")) {
       await testRouteConsistency();
       await testSwitchTrace();
@@ -968,8 +817,7 @@ async function main() {
   } catch (e) {
     record("测试运行未抛异常", false, e && e.stack ? e.stack.split("\n").slice(0, 3).join(" | ") : String(e));
   } finally {
-    try { ws.close(); } catch {}
-    try { chrome.kill("SIGKILL"); } catch {}
+    await closeBrowser();
   }
   const failed = results.filter((r) => !r.ok);
   console.log(`\n合计 ${results.length} 项：PASS ${results.length - failed.length} / FAIL ${failed.length}`);

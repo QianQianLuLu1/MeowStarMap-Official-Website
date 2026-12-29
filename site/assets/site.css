@@ -329,23 +329,21 @@ body[data-view="dev"] .sb-pages a.active::before{background:var(--dvc)}
 .dev-plan li{margin:8px 0}
 .dev-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:34px}
 .dev-actions .alllink{font-size:14px;padding:8px 16px}
-/* 视图切换入场：R64 起改由 R64-SPATIAL-UI 以「触发元素矩形」为锚点缩放，
-   不再播放无空间来源的 viewIn 位移淡入；低动效降级规则保留 */
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  html{scroll-behavior:auto}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* 骨架屏：首屏灰块 + 图片占位外壳（低动效模式由 reduce 规则自动停用动画） */
 .skel-wrap{max-width:900px;margin:0 auto;padding:0 var(--sp-2)}
-.skel{border-radius:var(--r-md);background:linear-gradient(100deg,#e9edf3 40%,#f5f7fb 50%,#e9edf3 60%);background-size:200% 100%;animation:skelShimmer 1.5s linear infinite}
+.skel{border-radius:var(--r-md);background:#ebeef4}
 .skel-hero{height:230px;border-radius:var(--r-lg);margin-bottom:var(--sp-6)}
 .skel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-5);margin-bottom:var(--sp-5)}
 .skel-card{height:150px}
 .skel-line{height:18px;border-radius:8px;margin-bottom:var(--sp-3)}
-@keyframes skelShimmer{to{background-position:-200% 0}}
+@keyframes skelPulse{50%{opacity:.6}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .skel,.img-shell::before{animation:skelPulse 1.6s ease-in-out var(--motion-state) 3}
+}
 .img-shell{position:relative;display:block;overflow:hidden;border-radius:var(--r-md);background:#eceff4;min-height:96px}
-.img-shell::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);background-size:200% 100%;animation:skelShimmer 1.5s linear infinite}
-.img-shell img{opacity:0;transition:opacity .35s ease;display:block;width:100%;height:auto}
+.img-shell::before{content:"";position:absolute;inset:0;pointer-events:none;background:#ffffff59}
+.img-shell img{opacity:0;transition:opacity var(--motion-enter) var(--motion-ease);display:block;width:100%;height:auto}
 .img-shell.ld img{opacity:1}
 /* 插画空状态：搜索无结果 / 开发者工作台筹备中（低动效模式无动画依赖） */
 .empty-ill{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);padding:var(--sp-5) var(--sp-4);text-align:center}
@@ -436,7 +434,6 @@ body[data-view="dev"] .mc-emoji,body[data-view="dev"] .q-emoji,body[data-view="d
 .ms-cover{overflow:hidden}
 .ms-cover img{transition:transform .5s var(--ease)}
 .ms-card:hover .ms-cover img{transform:scale(1.045)}
-/* R64：删除 cardIn 逐卡入场（无空间锚点的凭空淡入）；卡片随所属页面一起做锚点缩放 */
 .ms-desc{margin-top:7px}
 .ms-count{margin-top:11px}
 /* P3 液态玻璃精修：边缘高光 / 液态渐变（仅玻璃可用时生效，不破坏 @supports 回退）/ 焦点柔光圈 */
@@ -461,10 +458,7 @@ body[data-view="dev"] .mc-emoji,body[data-view="dev"] .q-emoji,body[data-view="d
 /* P4 空状态微调 */
 .empty-ill b{font-size:15px}
 .empty-ill span{font-size:13px}
-/* ═══ 三次精修层（2026-09-27）：P5 动效引擎 / P6 阅读体验 / P7 液态玻璃 / P8 骨架空态；回滚=删除 P5..P8 各分区与 MOTION 块 ═══ */
-/* P5 动效引擎接管：仅 GSAP 初始化成功（html.g-ok）时停用既有入场动画，由 GSAP 统一编排；失败自动回落 */
-html.g-ok #app>.wrap,html.g-ok #app>.allwrap,html.g-ok #app>.gate{animation:none}
-html.g-ok .cover-grid .ms-card{animation:none}
+/* ═══ 三次精修层（2026-09-27）：P6 阅读体验 / P7 液态玻璃 / P8 骨架空态 ═══ */
 /* P6 阅读进度条（顶栏下沿 2px 渐变，scaleX 驱动）与返回顶部玻璃钮 */
 #readbar{position:fixed;left:0;right:0;top:50px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ac),#8a5cf6);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;z-index:81}
 body[data-view="dev"] #readbar{background:linear-gradient(90deg,var(--dvc),#38bdf8)}
@@ -475,21 +469,6 @@ body[data-view="dev"] #readbar{background:linear-gradient(90deg,var(--dvc),#38bd
 body[data-view="dev"] #totop{color:var(--dvc-deep)}
 body[data-view="identity"] #totop,body[data-view="identity"] #readbar{display:none}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){#totop{background:var(--card)}}
-/* P6 卡片指针聚光灯：径向柔光跟随指针（精确指针设备 + g-ok 才启用） */
-@media (hover:hover) and (pointer:fine){
-html.g-ok .ms-card,html.g-ok .mod-card,html.g-ok .pagecard,html.g-ok .quick,html.g-ok .step,html.g-ok .gate-role{position:relative}
-html.g-ok .ms-card::after,html.g-ok .mod-card::after,html.g-ok .pagecard::after,html.g-ok .quick::after,html.g-ok .step::after,html.g-ok .gate-role::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 65%);opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
-html.g-ok .ms-card:hover::after,html.g-ok .mod-card:hover::after,html.g-ok .pagecard:hover::after,html.g-ok .quick:hover::after,html.g-ok .step:hover::after,html.g-ok .gate-role:hover::after{opacity:1}
-}
-/* P7 液态玻璃环境光斑漂移层（#bg-blobs 由增强脚本注入；z-index:-2 位于 body::before 静态光斑之后） */
-#bg-blobs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-#bg-blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
-#bg-blobs .b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:radial-gradient(circle at 35% 35%,rgba(47,111,237,.20),transparent 65%);animation:blobA 46s ease-in-out infinite alternate}
-#bg-blobs .b2{width:40vmax;height:40vmax;right:-10vmax;top:-8vmax;background:radial-gradient(circle at 60% 40%,rgba(138,92,246,.17),transparent 65%);animation:blobB 52s ease-in-out infinite alternate}
-#bg-blobs .b3{width:44vmax;height:44vmax;right:-8vmax;bottom:-16vmax;background:radial-gradient(circle at 45% 45%,rgba(255,122,178,.14),transparent 65%);animation:blobA 58s ease-in-out infinite alternate-reverse}
-#bg-blobs .b4{width:36vmax;height:36vmax;left:-6vmax;bottom:-10vmax;background:radial-gradient(circle at 50% 50%,rgba(56,178,232,.15),transparent 65%);animation:blobB 49s ease-in-out infinite alternate-reverse}
-@keyframes blobA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(9vmax,6vmax,0) scale(1.12)}}
-@keyframes blobB{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-8vmax,7vmax,0) scale(.95)}}
 /* P7 滚动后顶栏玻璃增强（JS 挂 .scrolled） */
 #topbar.scrolled{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 6px 24px rgba(30,40,60,.10);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
 /* P7 首页/工作台画布玻璃化：环境光透入；详情阅读页保持实底护眼；不支持玻璃时零变化 */
@@ -514,8 +493,7 @@ body[data-view="home"] .hero,body[data-view="dev"] .dev-hero{background:linear-g
 .flt-empty{margin:18px 0 8px}
 .flt-empty .alllink{appearance:none;font-family:inherit;cursor:pointer;border:none;margin-top:6px}
 /* 动态装饰不参与打印与低动效 */
-@media print{#readbar,#totop,#bg-blobs{display:none!important}}
-@media (prefers-reduced-motion:reduce){#bg-blobs{display:none}}
+@media print{#readbar,#totop{display:none!important}}
 
 /* ═══ 四次精修层（2026-09-27）：P9 排印留白 / P10 形状统一 / P11 液态玻璃 v2 / P12 微交互。
    仅层叠覆盖既有规则，零功能改动、零 JS 改动；回滚 = 删除本区块（自本注释至样式表末尾）。 ═══ */
@@ -559,10 +537,8 @@ body[data-view="home"] .hero,body[data-view="dev"] .dev-hero{background:linear-g
   body[data-view="home"] .hero{background:linear-gradient(135deg,#eaf1ff 0%,#f7faff 55%,#fff 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
   body[data-view="dev"] .dev-hero{background:linear-gradient(135deg,#f4eeff 0%,#faf8ff 55%,#fff 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
   .gate-role::before{display:none}
-  #bg-blobs{display:none}
 }
 /* ── P12 微交互补全：全部仅 transform/opacity 驱动（不触发布局），prefers-reduced-motion 全局规则自动使其静止 ── */
-/* R64：删除 dropIn 无锚点入场（搜索下拉当前未挂载；如启用由 R64 锚定到输入框） */
 #searchdrop .sr{transition:background-color .15s var(--ease),transform .15s var(--ease)}
 #searchdrop .sr:hover{transform:translateX(2px)}
 .sb-home,.sb-all,.sb-modlink,.sb-pages a{transition:background-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
@@ -845,9 +821,6 @@ code,.d-fileref,.dm-chip,.d-code{overflow-wrap:anywhere}
   .dev-stats .stat{box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 }
 
-/* ── P16 骨架屏 v3：微光扫过节奏与对比度柔化 / 形状体系对齐（线元素圆角对齐 P10 小件 10px） ── */
-.skel{background:linear-gradient(100deg,#ebeef4 40%,#f6f8fc 50%,#ebeef4 60%);background-size:200% 100%;animation:skelShimmer 1.6s linear infinite}
-.img-shell::before{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);background-size:200% 100%;animation:skelShimmer 1.6s linear infinite}
 .skel-line{border-radius:var(--r-sm)}
 
 /* ── P16 空状态 v3：插画柔光晕底 / 过滤空态升级为虚线占位卡 / noscript 提示卡（沿用 .is-empty 虚线语言） ── */
@@ -969,17 +942,10 @@ html[data-theme="dark"] #topbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0
 html[data-theme="dark"] .gate-role{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 1px 0 rgba(255,255,255,.14),var(--sh-1)}
 html[data-theme="dark"] .gate-role:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),var(--sh-ac)}
 html[data-theme="dark"] .dev-stats .stat{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.10)}
-/* 指针聚光灯（P6）：暗色改冷蓝低辉光（伪元素仅在 html.g-ok 下生成，此处仅换色） */
-html[data-theme="dark"] .ms-card::after,html[data-theme="dark"] .mod-card::after,html[data-theme="dark"] .pagecard::after,html[data-theme="dark"] .quick::after,html[data-theme="dark"] .step::after,html[data-theme="dark"] .gate-role::after{background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(141,177,255,.10),transparent 65%)}
-/* 环境光斑漂移层（P7）：暗色同构 */
-html[data-theme="dark"] #bg-blobs .b1{background:radial-gradient(circle at 35% 35%,rgba(91,141,255,.17),transparent 65%)}
-html[data-theme="dark"] #bg-blobs .b2{background:radial-gradient(circle at 60% 40%,rgba(167,139,255,.15),transparent 65%)}
-html[data-theme="dark"] #bg-blobs .b3{background:radial-gradient(circle at 45% 45%,rgba(255,122,178,.10),transparent 65%)}
-html[data-theme="dark"] #bg-blobs .b4{background:radial-gradient(circle at 50% 50%,rgba(56,178,232,.13),transparent 65%)}
 /* 骨架 / 图片外壳 / 空态 */
-html[data-theme="dark"] .skel{background:linear-gradient(100deg,#1b2334 40%,#232c42 50%,#1b2334 60%)}
+html[data-theme="dark"] .skel{background:#232c42}
 html[data-theme="dark"] .img-shell{background:#10151f}
-html[data-theme="dark"] .img-shell::before{background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.06) 50%,transparent 60%)}
+html[data-theme="dark"] .img-shell::before{background:#ffffff0f}
 html[data-theme="dark"] .img-shell.is-err{background:linear-gradient(160deg,#141a28,#10151f)}
 html[data-theme="dark"] .empty-ill svg{background:radial-gradient(circle at 30% 25%,#1e2740,#141a28 72%);box-shadow:0 4px 14px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.06)}
 /* 增强脚本内联插画的三种硬编码描边/填充（属性选择器精准换色，不动 JS 字符串） */
@@ -995,7 +961,6 @@ html[data-theme="dark"] .flt-empty{background:linear-gradient(160deg,#141b2b,#10
   html[data-theme="dark"] body[data-view="home"] .hero{background:linear-gradient(135deg,#1a2440 0%,#151b2e 55%,#121828 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
   html[data-theme="dark"] body[data-view="dev"] .dev-hero{background:linear-gradient(135deg,#231c44 0%,#191531 55%,#131022 100%);backdrop-filter:none;-webkit-backdrop-filter:none}
   html[data-theme="dark"] .gate-role::before{display:none}
-  html[data-theme="dark"] #bg-blobs{display:none}
   html[data-theme="dark"] #searchbox,html[data-theme="dark"] .dev-filter{background-color:#10151f;backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 } /* ── @media screen（深色主题作用域结束）：打印永不沾深色 ── */
@@ -1032,13 +997,7 @@ body[data-view="dev"] .mod-card:hover{background-image:linear-gradient(var(--car
   #app,#app *{opacity:1!important;transform:none!important}
 }
 
-/* ═══ 八次精修层（2026-09-30）：P21 令牌扩展与状态补全 / P22 Toast 通知 / P23 漂浮几何氛围·滚动视差 / P24 前轮遗留。
-   依赖：ATM-UI 块（body 末尾，注入 #atmos 几何体层）与 TOAST-UI 块（body 末尾，window.__toast）；
-   ENHANCE 块内「R8 P23」增量提供滚动视差接线；THEME-UI 块内「R8 P22」增量提供主题切换反馈。
-   令牌模型沿袭 R7：新令牌 :root 声明，深色在 @media screen 包裹的 html[data-theme="dark"] 内重声明（打印天然回浅色省墨）。
-   降级链：prefers-reduced-motion 静止装饰动效（Toast 仅余透明度过渡）；prefers-reduced-transparency 隐藏氛围层、Toast 回实底；
-   @supports backdrop-filter 守卫玻璃 Toast；@media print 隐藏 #atmos/#toast。
-   回滚 = 删除本区块 + ATM-UI / TOAST-UI 两标记块 + THEME-UI / ENHANCE 块内 R8 增量（均有「R8 P2x」注释标记）。 ═══ */
+/* 状态令牌、静态氛围和通知，交互时序见 R74。 */
 
 /* ── P21-0 状态令牌：焦点环 / 禁用 / 校验（沿袭既有令牌命名风格，双主题作用域与 R7 一致） ── */
 :root{--focus-ring:var(--ac);--state-op:.45;--invalid:#d6455a;--invalid-soft:rgba(214,69,90,.14)}
@@ -1065,9 +1024,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:var(--s
 html[data-theme="dark"]{--toast-bg:rgba(22,28,42,.92);--toast-bd:rgba(90,110,150,.32)}
 }
 #toast{position:fixed;left:50%;bottom:34px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);transform:translateX(-50%);pointer-events:none}
-.toast-item{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 48px));padding:11px 18px;border:1px solid var(--toast-bd);border-radius:var(--r-full);background:var(--toast-bg);color:var(--tx);box-shadow:var(--sh-3);font-size:14px;line-height:1.5;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .3s var(--ease),transform .42s var(--ease)}
-.toast-item.in{opacity:1;transform:translateY(0) scale(1)}
-.toast-item.out{opacity:0;transform:translateY(10px) scale(.97);transition-duration:.24s,.26s}
+.toast-item{pointer-events:none;display:inline-flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 48px));padding:11px 18px;border:1px solid var(--toast-bd);border-radius:var(--r-full);background:var(--toast-bg);color:var(--tx);box-shadow:var(--sh-3);font-size:14px;line-height:1.5}
 .toast-dot{flex:none;width:8px;height:8px;border-radius:var(--r-full);background:var(--ac);box-shadow:0 0 0 4px var(--ac-soft)}
 .toast-item.t-dv .toast-dot{background:var(--dvc);box-shadow:0 0 0 4px var(--dvc-soft)}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -1075,26 +1032,21 @@ html[data-theme="dark"]{--toast-bg:rgba(22,28,42,.92);--toast-bd:rgba(90,110,150
   html[data-theme="dark"] .toast-item{background:rgba(22,28,42,.72)}
 }
 @media (pointer:coarse){.toast-item{padding:13px 20px}}
-@media (prefers-reduced-motion:reduce){.toast-item{transition:opacity .25s linear;transform:none}.toast-item.in,.toast-item.out{transform:none}}
 @media (prefers-reduced-transparency:reduce){.toast-item{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}html[data-theme="dark"] .toast-item{background:var(--card)}}
 @media (max-width:767px){#toast{bottom:24px}}
 
-/* ── P23 漂浮几何氛围层（ATM-UI 块注入 #atmos：5 件几何体，z-index:-2 与 #bg-blobs 同域、DOM 序在其后；
-   容器上下各预留 140px 视差余量，位移上限 120px 由 ENHANCE 增量保证） ── */
+/* P23 几何背景，尊重外观和减少透明度偏好。 */
 :root{--atm-a:rgba(47,111,237,.10);--atm-b:rgba(138,92,246,.10);--atm-c:rgba(56,178,232,.10);--atm-d:rgba(255,122,178,.09)}
 @media screen{
 html[data-theme="dark"]{--atm-a:rgba(91,141,255,.13);--atm-b:rgba(167,139,255,.11);--atm-c:rgba(56,178,232,.12);--atm-d:rgba(255,122,178,.08)}
 }
 #atmos{position:fixed;inset:-140px 0;z-index:-2;pointer-events:none;overflow:hidden}
-#atmos i{position:absolute;display:block;will-change:transform}
-.atm-ring{top:7%;left:6%;width:230px;height:230px;border-radius:var(--r-full);border:1.5px solid var(--atm-a);animation:atmDrift1 30s var(--ease) -4s infinite}
-.atm-ring2{top:56%;right:5%;width:150px;height:150px;border-radius:var(--r-full);border:1px solid var(--atm-c);animation:atmDrift2 40s var(--ease) -18s infinite}
-.atm-tri{top:22%;right:13%;width:150px;height:150px;background:linear-gradient(135deg,var(--atm-b),transparent 76%);clip-path:polygon(50% 0,100% 100%,0 100%);filter:blur(2px);animation:atmDrift2 34s var(--ease) -12s infinite}
-.atm-sq{bottom:10%;left:15%;width:120px;height:120px;border-radius:26%;background:linear-gradient(160deg,var(--atm-c),transparent 80%);filter:blur(3px);animation:atmDrift1 26s var(--ease) -8s infinite}
-.atm-dot{top:13%;left:45%;width:64px;height:64px;border-radius:var(--r-full);background:radial-gradient(circle,var(--atm-d),transparent 68%);filter:blur(2px);animation:atmDrift2 22s var(--ease) -15s infinite}
-@keyframes atmDrift1{0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(16px,-24px,0) rotate(7deg) scale(1.04)}}
-@keyframes atmDrift2{0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(-20px,18px,0) rotate(-6deg) scale(.96)}}
-@media (prefers-reduced-motion:reduce){#atmos i{animation:none}}
+#atmos i{position:absolute;display:block}
+.atm-ring{top:7%;left:6%;width:230px;height:230px;border-radius:var(--r-full);border:1.5px solid var(--atm-a)}
+.atm-ring2{top:56%;right:5%;width:150px;height:150px;border-radius:var(--r-full);border:1px solid var(--atm-c)}
+.atm-tri{top:22%;right:13%;width:150px;height:150px;background:linear-gradient(135deg,var(--atm-b),transparent 76%);clip-path:polygon(50% 0,100% 100%,0 100%);filter:blur(2px)}
+.atm-sq{bottom:10%;left:15%;width:120px;height:120px;border-radius:26%;background:linear-gradient(160deg,var(--atm-c),transparent 80%);filter:blur(3px)}
+.atm-dot{top:13%;left:45%;width:64px;height:64px;border-radius:var(--r-full);background:radial-gradient(circle,var(--atm-d),transparent 68%);filter:blur(2px)}
 @media (prefers-reduced-transparency:reduce){#atmos{display:none}}
 @media (max-width:767px){#atmos .atm-tri,#atmos .atm-sq,#atmos .atm-dot{display:none}#atmos .atm-ring{width:150px;height:150px}#atmos .atm-ring2{width:100px;height:100px}}
 
@@ -1187,7 +1139,6 @@ body[data-view="identity"] #app>.gate{margin-top:auto;margin-bottom:auto}
 .about-pop-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:8px;color:var(--tx);font-size:13.8px;font-weight:500;text-align:left;text-decoration:none}
 .about-pop-item:hover{background:var(--ac-soft);text-decoration:none}
 .about-pop-item .ab-go{font-size:11px;color:var(--mut)}
-/* R64：删除 aboutPopIn 无锚点入场，改由 R64-SPATIAL-UI 从 #about-qq-btn 矩形缩放 */
 
 /* ── 微信二维码弹窗 ── */
 #about-wx{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:var(--sp-4)}
@@ -1302,10 +1253,7 @@ body[data-view="landing"] #app{padding:0}
 .lp-product-points li{margin:0}
 .lp-about{display:flex;flex-direction:column;align-items:center;padding:56px 16px 30px}
 .lp-foot{margin-top:auto;padding:34px 20px 44px;text-align:center;font-size:12.5px;color:var(--mut)}
-/* 滚动淡入：默认可见；g-ok 门控下先隐后现（JS 在同一同步任务内挂 IO，无闪烁） */
-.g-ok .lp-fade{opacity:0;transform:translateY(20px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
-.g-ok .lp-fade.is-in{opacity:1;transform:none}
-/* R64：删除 lpRise hero 交错入场（凭空升起）；landing 进入由页面锚点缩放承载 */
+
 /* 主题按钮（lp-nav 实例，无 id 以免与 #themebtn 重复） */
 #lp-nav .lp-themebtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:14.5px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;transition:border-color .2s var(--ease),transform .2s var(--ease)}
 #lp-nav .lp-themebtn:hover{border-color:var(--ac);transform:scale(1.06)}
@@ -1370,7 +1318,7 @@ html[data-theme="dark"] .lp-cta:hover{opacity:1;background:var(--ac-deep)}
 /* ═══════ R19:END ═══════ */
 /* ═══════ R21:BEGIN 一级首页收纳与全局按钮动效层（20261002）
    ① 关于板块上移至首屏底部（hero 弹性占据剩余空间） ② 三网盘卡收拢为「资源下载」实心按钮+下拉面板
-   ③ 全局按钮按压回弹（keyframes 过冲）+ 坐标跟随水波涟漪（纯原生 CSS/JS，零新增依赖）
+
    回滚 = 删除本注释对之间内容 + 还原 lpView() 模板段与 lp-nav「下载」处理器 ═══════ */
 /* R21.1 首屏收纳：hero 不再固定 74vh，弹性补满首屏 → 关于板块+页脚贴底 */
 .lp-hero{min-height:0;flex:1 1 auto;padding:126px 24px 20px}
@@ -1385,7 +1333,6 @@ html[data-theme="dark"] .lp-cta:hover{opacity:1;background:var(--ac-deep)}
 html[data-theme="dark"] .lp-dl-btn{color:#0f1420}
 .lp-dl-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);z-index:30;width:min(340px,calc(100vw - 32px));padding:8px;display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);box-shadow:var(--sh-3);text-align:left}
 .lp-dl-menu[hidden]{display:none}
-/* R64：删除 lpMenuIn 无锚点入场，改由 R64-SPATIAL-UI 从 #lp-dl-btn 矩形缩放 */
 .lp-dl-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-md);color:var(--tx);text-decoration:none;transition:background .15s var(--ease)}
 .lp-dl-item:hover{background:var(--ac-soft)}
 .lp-dl-item:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px}
@@ -1409,17 +1356,6 @@ html[data-theme="dark"] .lp-dl-item:hover{background:rgba(91,141,255,.16)}
   .lp-about{padding:6px 16px 0}
   .lp-foot{padding:14px 20px 22px}
 }
-/* R21.3 全局按钮按压回弹 + 涟漪宿主（动画驱动，不改写各元素既有 transition，零冲突） */
-.r21-b{position:relative;overflow:hidden}
-.r21-press{animation:r21Press .1s ease-out forwards}
-@keyframes r21Press{to{transform:scale(.95)}}
-.r21-pop{animation:r21Pop .38s cubic-bezier(.34,1.56,.64,1)}
-@keyframes r21Pop{0%{transform:scale(.95)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
-.r21-rip{position:absolute;border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:r21Rip .5s ease-out forwards}
-@keyframes r21Rip{60%{opacity:.16}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
-@media (prefers-reduced-motion: reduce){
-  .r21-press,.r21-pop,.r21-rip,.lp-dl-menu.is-open{animation:none;transition:none}
-}
 /* ═══════ R21:END ═══════ */
 /* ═══════ R25:BEGIN 一级首页按钮规范对齐层（20261003）
    ① 双按钮胶囊→圆角矩形（--r-md 有效 16px） ② 「选择身份进入」实心→线框（inset 环代替 border，与实心按钮同排等高）
@@ -1437,10 +1373,10 @@ html[data-theme="dark"] .lp-cta:hover{opacity:1;background:var(--ac-soft);color:
 }
 /* ═══════ R25:END ═══════ */
 /* ═══ R26:BEGIN 一级导航液态玻璃层（20261003）═══
-   ① 边缘高光随滚动位移（::after 渐变带，--lg-x 由 R26-UI 写入）
+   ① 边缘高光随滚动位移（::after 渐变带，--lg-x 由 R74-READING 写入）
    ② 轻微折射：backdrop-filter 追加 url(#lg-refract)（不支持 url() 的引擎整条丢弃该声明 → 自动回退纯模糊）
-   ③ 玻璃与文字颜色按下方内容亮度自适应（data-lg-tone 由 R26-UI 采样写入；滞回 0.45/0.55）
-   回滚 = 删除本注释对之间内容 + 删除 R26-SVG/R26-UI 两注释对 ═══ */
+   ③ 玻璃与文字颜色按下方内容亮度自适应（data-lg-tone 由 R74-READING 采样写入；滞回 0.45/0.55）
+   回滚 = 删除本注释对之间内容 + 删除 R26-SVG/R74-READING 两注释对 ═══ */
 /* R26.1 边缘高光扫动带（贴下缘，位置随滚动进度横移；暗色减淡） */
 #topbar::after,#lp-nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;pointer-events:none;background-image:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));background-size:26% 100%;background-repeat:no-repeat;background-position-x:var(--lg-x,50%);opacity:.8}
 html[data-theme="dark"] #topbar::after,html[data-theme="dark"] #lp-nav::after{opacity:.45}
@@ -1466,22 +1402,12 @@ html[data-theme="dark"] #topbar[data-lg-tone="light"],html[data-theme="dark"] #l
   #lp-nav{backdrop-filter:saturate(180%) blur(20px);backdrop-filter:url(#lg-refract) saturate(180%) blur(20px)}
 }
 /* ═══════ R26:END ═══════ */
-/* ═══ R27:BEGIN 三/四级页+正文链接动效扩面层（20261003）═══
-   R21 引擎 SEL 扩面的两处 inline 适配（引擎自动挂 .r21-b{position:relative;overflow:hidden}）：
-   ① inline 锚点转 inline-block 承载缩放回弹与涟漪裁剪（面包屑 / 正文行内链接 / .d-anchor 引用锚点）
-   ② 移动端 TOC 折叠头防 overflow:hidden 裁掉默认三角 marker
-   回滚 = 删除本注释对之间内容 + SEL 还原一行 ═══ */
-.crumbs a.r21-b,.page-body a.r21-b{display:inline-block}
-.doc-toc-m summary.r21-b{list-style-position:inside}
-/* ═══════ R27:END ═══════ */
-/* ═══ R28:RETIRED（20261215）资源下载下拉的 FLIP 变形层已并入 R64-SPATIAL，
-       GSAP 版 .r28-on/.r28-ghost 整层删除；R28-UI 同步移除。 ═══ */
 /* ═══ R29:BEGIN 面板液态玻璃层（20261003）：资源下载按钮浅蓝化 + 下拉面板液态玻璃 ═══
    按钮浅蓝 #8ecbff 底 + 深藏青 #0b2e4f 字（对比度 ≈7.9:1），hover #79bffb（≈7.0:1），亮暗主题同色；几何/图标零改动。
    面板玻璃复用 R26 设施：backdrop-filter 声明对（blur 在前、url(#lg-refract) 在后，不支持 url() 的引擎整条丢弃回退纯模糊）、
-   ::after 边缘高光带随 --lg-x 滚动位移（R29-UI 写值）、data-lg-tone 亮度自适应（滞回 0.45/0.55，R29-UI 采样）。
+   ::after 边缘高光带随 --lg-x 滚动位移（R74-READING 写值）、data-lg-tone 亮度自适应（滞回 0.45/0.55，R74-READING 采样）。
    @supports 能力门控沿用 R26 豁免口径压过 prefers-reduced-transparency（本机 EnableTransparency=0 恒激活）。
-   回滚 = 删除本注释对之间内容 + 删除 R29-UI 注释对 + 还原移动云盘 href ═══ */
+   回滚 = 删除本注释对之间内容 + 还原移动云盘 href ═══ */
 .lp-dl-btn{background:#8ecbff;color:#0b2e4f}
 .lp-dl-btn:hover{background:#79bffb}
 html[data-theme="dark"] .lp-dl-btn{background:#8ecbff;color:#0b2e4f}
@@ -1499,42 +1425,6 @@ html[data-theme="dark"] .lp-dl-menu::after{opacity:.45}
   .lp-dl-menu{backdrop-filter:blur(20px) saturate(170%);backdrop-filter:url(#lg-refract) blur(20px) saturate(170%)}
 }
 /* ═══════ R29:END ═══════ */
-/* ═══ R31:BEGIN 卡片三项视效层（20261006）
-   ① 3D 透视倾斜 + 弹簧阻尼回正（R31A-UI 驱动内联 transform；.r31-tilt 交互期摘掉 transform 过渡通道）
-   ② 关于板块 Fluid Morph（R31B-UI 驱动；资源下载沿用 R28 未改动）
-   ③ 旋转 Conic 渐变描边（::before 环；.gate-role 因伪元素被占改用注入的 .r31-ring）+ 底部呼吸弥散背光（filter:drop-shadow）
-   仅增不改、零新增依赖；回滚 = 删除本注释对之间内容 + 删除 R31A/B/C-UI 三个注释对 ═══ */
-@property --r31-a{syntax:'<angle>';inherits:false;initial-value:0deg}
-/* ① 倾斜交互期：只保留非 transform 的过渡通道，避免逐帧写入被 .22s transition 拖尾 */
-.r31-tilt{transition:box-shadow .22s var(--ease),border-color .22s var(--ease),background-color .22s var(--ease);will-change:transform}
-/* ③ 旋转 conic 描边环：mask 双 linear-gradient + exclude 抠出 1.5px 边缘环（与 L973-976 静态渐变描边叠加，不替换） */
-.ms-card,.mod-card,.pagecard,.quick,.step{position:relative}
-@supports ((-webkit-mask-composite:xor) or (mask-composite:exclude)){
-  .ms-card::before,.mod-card::before,.pagecard::before,.quick::before,.step::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--r31-a),transparent 0deg,var(--ac) 60deg,var(--dvc) 150deg,#38bdf8 230deg,transparent 320deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s var(--ease);animation:r31spin 6s linear infinite}
-  .ms-card:hover::before,.mod-card:hover::before,.pagecard:hover::before,.quick:hover::before,.step:hover::before,.r31-tilt::before{opacity:1}
-}
-.r31-ring{position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;background:conic-gradient(from var(--r31-a),transparent 0deg,var(--ac) 60deg,var(--dvc) 150deg,#38bdf8 230deg,transparent 320deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s var(--ease);animation:r31spin 6s linear infinite}
-.gate-role:hover .r31-ring,.gate-role.r31-tilt .r31-ring{opacity:1}
-@keyframes r31spin{to{--r31-a:360deg}}
-/* ③ 底部呼吸弥散背光：filter 与 box-shadow 属性独立 → 与既有 hover 阴影叠加共存；
-   drop-shadow 绘制在元素盒子之外，不受 .ms-card{overflow:hidden} 裁切；零新 DOM、不占伪元素。
-   注意：R64 起 .cover-grid .ms-card 不再有 cardIn 入场动画（fill:both 钉住 transform 的历史冲突已消除），
-   故此处按 L429（html.g-ok .cover-grid .ms-card{animation:none}）同特异度覆盖，GSAP 可用时无行为变化；
-   无 GSAP 时以背光动画取代一次性入场（换来 transform 不被 fill 钉住，倾斜可用）。 */
-@keyframes r31breath{from{filter:drop-shadow(0 6px 14px rgba(var(--r31-glow,47,111,237),.14))}to{filter:drop-shadow(0 12px 26px rgba(var(--r31-glow,47,111,237),.26))}}
-body[data-view="dev"] .mod-card{--r31-glow:124,77,255}
-html[data-theme="dark"] .ms-card,html[data-theme="dark"] .mod-card,html[data-theme="dark"] .pagecard,html[data-theme="dark"] .quick,html[data-theme="dark"] .step,html[data-theme="dark"] .gate-role{--r31-glow:91,141,255}
-@media (prefers-reduced-motion:no-preference){
-  @supports (filter:drop-shadow(0 0 0 transparent)){
-    .mod-card,.pagecard,.quick,.step,.gate-role,.cover-grid .ms-card,html.g-ok .cover-grid .ms-card{animation-name:r31breath;animation-duration:5.5s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;animation-fill-mode:none}
-  }
-}
-@media (max-width:600px){@keyframes r31breath{from{filter:drop-shadow(0 5px 10px rgba(var(--r31-glow,47,111,237),.14))}to{filter:drop-shadow(0 9px 16px rgba(var(--r31-glow,47,111,237),.24))}}}
-/* ② Fluid Morph（R31B）已并入 R64-SPATIAL：.r31-ghost/.r31-on 删除，仅保留按钮抬层 */
-.about-soc-btn{position:relative;z-index:72}
-/* 降级 */
-@media print{.r31-ring{display:none!important}}
-/* ═══════ R31:END ═══════ */
 /* ═══════ R32:BEGIN GitHub 同步层（一级界面数据对齐 MeowStarMap README）· 2026-10-24 ═══════ */
 .ab-ic-gh{color:#111827}
 html[data-theme="dark"] .ab-ic-gh{color:#e8ecf4}
@@ -1666,7 +1556,7 @@ html[data-theme="dark"] .lp-root.lp-theme-slim,html[data-theme="dark"] .lp-root.
 /* ═══ R37:BEGIN Bento Grid 便当布局层（Apple 非黑即白配色 + Hero 2×2 + 短边比例圆角 · 20261026）═══
    范围：仅教程首页 .cover-grid 与开发者工作台 .mod-grid 两个卡片容器（含其骨架 .skel-grid 镜像）
    + 全站页面/卡片底色令牌；landing（R34/R36）、门页 .gate-role、正文/列表/侧栏零改动。
-   本轮不改任何类名，故 R21 涟漪 SEL、R31A TILT 宿主串、GSAP 入场/clearProps 串全部原样生效。
+
 
    ① 配色：--bg 与深色 --card 在 L20 / L842 就地换值（浅 #F5F5F7 + #FFFFFF；深 #1D1D1F + #000000）。
      但 --bg 全站仅 L22 一处消费，而 L75 .wrap 用 --card 铺满整个阅读区 —— 浅色下灰底被白面板完全
@@ -1683,7 +1573,7 @@ html[data-theme="dark"] .lp-root.lp-theme-slim,html[data-theme="dark"] .lp-root.
      213~748px 区间会给出 15~135px、Hero 近胶囊，故取 7% + 34px 上限的工程修正，
      保留「大卡大角、小卡小角」的主次意图；标准单段圆弧仍不等于 Apple 连续圆角（曲率连续）。
    ⑤ 扁平：两网格卡去 L973~976 的双层渐变描边与静置投影，仅留 1px --bd 发丝边；hover 层级反馈
-     走既有三通道（translateY + 强调色边框 + R31 conic 旋转环），本层零新增动画。
+     走既有交互（translateY + 强调色边框），本层零新增动画。
    ⑥ 渐变文字：规范 4.1 每页至多一处 —— landing 的 .lp-title 合规保留；L979~980 的
      .dev-stats .stat b 指标数字是第二处，去渐变回既有 --dvc-deep / --dvc 实色（同为原兜底值）。
    ⑦ 已知限制：卡面与页面底色差为 1.09:1（浅）/ 1.25:1（深），任何单一描边色都无法同时与两侧达到
@@ -1822,7 +1712,7 @@ html[data-theme="dark"] .lp-theme-slim{--lp-title-grad:linear-gradient(90deg,var
 html[data-look="plain"]:not([data-theme="dark"]) body:not([data-view="landing"])::before{background:var(--color-neutral-1)}
 html[data-theme="dark"][data-look="plain"] body:not([data-view="landing"])::before{background:var(--bg)}
 html[data-look="plain"] body::after{display:none}
-html[data-look="plain"] #bg-blobs,html[data-look="plain"] #atmos{display:none}
+html[data-look="plain"] #atmos{display:none}
 html[data-look="plain"] ::selection{background:var(--tx);color:var(--card)}
 
 /* ── 教程首页 hero ── */
@@ -2019,7 +1909,7 @@ html[data-look="plain"] .dev-hero .dev-stats .stat b{color:var(--tx);background-
 html[data-look="plain"] .dev-hero .dev-stats .stat i{color:var(--color-slim-1)}
 html[data-theme="dark"][data-look="plain"] .dev-hero .dev-stats .stat i{color:var(--color-slim-3)}
 html[data-look="plain"] .look-menu{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
-html[data-look="plain"] .r31-ring,html[data-look="plain"] .ms-card::after,html[data-look="plain"] .mod-card::after,html[data-look="plain"] .pagecard::after,html[data-look="plain"] .quick::after,html[data-look="plain"] .step::after,html[data-look="plain"] .gate-role::after{display:none}
+html[data-look="plain"] .ms-card::after,html[data-look="plain"] .mod-card::after,html[data-look="plain"] .pagecard::after,html[data-look="plain"] .quick::after,html[data-look="plain"] .step::after,html[data-look="plain"] .gate-role::after{display:none}
 
 /* ── 响应式 ── */
 @media (max-width:767px){
@@ -2393,7 +2283,7 @@ html:not([data-theme="dark"]):not([data-look="plain"]) body[data-view="landing"]
      其绝对定位包含块是 position:fixed 且带 backdrop-filter 的 #lp-nav，是 .lp-links 的祖先，
      因此既不被 overflow-x:auto 裁切，也不占 flex 行宽。
      底色走 var(--card)：slim 浅底白面板、暗底主题经 N1 自动转暗玻璃、深色模式自动转黑 */
-  #lp-nav .lp-thdots.is-open{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;top:calc(100% + 8px);right:max(20px,calc(50% - 470px));z-index:81;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);box-shadow:var(--sh-3)}
+  #lp-nav .lp-thdots:is(.is-open,.ios-ghost){display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;top:calc(100% + 8px);right:max(20px,calc(50% - 470px));z-index:81;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);box-shadow:var(--sh-3)}
 }
 /* plain 态下 R38 L1972 隐藏色点组，若仍显示圆钮则点开会是一个空浮层；
    (1,2,1) 稳定压过上面媒体查询的 (1,1,0)，无需 important，也不反过来影响 L1972 自身 */
@@ -2613,40 +2503,33 @@ html[data-lang="ar"] body[data-view="landing"] #app .lp-root:has(.lpx-stats) :is
 .lp-footnote .lp-foot-icp:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:3px}
 @media (max-width:520px){.lp-footnote .lp-foot-icp{display:block;margin:6px 0 0}}
 /* ═══════ R58:BEGIN 背景流光 ═══════ */
-/* 纯 CSS 装饰层：body 首个子元素 #r58-flow + 两个伪元素。
+/* 纯 CSS 装饰层：body 首个子元素 #r58-flow 及其背景层。
    ::before = 缓慢漂移的极光色团（filter:blur 软化，translate3d 走合成层）；
-   ::after  = 周期性斜扫的高光带（soft-light 混合，只移动 background-position）。
    配色取《无限暖暖》粉彩系，逐色对位站内既有令牌：蜜桃 --color-siri-1 #FD9F59、
    玫瑰 --color-siri-2 #F487A3、丁香 --color-siri-3 #C488C8、天青 --color-siri-4 #81C4FD、
    紫罗兰 --color-stage-2 #7F50F3（rgba 透明度为派生值，不新增 hex）。
    由 data-flow="on" 独立门控；reduced-motion 关掉动画只留静态；
    z-index:-1 与 body::before/::after 同层，永在内容之下。 */
-#r58-flow{display:none;position:fixed;inset:-18%;z-index:-1;pointer-events:none;opacity:1;will-change:transform}
+#r58-flow{display:none;position:fixed;inset:-18%;z-index:-1;pointer-events:none;opacity:0;
+  transition:opacity var(--motion-enter) var(--motion-ease);
+  transition:opacity var(--motion-enter) var(--motion-ease),display var(--motion-enter) allow-discrete}
 #r58-flow::before{content:"";position:absolute;inset:0;
   background:radial-gradient(34% 26% at 22% 24%,rgba(129,196,253,.45),transparent 68%),
              radial-gradient(30% 24% at 76% 30%,rgba(196,136,200,.42),transparent 70%),
              radial-gradient(38% 28% at 60% 80%,rgba(244,135,163,.36),transparent 72%),
              radial-gradient(30% 24% at 12% 84%,rgba(253,159,89,.30),transparent 72%);
   filter:blur(30px) saturate(1.6);
-  animation:r58-aurora 12s ease-in-out infinite alternate}
-#r58-flow::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(104deg,transparent 30%,rgba(129,196,253,.45) 38%,rgba(196,136,200,.44) 46%,rgba(244,135,163,.42) 54%,rgba(253,159,89,.34) 62%,transparent 72%);
-  background-size:280% 100%;background-position:120% 0;
-  mix-blend-mode:multiply;
-  animation:r58-sheen 5s cubic-bezier(.45,0,.55,1) infinite}
+  animation:r58-aurora 24s ease-in-out infinite alternate}
 @keyframes r58-aurora{
   0%{transform:translate3d(-9%,6%,0) scale(1.04)}
   50%{transform:translate3d(9%,-6%,0) scale(1.12)}
   100%{transform:translate3d(-3%,7%,0) scale(1.06)}}
-@keyframes r58-sheen{0%{background-position:120% 0}55%,100%{background-position:-40% 0}}
-html[data-theme="dark"] #r58-flow{opacity:.92}
-html[data-theme="dark"] #r58-flow::after{
-  background:linear-gradient(104deg,transparent 30%,rgba(151,206,255,.52) 38%,rgba(214,163,220,.50) 46%,rgba(255,170,193,.46) 54%,rgba(255,205,150,.34) 62%,transparent 72%);
-  mix-blend-mode:screen}
-@media (prefers-reduced-motion:reduce){
-  #r58-flow::before{animation:none;transform:none}
-  #r58-flow::after{animation:none;background-position:50% 0}}
-html[data-flow="on"] #r58-flow{display:block}
+html[data-theme="dark"][data-flow="on"] #r58-flow{opacity:.92}
+@media (prefers-reduced-motion:reduce){#r58-flow::before{animation:none;transform:none}}
+html[data-flow="on"] #r58-flow{display:block;opacity:1}
+@starting-style{
+  html[data-flow="on"] #r58-flow,html[data-theme="dark"][data-flow="on"] #r58-flow{opacity:0}
+}
 /* ═══════ R61:BEGIN 卡片材质（仅 data-look=color）═══════ */
 /* 极简全白保持原样（纯白卡 + --bd 描边），只有「彩色氛围」才换成
    半透明玻璃感卡面：背景透明 + 白渐变 + 半透明白边 + 内高光 + 紫调柔影。
@@ -2710,7 +2593,6 @@ html[data-theme="dark"][data-look="color"] .pg-card{
 [data-gpu-motion="transform"]{will-change:transform}
 [data-gpu-motion="opacity"]{will-change:opacity}
 [data-gpu-motion="transform-opacity"]{will-change:transform,opacity}
-.r31-tilt{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 html[data-flow="on"] #r58-flow{will-change:auto}
 @media (prefers-reduced-motion:no-preference){
   html[data-flow="on"] #r58-flow::before{will-change:transform}
@@ -2718,7 +2600,7 @@ html[data-flow="on"] #r58-flow{will-change:auto}
 html[data-page-hidden] *,html[data-page-hidden] *::before,html[data-page-hidden] *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   [data-gpu-motion]{will-change:auto!important}
-  #atmos i,.r31-tilt,html[data-flow="on"] #r58-flow::before{will-change:auto}
+  html[data-flow="on"] #r58-flow::before{will-change:auto}
 }
 /* ═══════ GPU-MOTION:END ═══════ */
 /* ═══════ R63:BEGIN 两周年庆按钮主题色（20261202）
@@ -2732,31 +2614,6 @@ html[data-page-hidden] *,html[data-page-hidden] *::before,html[data-page-hidden]
 html[data-theme="dark"] .lp-cta.lp-cta-anniv{background-image:linear-gradient(135deg,#ff8fb8 0%,#ffc48a 58%,#ffe08a 100%)!important;color:#4a1030!important}
 html[data-theme="dark"] .lp-cta.lp-cta-anniv:hover,html[data-theme="dark"] .lp-cta.lp-cta-anniv:focus-visible{background-image:linear-gradient(135deg,#ff9fc2 0%,#ffcf9d 58%,#ffe79c 100%)!important;color:#3a0a24!important;opacity:1!important}
 /* ═══════ R63:END ═══════ */
-/* ═══════ R64-SPATIAL:BEGIN iOS 空间一致性动效层（20261215）
-   原则：所有页面跳转与浮层/抽屉的打开都从触发元素矩形缩放至目标完整尺寸，关闭反向缩回同一矩形，
-   全程保持元素的空间连续性；时长 340ms 打开 / 320ms 关闭，曲线 ease-out-cubic（cubic-bezier(.215,.61,.355,1)）。
-   手势拖拽直接驱动同一组变换（位移 + 缩放 + 透明度跟随），松手按位移/速度判定回弹或逆向收起。
-   prefers-reduced-motion 下由 R64-SPATIAL-UI 直接瞬时切换，本层不产生任何中间态。
-   回滚 = 删除本注释对之间内容 + 删除 R64-SPATIAL-UI 注释对。 ═══════ */
-:root{--spatial-open:340ms;--spatial-close:320ms;--spatial-ease:cubic-bezier(.215,.61,.355,1)}
-/* 关闭残影壳：与目标元素同位置同尺寸，只补间 transform/opacity/border-radius（零 layout） */
-.ios-ghost{position:fixed;z-index:96;pointer-events:none;transform-origin:0 0;will-change:transform,opacity;background-clip:padding-box}
-/* 可拖拽收起的目标：仅在手势期间抑制滚动/选中，避免与页面滚动冲突 */
-.spatial-drag{cursor:grab;touch-action:none}
-.spatial-drag.spatial-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
-/* 主题按钮（明暗切换）锚点图标替换：旧图标以同尺寸幽灵层原位缩出 */
-#themebtn,.lp-themebtn{position:relative}
-.spatial-trigger-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;line-height:1;color:inherit;will-change:transform,opacity}
-/* 移动端抽屉：时长/曲线对齐 iOS 标准；横向手势可被 JS 接管（纵向仍可滚动） */
-@media (max-width:960px){
-  #sidebar{transition:transform var(--spatial-open) var(--spatial-ease),box-shadow var(--spatial-open) var(--spatial-ease);touch-action:pan-y}
-  body.sb-open #sidebar{will-change:transform}
-}
-@media (prefers-reduced-motion:reduce){
-  #sidebar{transition:none}
-  .ios-ghost{display:none!important}
-}
-@media print{.ios-ghost,.spatial-trigger-ghost{display:none!important}}
 /* ═══════ R67:BEGIN 全站统一常驻任务栏补丁 ═══════
    依赖：上方 #lp-nav 全局规则、#burger 浮动样式、#readbar 固定定位。
    范围：仅修复全站任务栏常驻后的移动端抽屉入口显隐、滚动条占位稳定与窄屏浮钮避让，不改内容/文案。 */
@@ -2770,7 +2627,7 @@ html[dir="rtl"] #burger{left:auto;right:14px}
 }
 @media print{#burger{display:none!important}}
 /* ═══════ R67:END ═══════ */
-/* ═══════ R64-SPATIAL:END ═══════ */
+
 /* ═══════ R69-LOOK-GLASS:BEGIN 视觉风格弹窗接入全局 iOS 毛玻璃（20261217）
    复用 #lp-nav / .lp-dl-menu 的轻折射、顶缘柔光与 --sh-3 浮层阴影；plain / 减少透明度 / 能力不足仍走既有实底回退。
    回滚 = 删除本注释对之间内容。 ═══════ */
@@ -2897,7 +2754,6 @@ html[data-look="plain"] .tour-root{--tour-surface:var(--tour-solid);--tour-shado
 .tour-root :where(button),.tour-dialog button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .tour-root :is(a,button,summary),.tour-dialog button{touch-action:manipulation;transition:color .2s,background-color .2s,box-shadow .2s,transform .2s}
 .tour-root :is(a,button,summary):focus-visible,.tour-dialog button:focus-visible{outline:3px solid var(--tour-blue,#2168d7);outline-offset:3px;scroll-margin-block:18px}
-.tour-root :is(button,a):active{transform:scale(.98)}
 .tour-root :is(.tour-icon,.tour-link svg,.tour-choice svg,.tour-flow svg),.tour-dialog svg{display:block;width:20px;height:20px;flex:none}
 .tour-hero{position:relative;display:grid;align-content:center;min-height:100svh;padding-block:calc(64px + 6vh) max(108px,12vh);z-index:1}
 .tour-hero>.tour-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:center}
@@ -3187,13 +3043,9 @@ html[data-look="color"]:not([data-theme="dark"]) .tour-root.lp-theme-deep .lp-dl
 html[data-look="plain"] .tour-root .tour-shot{border:1px solid var(--tour-line);box-shadow:none}
 @media(hover:hover){
   .tour-shot:hover img{transform:scale(1.02)}
-  .tour-tile:hover .tour-photo img{scale:1.04}
   .tour-map button:not([aria-pressed="true"]):hover{scale:1.1}
 }
-@media(prefers-reduced-motion:no-preference){
-  .tour-hero[data-enter] .tour-show{animation:tour-in .55s ease-out both}
-  @keyframes tour-in{from{opacity:.25;translate:0 12px}to{opacity:1;translate:0}}
-}
+
 @media(max-width:1199px){
   .tour-root{--tour-gutter:4.6vw}
   .tour-hero>.tour-wrap{gap:26px}
@@ -3462,3 +3314,193 @@ html:not([data-theme="dark"]):not([data-look="plain"]) body[data-view="landing"]
   .tour-about-panel h2 bdi{font-size:22px}
 }
 /* R73-TOUR:END */
+
+/* R74:BEGIN */
+/* 同一组时长也供 R74-MOTION 的 Web Animations 读取。 */
+:root{
+  --motion-press:90ms;--motion-state:160ms;--motion-enter:230ms;--motion-exit:180ms;
+  --motion-route:280ms;--motion-move:360ms;--motion-zoom:410ms;
+  --motion-ease:cubic-bezier(.2,.78,.2,1);--motion-settle:cubic-bezier(.22,1,.36,1);
+  --ease:var(--motion-ease)
+}
+#readbar{transition:none}
+#totop{transition:opacity var(--motion-state),transform var(--motion-enter) var(--motion-settle),visibility 0s var(--motion-exit)}
+#totop.on{transition-delay:0s}
+#totop:not(.on){pointer-events:none}
+#lp-nav :is(.lp-brand,.lp-routes a,.lp-actions a,.lp-actions button,.lp-gh,.lp-themebtn,.lp-thdot,.look-btn,.lang-btn,#lp-nav-toggle),
+#app :is(.tour-primary,.tour-secondary,.lp-dl-btn,.tour-link,.tour-jump,.tour-party,.tour-mark,.tour-options button,.tour-choice button,.tour-filters button,.tour-index a,.tour-dedupe button,.pg-back,.lpx-btn,.about-soc-btn,.mmd-btn),
+:is(.look-opt,.lang-opt,.lp-dl-item,.pg-faq-toc a,.tour-dialog button,#burger,.dev-filter){
+  transition-property:color,background-color,border-color,box-shadow,opacity,scale,translate,transform;
+  transition-duration:var(--motion-state);
+  transition-timing-function:var(--motion-ease)
+}
+#app .tour-root .tour-secondary:hover{transform:none}
+#app :is(.pg-card,.lpx-card):not(a){transform:none}
+#app :is(.pg-faq-item,.tour-notes) summary svg,.tour-actions .lp-dl-btn .tour-icon{
+  transition:transform var(--motion-enter) var(--motion-ease),rotate var(--motion-enter) var(--motion-ease)
+}
+#app :is(.tour-party,.tour-secondary,.tour-jump,.tour-link) svg:last-child,.lp-dl-go,.gr-go{
+  transition:translate var(--motion-state) var(--motion-ease)
+}
+#app :is(.tour-link,.tour-jump,.tour-party) svg:last-child{translate:none}
+.pg-faq-item,.tour-notes details{position:relative}
+#lp-nav a:focus-visible,#lp-nav button:focus-visible,#sidebar a:focus-visible,#app summary:focus-visible{
+  outline:2px solid var(--ac);outline-offset:2px
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #app :is(.tour-secondary,.about-soc-btn,.lpx-btn,.tour-party,.tour-index a,.pg-faq-toc a):hover,
+  #lp-nav :is(.lp-gh,.lp-actions a,.lp-actions button,.lp-themebtn,.look-btn,.lang-btn):hover{translate:0 -1px}
+  #app :is(.tour-link,.tour-secondary,.tour-party):hover svg:last-child{translate:3px 0}
+  html[dir=rtl] #app :is(.tour-link,.tour-secondary,.tour-party):hover svg:last-child{translate:-3px 0}
+  #app .tour-jump:hover svg:last-child{translate:0 3px}
+  #app :is(.mod-card,.pagecard,.quick,.gate-role):hover{transform:translateY(-2px)}
+  #app .tour-grid .tour-tile:hover img{scale:1.025}
+}
+@media(prefers-reduced-motion:no-preference){
+  #lp-nav :is(button:not(:disabled),a):active,#app :is(button:not(:disabled),.tour-primary,.tour-secondary,.tour-party,.tour-link,.lp-dl-item,.pagecard,.mod-card,.quick,.pg-faq-toc a,.tour-index a):active,
+  :is(#burger,.tour-dialog button,.lang-opt,.look-opt):active{
+    scale:.98;translate:0 1px;transition-duration:var(--motion-press)
+  }
+  #app .tour-shot:active{scale:.995;translate:0 0}
+  #app .tour-map button:active{translate:-50% -50%;scale:1.06}
+}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  #app :is(.pagecard,.quick,.mod-card,.gate-role,.lpx-btn,.pg-back,.pager a,.pg-faq-toc a):is(:active,:hover),
+  #lp-nav :is(.lp-nav-link,.lp-themebtn,.lang-btn,.look-btn,.lp-thdot,.lp-gh):is(:active,:hover){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after,*::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  #app :is(button,a):active,#lp-nav :is(button,a):active{opacity:.82}
+  #app .tour-map [aria-pressed=true]{scale:1}
+}
+@media print{.ios-ghost,[data-motion-copy]{display:none!important}}
+/* 面板关闭时保持原来的材质和排版，inert 负责隔离交互。 */
+.ios-ghost,.ios-ghost *{pointer-events:none!important}
+@media screen{
+  #look-menu.ios-ghost[hidden],#lang-menu.ios-ghost[hidden],#about-qq-panel.ios-ghost[hidden]{display:block!important}
+  #look-menu.ios-ghost,#lang-menu.ios-ghost{z-index:96}
+  #about-wx.ios-ghost[hidden],#lp-dl-menu.ios-ghost[hidden]{display:flex}
+  #lp-nav[data-compact] #lp-nav-pages.ios-ghost{display:grid;gap:4px}
+}
+#look-menu,#lang-menu{max-height:calc(100svh - 24px);overscroll-behavior:contain}
+#lang-menu{overflow-y:auto}
+@media(max-height:460px){#look-menu{overflow-y:auto}}
+.spatial-drag,.spatial-drag .about-wx-dialog{touch-action:pan-y pinch-zoom}
+.spatial-dragging,.spatial-dragging *{cursor:grabbing;user-select:none;-webkit-user-select:none}
+@media(max-width:960px){
+  #sidebar{transition:none;touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
+  html:has(body.sb-open),body.sb-open{overflow:hidden}
+  body.sb-open #totop{visibility:hidden;pointer-events:none;transition:none}
+  #mask.mask-exit{display:block;pointer-events:none}
+}
+/* 两个菜单按钮保留相同的命中区域。 */
+:is(#lp-nav-toggle,#burger) svg path{
+  transform-origin:center;transform-box:view-box;
+  transition:transform var(--motion-enter) var(--motion-settle),opacity var(--motion-state)
+}
+:is(#lp-nav-toggle,#burger)[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(25%)}
+:is(#lp-nav-toggle,#burger)[aria-expanded=true] path:nth-child(2){opacity:0;transform:scaleX(.5)}
+:is(#lp-nav-toggle,#burger)[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-25%)}
+/* 选中底色从上一枚按钮的位置过渡，标签和触摸区域始终留在原处。 */
+.tour-indicator{display:none}
+.tour-options{isolation:isolate}
+.tour-options button{position:relative}
+#app .tour-options button:active{scale:none;translate:none}
+.tour-options button:active span{opacity:.72}
+.tour-options button[aria-pressed=true]{background:none;box-shadow:none}
+.tour-options .tour-indicator{
+  display:block;position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:var(--tour-solid);box-shadow:0 2px 8px #182b5017;transform-origin:0 0
+}
+.tour-bars i{transform-origin:50% 100%}
+.tour-grid .tour-tile.tour-moving,.tour-grid .tour-moving .tour-photo{overflow:visible}
+.tour-grid .tour-moving .tour-photo,.tour-grid [data-motion-copy]{z-index:1;pointer-events:none}
+.tour-grid [data-motion-copy]{position:absolute;border-radius:14px}
+.tour-grid .tour-moving .tour-photo img{
+  inset:50% auto auto 50%!important;translate:none!important;scale:none!important;
+  width:var(--move-w)!important;height:var(--move-h)!important;max-width:none;max-height:none;transition:none
+}
+.tour-tile .tour-mark{z-index:2}
+.tour-tile.picked:after{z-index:1}
+.tour-tile.tour-moving.picked:after{opacity:0}
+.tour-tile.picked:after{transition:opacity var(--motion-state)}
+.tour-material .tour-photo:after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity var(--motion-enter)}
+.tone-night .tour-photo{filter:none}
+.tone-night .tour-photo:after{opacity:.36}
+.tour-glass{transition:color var(--motion-state),background-color var(--motion-enter),border-color var(--motion-enter)}
+.tour-dialog{
+  width:min(96vw,var(--shot-width),calc(94svh * var(--shot-ratio)));aspect-ratio:var(--shot-ratio);
+  overflow:hidden;overscroll-behavior:contain
+}
+.tour-dialog img{display:block;width:100%;height:100%}
+.tour-dialog .tour-preview{position:absolute;inset:0}
+.tour-dialog button{z-index:1;transition:opacity var(--motion-state),background-color var(--motion-state)}
+.tour-dialog button:hover{background:#091229}
+.tour-dialog.closing button{opacity:0}
+.tour-dialog::backdrop{transition:opacity var(--motion-enter) var(--motion-ease)}
+.tour-dialog.closing::backdrop{opacity:0}
+@starting-style{.tour-dialog[open]::backdrop{opacity:0}}
+@media(prefers-reduced-transparency:reduce){.tour-dialog::backdrop{backdrop-filter:none;background:#0a0d16}}
+/* 只在支持固有尺寸插值时接管折叠过渡，直达条目与查找结果立即展开。 */
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  @media screen and (prefers-reduced-motion:no-preference){
+    #app details::details-content{
+      interpolate-size:allow-keywords;block-size:0;opacity:0;overflow:clip
+    }
+    #app details[open]::details-content{block-size:auto;opacity:1}
+    #app details.motion-disclose::details-content{
+      transition:block-size var(--motion-enter) var(--motion-ease),opacity var(--motion-state) ease,
+        content-visibility var(--motion-enter) allow-discrete
+    }
+    #app details.motion-disclose:not([open])::details-content{transition-duration:var(--motion-exit)}
+  }
+}
+html[dir=rtl] #readbar{transform-origin:100% 50%}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){
+  #app .tour-shot:hover img,#app .mmd-btn:active,#totop.on:is(:active,:hover){transform:none}
+  #app .tour-map button:not([aria-pressed=true]):hover,#app .tour-tile:hover .tour-photo img{scale:none}
+}
+
+#lp-nav .lp-routes{position:relative}
+#lp-nav:not([data-compact]) .lp-nav-link.is-active:not(:focus-visible){box-shadow:none}
+.lp-nav-indicator{position:absolute;height:2px;border-radius:1px;background:var(--ac);pointer-events:none;transform-origin:0 50%}
+#lp-nav[data-compact] .lp-nav-indicator{display:none}
+@media(forced-colors:active){#lp-nav .lp-nav-link.is-active{text-decoration:underline}}
+.mmd-card .mmd-stage{will-change:auto}
+.mmd-card .is-dragging .mmd-stage{will-change:transform}
+
+.appearance-fade{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.look-fx{transition:color var(--motion-state),background-color var(--motion-state)}
+.look-fx-track,.look-fx-track::after{transition-duration:var(--motion-state);transition-timing-function:var(--motion-ease)}
+.look-fx:focus-visible{outline:2px solid var(--ac);outline-offset:-3px}
+.tour-window,.tour-options,.tour-tile{
+  transition:background-color var(--motion-state) var(--motion-ease),border-color var(--motion-state) var(--motion-ease)
+}
+@media print{.appearance-fade,#r58-flow{display:none!important}}
+/* 文档首访与失败状态共用同一位置。 */
+body[data-view=loading] :is(#sidebar,#burger){display:none}
+body[data-view=loading] #app{padding:calc(52px + 16svh) 20px 48px;max-width:none}
+.dev-load{gap:16px}
+.dev-load .alllink{cursor:pointer;min-height:44px;padding:8px 22px;border:0;font:inherit}
+.dev-load i{width:156px;height:3px;overflow:hidden;border-radius:3px;background:var(--bd)}
+.dev-load i::before{content:"";display:block;height:100%;width:45%;border-radius:inherit;background:var(--dvc)}
+@media screen and (prefers-reduced-motion:no-preference){
+  .dev-load i::before{animation:dev-loading 1.35s ease-in-out infinite alternate}
+}
+@keyframes dev-loading{from{transform:translateX(-65%)}to{transform:translateX(185%)}}
+
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+  .about-wx-mask,#mask{background:#0f1420bd;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-theme] .about-pop{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+/* 固定居中的提示栈按整个视口计算可用宽度，为移动语言按钮留出空间。 */
+#toast{width:min(420px,calc(100vw - 48px))}
+.toast-item>span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+@media(max-width:640px){#toast{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
+/* 已有按压反馈的控件只显示一次高亮。键盘轮廓和强制配色沿用浏览器规则。 */
+@media(forced-colors:none){
+  #lp-nav :is(a,button),#app :is(button,.tour-primary,.tour-secondary,.tour-party,.tour-link,.lp-dl-item,.tour-index a){
+    -webkit-tap-highlight-color:transparent
+  }
+}
+/* R74:END */

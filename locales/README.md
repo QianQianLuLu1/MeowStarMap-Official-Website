@@ -36,12 +36,12 @@ python perf/tools/build_site.py
 
 ## 键的两个归属（重要）
 
-R73 的 `ui.zh.json` 共 **471 键**。英文包另含 12 条复数形式，合计 483 键。
+R74 的 `ui.zh.json` 共 **478 键**。英文包另含 12 条复数形式，合计 490 键。
 
 | 层 | 前缀 | 键数 | 要求 |
 |---|---|---|---|
 | MKT · 官网六语 | `about` `dl` `foot` `hero` `lang` `look` `nav` `palette` `pg` `theme` `title` `toast` `tour` | 380 | 五个外语包都需要完整译文 |
-| BI · 工作区中英 | `dev` `doc` `gate` `notice` `search` `top` `tut` | 91 | 只在英文包中提供，其他界面语言回退至英文 |
+| BI · 工作区中英 | `dev` `doc` `gate` `notice` `search` `top` `tut` | 98 | 只在英文包中提供，其他界面语言回退至英文 |
 
 新版交互示例使用 `tour.*`。插件总数与已选张数使用 `{{n}}`，各语种须保留插值。配色、主题和外观名由 `scan_dynamic` 提取。市场 ID 和版本从 `content/faq.json` 读取。
 

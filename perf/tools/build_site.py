@@ -267,6 +267,20 @@ h2{{margin:34px 0 6px;font-size:21px}}
 .facts li{{margin:4px 0}}
 footer{{margin:36px 0 0;padding:20px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}}
 footer p{{margin:4px 0}}
+.group,.qa,.facts{{scroll-margin-top:72px}}
+@media(max-width:640px){{.group,.qa,.facts{{scroll-margin-top:104px}}}}
+@media(max-width:370px){{.group,.qa,.facts{{scroll-margin-top:132px}}}}
+a{{text-underline-offset:.2em}}
+a:focus-visible,.facts:target{{outline:2px solid var(--acc);outline-offset:3px}}
+.group:target>h2,.facts:target>h2,.qa:target>h3{{color:var(--acc)}}
+.toc a:is(:focus-visible,:hover){{background:var(--soft);border-color:var(--acc);text-decoration:none}}
+@media screen and (prefers-reduced-motion:no-preference){{
+  h2,h3,.toc a{{transition:color 160ms,background-color 160ms,border-color 160ms,translate 160ms cubic-bezier(.2,.78,.2,1)}}
+  @media(hover:hover) and (pointer:fine){{.toc a:hover{{translate:0 -1px}}}}
+  .toc a:active{{translate:0 1px;transition-duration:90ms}}
+}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){{header.top{{background:var(--bg);backdrop-filter:none}}}}
+@media print{{header.top{{position:static}}.qa{{break-inside:avoid}}}}
 </style>
 </head>
 <body>
@@ -584,13 +598,22 @@ function loadScriptOnce(src,onOk,onErr){
 }
 /* R66：语言包按需加载入口。引擎（R52-I18N）只调用、不知道 URL；单文件版不注入本函数，
    于是 setLang 退回同步语义、prefetch 自动空转，两版行为互不牵连。 */
+var pendingPacks=new Map();
 window.__i18nLoadPack=function(id,done){
-  function fin(){ if(done)done(); }
-  if(window.__I18NPACKS&&window.__I18NPACKS[id]){ fin(); return; }
-  loadScriptOnce('data/i18n.'+id+'.js',function(){
-    if(window.__i18n&&window.__i18n.attach)window.__i18n.attach(id);
-    fin();
-  },fin);
+  if(window.__I18NPACKS&&window.__I18NPACKS[id]){ if(done)done(); return; }
+  // 打开菜单的预取与连续切换共用一次请求，失败后允许重试。
+  if(pendingPacks.has(id)){
+    if(done)pendingPacks.get(id).push(done);
+    return;
+  }
+  const waiting=done?[done]:[];
+  pendingPacks.set(id,waiting);
+  function finish(){
+    pendingPacks.delete(id);
+    window.__i18n?.attach(id);
+    waiting.forEach(fn=>fn());
+  }
+  loadScriptOnce('data/i18n.'+id+'.js',finish,finish);
 };
 /* R68：Mermaid 运行时按需加载入口。只有含流程图的文档触发增强时才取 assets/mermaid.min.js；
    单文件版内联运行时已定义 window.mermaid，不注入本函数，两版行为互不牵连。 */
@@ -634,13 +657,22 @@ function ensureDev(){
   if(DEV) return true;
   if(_devState===1) return false;
   _devState=1;
+  function failed(){
+    _devState=0;
+    if(needsDev())renderPending(true);
+  }
   loadScriptOnce('data/dev-docs.js',function(){
     DEV=window.__DEV__||null;
-    if(!DEV){_devState=0;return;}
+    if(!DEV){failed();return;}
     buildDevIndexes();
     DEV_SB=buildDevSb(); _devState=2;
-    if(needsDev()) render();
-  },function(){_devState=0;});
+    if(needsDev()){
+      const focus=document.activeElement?.matches('.dev-load');
+      render();
+      const heading=focus&&app.querySelector('h1');
+      if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+    }
+  },failed);
   return false;
 }
 """
@@ -701,7 +733,7 @@ function ensureDev(){
     new_guard = (
         "  /* 多文件版：教程已下架；开发文档按需加载，未就绪先渲染占位 */\r\n"
         "  if(h==='/all'||h==='/tutorial'||/^\\/m\\d+(\\/|$)/.test(h)){ if(location.hash!=='#/') location.replace('#/'); return; }\r\n"
-        "  if((h==='/dev'||h.indexOf('/dev/')===0) && !ensureDev()){ renderPending('开发者文档加载中…'); return; }"
+        "  if((h==='/dev'||h.indexOf('/dev/')===0) && !ensureDev()){ renderPending(); return; }"
     )
     shell = shell.replace(old_guard, new_guard, 1)
 
@@ -713,15 +745,9 @@ function ensureDev(){
         return 1
     shell = shell.replace(old_cover, new_cover, 1)
 
-    # 9) 占位渲染 + 预取，插在启动 render() 之前
+    # 9) 入口预取，插在启动 render() 之前
     idx = shell.rindex("render();")
     extra = (
-        "/* ── 多文件版：加载占位 + 入口预取 ── */\r\n"
-        "function renderPending(msg){\r\n"
-        "  document.body.dataset.view='loading';\r\n"
-        "  app.innerHTML='<div class=\"wrap\"><div class=\"empty-ill\"><b>'+esc(msg)+'</b>'\r\n"
-        "    +'<span>数据在首次进入对应模块时按需加载，之后由浏览器缓存。</span></div></div>';\r\n"
-        "}\r\n"
         "/* 教程已下架：不再预取教程数据；仅开发者文档在 hover 时预取 */\r\n"
         "document.addEventListener('mouseover',function(e){\r\n"
         "  var t=e.target;\r\n"
