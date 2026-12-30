@@ -1519,12 +1519,10 @@ body{font-family:"Inter","Noto Sans SC","Source Han Sans SC","PingFang SC","Micr
 @media print{.gate h1,.hero h1{font-size:30px}}
 /* ═══════ R35:END ═══════ */
 /* ═══════ R36:BEGIN Apple 收尾层（landing 配色切换 + 中文字体内嵌 · 20261025）═══════
-   ① Noto Sans SC 可变字体（google/fonts 仓库 ofl/notosanssc，下载日 2026-10-25，SIL OFL 1.1）
-     按站点字符子集化（1507 字符 → 1500 字形，366,732B，wght 100..900 覆盖 300/400/500/700）
-     base64 内嵌：子集 SHA256 2e2083d724068f8306c5915a8c93f34bef54ec2c4d6f12ca4f861bdcd9bc9056；
-     源字体 SHA256 a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da。
-     缺字由字体栈后续系统字体逐字兜底；新增文案需按 AGENTS.md 登记步骤再子集化。
-     @font-face 全站共 2 处（R34 Inter + 本处），均为 data: 内嵌，零外链不变量保持。
+   ① Noto Sans SC 可变字体（google/fonts 仓库 ofl/notosanssc，SIL OFL 1.1）
+     主站使用四个 WOFF2 子集，分别为 Inter 和 Noto Sans SC 的常用字、文档字形、补充字形。
+     单文件版内嵌字体，build_site.py 将它们拆至 site/assets/fonts/，由浏览器按字形加载。
+     新增文案时可检查字形覆盖，缺字由字体栈中的后续字体补足。
    ② landing 配色主题色点 .lp-thdots/.lp-thdot（#lp-nav 内）：点击切换 .lp-root 的 lp-theme-*
      类，状态机与存储（localStorage.nikki_lp_theme 新键）在文末 R36-UI 注释对；色值全走
      R34 --color-* token；aria-pressed 表态；≤560px 隐藏色点行防挤压（移动端维持 R35 基线）；暗色下 slim/spectrum 墨色换 slim-3（R34 存量可读性修复）；零新增动画，色点过渡在
