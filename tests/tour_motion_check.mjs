@@ -138,7 +138,7 @@ try {
     button.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown",bubbles:true}));
     const next=document.activeElement;
     const count=document.querySelectorAll(".tour-limits .is-release i").length;
-    return next.dataset.value==="dev"&&next.getAttribute("aria-pressed")==="true"&&
+    return next.dataset.value==="build"&&next.getAttribute("aria-pressed")==="true"&&
       !!next.querySelector(".tour-indicator")&&count===3;
   });
   await viewport(390,844);

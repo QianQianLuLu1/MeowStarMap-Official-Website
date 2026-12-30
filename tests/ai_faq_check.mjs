@@ -415,6 +415,10 @@ test("A7 导览素材可离线使用，线上版只保留本地图片路径", ()
   const embedded = assets(SINGLE), built = assets("site/index.html");
   const full = ["bloom","camera","dusk","gallery","mark","prism","setup","spark","selection","options"];
   const previews = ["bloom-144","dusk-144","prism-144","bloom-384","dusk-384","prism-384","spark-384","gallery-720","setup-640"];
+  for (const key of ["home","scan","history","video","night","appearance-natural","plugins","uninstall-warning","install-progress"]) {
+    full.push(key);
+    previews.push(key + (/install-/.test(key) ? "-640" : "-720"));
+  }
   assert.deepEqual(Object.keys(built).sort(), [...full,...previews].sort());
   for (const [key, src] of Object.entries(built)) {
     assert.equal(src, "assets/tour/" + key + ".webp");

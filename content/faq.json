@@ -1,17 +1,17 @@
 {
  "version": "1.0",
  "lang": "zh-CN",
- "updatedAt": "2026-12-29",
+ "updatedAt": "2026-12-30",
  "page": {
   "kicker": "常见问题",
   "title": "喵星图与《无限暖暖》常见问题",
-  "lead": "找到拍照原图，按账号与星级挑片，查清照片参数、文件去向和插件来源。",
-  "note": "客户端正式版为 3.0.0。3.0.1 仍在开发，尚无正式安装包。市场、独立插件包和参考工程各有版本。游戏规则以《无限暖暖》官方公告为准。"
+  "lead": "从游戏目录找回原片，按账号挑片，查看镜头参数，确认照片导出或删除后去了哪里。",
+  "note": "公开下载的是 3.0.0 正式版。12 月 20 日的 3.0.1 构建和 12 月 27 日的主分支改动暂未随正式版发布。插件单独更新，安装前请核对来源和客户端要求。游戏规则以《无限暖暖》官方公告为准。"
  },
  "site": {
   "name": "喵星图（MeowStarMap）",
   "tagline": "专为「无限暖暖」玩家打造的本地桌面相册管理器",
-  "summary": "喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版能扫描游戏照片与录屏，按账号和星级选片，离线查看拍摄地点、镜头和动作参数。地图、年报、查重和分享可按需选装插件。",
+  "summary": "喵星图是为《无限暖暖》玩家设计的 Windows 本地相册。3.0.0 正式版支持迁移旧图库、扫描照片与录屏、按账号和星级选片，离线查看地点、镜头和动作参数。选装插件可查重、制作拼图、回顾拍摄足迹或跨网分享。",
   "url": "https://meow.qianqianlulu.cn/",
   "faqUrl": "https://meow.qianqianlulu.cn/faq.html",
   "repoUrl": "https://github.com/QianQianLuLu1/MeowStarMap",
@@ -23,19 +23,19 @@
   "os": "Windows 10 (1803+) / Windows 11 · x64",
   "facts": [
    "喵星图（Meow Star Map）面向《无限暖暖》玩家，由纤璐不会玩摄影开发。开源作者为 QianQianLuLu1，核心贡献者为 Utaoki-henji。",
-   "3.0.0 正式版于 2026-12-19 发布，支持 Windows 10（1803 及以上）和 Windows 11 x64。3.0.1 为开发中的版本，尚未发布安装包。",
-   "优先从 AtomGit 发布页获取安装程序 https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases 。官网另提供迅雷、百度及移动云盘备用入口。",
+   "2026-12-19 发布的 3.0.0 是当前公开正式版，支持 Windows 10（1803 及以上）和 Windows 11 x64。12 月 20 日的 3.0.1 构建暂无公开正式安装包。",
+   "在 AtomGit 发布页 https://atomgit.com/gcw_UrA9sdDn/MeowStarMap/releases 选择正式版附件 MeowStarMap-Installer-3.0.0.exe，避开测试版和源码压缩包。官网另有迅雷、百度及移动云盘备用入口。",
    "喵星图以 MIT 许可开源。2.x 已结束维护，旧代码冻结在 legacy/ 目录。",
    "导入目录时原文件留在原处，索引、缩略图和数据库保存在本机。使用分享或同步插件前请核对授权范围。",
    "客户端统计日活，安装器上报安装、卸载及失败诊断。失败信息中的安装路径可能包含 Windows 用户名。启动前设置 MSM_TELEMETRY_DISABLED=1 可关闭上报。",
-   "3.0.0 内置离线解码器 1.1.0。照片参数卡可直接查看，搭配码、家园码、配饰与参数归档可由插件调用。二维码、分享历史与 ParamBox 清单转换属于开发中的解码器 1.2.0。",
-   "截至 2026-12-29，插件市场列出 13 项，含已内置的离线解码器。大喵相机助手支持局域网同步，仓库另有需自行构建的 NikkiSync 只读参考插件。",
-   "独立插件包与市场版本分开标注。影像编辑器 1.4.0 需要支持 200 MB 插件包的客户端，3.0.0 正式版无法安装。FlashGaze 1.4.0 和大喵相机助手 1.1.3 另有独立包。",
+   "3.0.0 内置离线解码器 1.1.0。照片详情直接显示参数，插件可解析搭配码、家园码与配饰，导入或导出 v1 参数归档。12 月 27 日主分支的解码器 1.2.0 新增二维码、分享历史与 ParamBox 清单转换。",
+   "截至 2026-12-30，插件市场列出 13 项，含客户端已内置的离线解码器。大喵相机助手支持局域网同步。NikkiSync 只读参考工程需自行构建，单独列出。",
+   "12 月 29 日加入开发分支的影像编辑器 1.4.0 是独立插件，需客户端支持 200 MB 插件包，3.0.0 正式版无法安装。FlashGaze 1.4.0 和大喵相机助手 1.1.3 也有独立包。",
    "共鸣录、独立局域网传输工具和整库备份仍在规划中。市场已有相册查重、跨网分享和视频模板合成。",
    "客户端目前仅提供中文界面，支持日间、夜间与跟随系统，提供三档玻璃材质和四档交互动效。官网提供六种界面语言。"
   ],
   "developmentVersion": "3.0.1",
-  "marketAsOf": "2026-12-29",
+  "marketAsOf": "2026-12-30",
   "featureList": [
    "识别国服与国际服相册、截图和录屏，支持自选目录、增量扫描、全量重扫与旧图库迁移",
    "在瀑布流、网格、列表和时间线间切换，按来源、相册、分类、收藏和最低评分筛选，有记录时可按账号和套装筛选",
@@ -174,7 +174,7 @@
   {
    "id": "basics",
    "name": "产品定位与下载",
-   "desc": "喵星图是什么、支持哪些平台、版本与下载地址。",
+   "desc": "查看正式版安装包、开发进展、系统要求和更新方式。",
    "items": [
     {
      "id": "what-is-meowstarmap",
@@ -254,12 +254,14 @@
     {
      "id": "latest-version-300",
      "q": "喵星图 3.0.0 是什么时候发布的？有哪些主要更新？",
-     "a": "3.0.0 测试版在 2026 年 12 月 12 日发布，带来旧库迁移、四种视图和插件平台。12 月 19 日的正式版启动后直达画廊，内置解码器 1.1.0 和照片参数卡，加入三档玻璃、点触光感与四档动效。正式版在「设置 → 关于」手动检查更新。3.0.1 还在开发，新增启动更新提醒、200 MB 插件包支持和解码器 1.2.0。",
+     "a": "2026 年 12 月 12 日的测试版引入旧库迁移、四种视图和插件平台。12 月 19 日发布的 3.0.0 正式版启动直达画廊，内置解码器 1.1.0 和照片参数卡，支持三档玻璃、点触光感和四档动效。12 月 20 日的 3.0.1 构建改进柔和玻璃，将插件包上限提高到 200 MB，暂无公开正式安装包。12 月 27 日主分支才加入解码器 1.2.0 和启动更新提示。12 月 29 日的影像编辑器 1.4.0 属于独立插件。",
      "keywords": [
       "喵星图 3.0.0",
       "喵星图 3.0.1",
       "喵星图更新",
-      "玻璃材质"
+      "玻璃材质",
+      "启动更新",
+      "3.0.1"
      ],
      "sources": [
       {
@@ -271,20 +273,30 @@
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0"
       },
       {
-       "label": "3.0.1 开发记录",
+       "label": "12 月 20 日构建记录",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/commits/15511c3555d920fd0e4ee76f1ef1d63b64fe1ee7/"
+      },
+      {
+       "label": "12 月 27 日主分支记录",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/commits/b5aacc4f280c2716db4bbcfcc6c481edc90083ea/"
+      },
+      {
+       "label": "影像编辑器 1.4.0",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/7dc5b7357fb0e6bc9ce96703cc6e2800b81abee9/meow-star-map/plugins/meow-editor/README.md"
       }
      ]
     },
     {
      "id": "does-it-upload-photos",
      "q": "喵星图会把我的照片或图库数据上传到云端吗？",
-     "a": "喵星图默认在电脑上保存照片、图库索引和缩略图，没有云端相册。主动使用跨网分享、暖立方或同步插件时，所选内容可能传给其他设备或服务，请先核对插件授权。客户端日活统计和安装器诊断不含照片，安装失败时的诊断可能附带含用户名的路径。",
+     "a": "照片、图库索引和缩略图默认留在电脑上。跨网分享第一次用口令配对，双方能直连时才会在设备间传输。使用暖立方或局域网同步前，先核对接收设备、授权服务和共享目录。客户端日活统计与安装诊断均不含照片，安装失败时上报的路径可能含 Windows 用户名。",
      "keywords": [
       "喵星图隐私",
       "数据上传",
       "本地相册",
-      "MSM_TELEMETRY_DISABLED"
+      "MSM_TELEMETRY_DISABLED",
+      "跨网分享",
+      "联网授权"
      ],
      "sources": [
       {
@@ -298,19 +310,26 @@
       {
        "label": "官网",
        "url": "https://meow.qianqianlulu.cn/"
+      },
+      {
+       "label": "插件来源与共享范围",
+       "url": "https://meow.qianqianlulu.cn/#/features@plugins"
       }
      ]
     },
     {
      "id": "download-installer",
      "q": "从哪里下载喵星图 3.0.0 正式版？",
-     "a": "在 AtomGit 发布页选择 3.0.0 下的 MeowStarMap-Installer-3.0.0.exe。默认安装在 %LOCALAPPDATA%\\Programs\\MeowStarMap，向导可调整目录、快捷方式和证书选项。已安装时可按提示覆盖升级或修复。官网「下载与支持」另有迅雷、百度和移动云盘备用入口。",
+     "a": "在 AtomGit 发布页找到正式标签 MeowStarMap-3.0.0，下载 MeowStarMap-Installer-3.0.0.exe。请跳过 beta 和源码压缩包。官网另有迅雷、百度和移动云盘备用入口。向导默认安装到 %LOCALAPPDATA%\\Programs\\MeowStarMap，可改目录、创建桌面快捷方式或覆盖修复。导入自签名根证书会改变系统信任设置，请先核对来源。安装后到「设置 → 关于」手动检查更新。",
      "keywords": [
       "AtomGit",
       "安装包",
       "官网下载",
       "Windows",
-      "网盘"
+      "网盘",
+      "根证书",
+      "检查更新",
+      "修复安装"
      ],
      "sources": [
       {
@@ -332,6 +351,10 @@
       {
        "label": "安装与升级选项",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/installer/src/steps/OptionsStep.tsx"
+      },
+      {
+       "label": "客户端更新设置",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/AboutPage.tsx"
       }
      ]
     }
@@ -398,12 +421,14 @@
     {
      "id": "highquality-vs-screenshot",
      "q": "NikkiPhotos_HighQuality 和 X6Game\\ScreenShot 有什么区别？哪种能读出相机参数？",
-     "a": "NikkiPhotos_HighQuality 是游戏拍照原图目录，原图可能写有时间、天气、坐标、地点和镜头信息。X6Game\\ScreenShot 普通截图和 NikkiPhotos_LowQuality 低清副本本身没有这些参数。若图库中有匹配的同名高清原图，解码器可尝试从原图读取。",
+     "a": "游戏在 NikkiPhotos_HighQuality 的拍照原图中保存时间、天气、坐标和镜头等信息。普通截图 X6Game\\ScreenShot 和低清副本 NikkiPhotos_LowQuality 自身没有这些参数。若参数卡显示了数值，可能来自匹配到的同名高清原图。多个账号都有同名照片时，建议直接打开对应 UID 下的原图。",
      "keywords": [
       "HighQuality 区别",
       "ScreenShot 相机参数",
       "无限暖暖 截图 参数",
-      "NikkiPhotos_LowQuality"
+      "NikkiPhotos_LowQuality",
+      "同名原图",
+      "低清副本"
      ],
      "sources": [
       {
@@ -417,18 +442,25 @@
       {
        "label": "路径分类源码",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/src/shared/media/path-classifier.ts"
+      },
+      {
+       "label": "正式版同名原图匹配",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins/nikki-decoder-plugin/src/image/handlers.ts"
       }
      ]
     },
     {
      "id": "auto-detect-game-folder",
      "q": "喵星图找不到《无限暖暖》的安装目录怎么办？",
-     "a": "在「设置 → 导入」查看自动发现的国服或国际服目录。没有找到时，选择或粘贴实际的游戏相册路径，添加后会开始扫描。也可以在画廊点击「扫描」，勾选目录后执行增量扫描或全量重扫。扫描中可停止，已登记的文件夹可逐个停用。",
+     "a": "在「设置 → 导入」查看国服或国际服目录。如果没有找到，选择或粘贴游戏相册路径。到画廊点「扫描」后，增量扫描会跳过未改动的文件，全量重扫会重新核对目录并保留整理记录。扫描中可以停止。「设置 → 通用」还能分别设置启动时自动扫描和扫描弹窗的默认模式。",
      "keywords": [
       "喵星图找不到游戏目录",
       "无限暖暖 安装目录",
       "喵星图 导入设置",
-      "国际服"
+      "国际服",
+      "增量扫描",
+      "全量重扫",
+      "自动扫描"
      ],
      "sources": [
       {
@@ -446,6 +478,14 @@
       {
        "label": "扫描选项",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/gallery/ScanDialog.tsx"
+      },
+      {
+       "label": "启动与扫描设置",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/SettingsPage.tsx"
+      },
+      {
+       "label": "扫描与缩略图",
+       "url": "https://meow.qianqianlulu.cn/#/dev/d-arch/doc006"
       }
      ]
     },
@@ -501,12 +541,14 @@
     {
      "id": "gallery-views",
      "q": "喵星图有哪几种图库视图？",
-     "a": "启动后直达画廊。瀑布流保留比例，可选小、中、大三档密度。网格方便选片，列表便于核对文件，时间线按自然日分组。切换布局时保留浏览位置，往下滚动后可用悬浮工具栏。打开照片后可旋转 90° 预览，按空格播放全屏幻灯片，再按空格或 Esc 退出。",
+     "a": "启动后直接进入画廊，向上滚动可回到沉浸首页。瀑布流保留原片比例，网格方便对照，列表适合核对文件，时间线按天分组。可调整三档卡片大小，切换布局时保留浏览位置。点开照片后用左右键翻图，可旋转 90° 预览。按空格播放全屏幻灯片，再按空格或 Esc 退出。",
      "keywords": [
       "喵星图 图库视图",
       "瀑布流",
       "时间线",
-      "网格视图"
+      "网格视图",
+      "沉浸首页",
+      "幻灯片"
      ],
      "sources": [
       {
@@ -526,12 +568,14 @@
     {
      "id": "search-and-filter",
      "q": "喵星图怎么快速找到某一张无限暖暖照片？",
-     "a": "先选来源、相册或分类，再叠加「只看收藏」或最低评分（1 至 5 星）。库里有账号或套装记录时才显示对应筛选项。新扫描的原图不保证带有套装记录。可按拍摄记录时间、修改时间、文件名、大小或评分排序。文件名、路径、标签和备注的文字检索由开发接口提供。",
+     "a": "先选来源、相册或分类，再叠加「只看收藏」和最低评分（1 至 5 星）。有账号或套装记录时才会出现对应筛选项。可按创建时间、修改时间、文件名、大小或评分排序。在照片详情里可改分类、星级、标签和备注。文件名、路径、标签与备注的文字检索由开发接口提供。",
      "keywords": [
       "喵星图 搜索照片",
       "无限暖暖 照片筛选",
       "喵星图 分类",
-      "EXIF"
+      "EXIF",
+      "标签",
+      "备注"
      ],
      "sources": [
       {
@@ -545,18 +589,23 @@
       {
        "label": "扫描记录",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/src/main/scanner/scan-worker.ts"
+      },
+      {
+       "label": "详情与整理",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/gallery/DetailOverlay.tsx"
       }
      ]
     },
     {
      "id": "multi-account-profiles",
      "q": "多个《无限暖暖》账号（UID）的照片能在喵星图里分开管理吗？",
-     "a": "可以。游戏原图按 UID 分档，在「游戏档案」里可给 UID 起昵称、查看媒体数量或删除昵称。图库有账号记录时，画廊会出现账号筛选项。改昵称不会移动原文件。批量修改归属属于底层接口，正式版多选栏没有这个按钮。",
+     "a": "可以。在「游戏档案」给 UID 起昵称、查看媒体数量或删除昵称。改昵称不会移动文件。图库有账号记录时，选择画廊里的账号筛选项，再按需要建立多级分类。分类可以改名、配色、排序或更换父级，删除分类只清除标记。批量修改账号归属属于底层接口，正式版多选栏没有这个按钮。",
      "keywords": [
       "喵星图 多账号",
       "无限暖暖 UID 相册",
       "游戏档案",
-      "账号分档"
+      "账号分档",
+      "树形分类"
      ],
      "sources": [
       {
@@ -570,18 +619,24 @@
       {
        "label": "媒体库接口",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/src/main/ipc.ts"
+      },
+      {
+       "label": "分类管理",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/CategoriesPage.tsx"
       }
      ]
     },
     {
      "id": "recycle-bin-undo",
      "q": "喵星图里误删了照片还能恢复吗？",
-     "a": "找回误删照片时，先到回收站的「我删除的」分区恢复。清空只处理这组，移除导入源后隐藏的照片仍可通过重新添加目录找回。彻底删除默认把原图和相关低清副本、同名截图移到 Windows 回收站，失败项可重试。单独放进图库回收站的副本会保留。勾选「跳过系统回收站」会直接删除文件。",
+     "a": "在图库回收站打开「我删除的」，选中误删照片后点恢复。因移除导入源而隐藏的照片在另一分区，重新添加原目录并扫描即可找回。清空只处理「我删除的」。彻底删除默认把原图、关联低清副本及同名截图送到 Windows 回收站，失败项保留记录。已单独进入图库回收站的副本会保留。「跳过系统回收站」会直接删除磁盘文件。",
      "keywords": [
       "喵星图 回收站",
       "误删照片恢复",
       "操作历史 撤销",
-      "彻底删除"
+      "彻底删除",
+      "隐藏记录",
+      "清空回收站"
      ],
      "sources": [
       {
@@ -626,7 +681,7 @@
     {
      "id": "planned-features",
      "q": "喵星图 3.0 支持修图、查重、局域网分享或备份吗？",
-     "a": "市场中的相册查重可比较文件、像素、相似图片与视频，确认后移入图库回收站。大喵相机工坊支持拼图、水印和视频模板合成，大喵相机助手支持局域网同步，跨网分享可在设备间互传。另有独立包「影像编辑器」1.4.0，支持逐张自动调色、人像修饰、抠图、拼图、动图、模板、特效和工坊暂存，需支持 200 MB 插件包的客户端，3.0.0 正式版无法安装。整库备份和独立局域网传输工具仍在规划中。",
+     "a": "相册查重可对照文件、像素、相似图片和视频，确认后移入图库回收站。大喵相机工坊支持拼图、水印与视频模板，大喵相机助手可在局域网同步，跨网分享可在设备间直传。12 月 29 日的独立插件「影像编辑器」1.4.0 可自动调色、修饰人像、抠图、制作动图和混剪视频，需支持 200 MB 插件包的客户端，3.0.0 正式版无法安装。整库备份和独立局域网传输工具仍在规划中。",
      "keywords": [
       "影像编辑器",
       "多轨混剪",
@@ -666,12 +721,14 @@
     {
      "id": "decode-camera-params",
      "q": "喵星图能读取无限暖暖照片里的相机参数和拍摄地点吗？",
-     "a": "打开照片详情，3.0.0 内置的解码器 1.1.0 会在本机读取原图。参数卡按已有数据展示位置与场景、游戏时间与照片、相机参数、动作参数和其他 EXIF 五组信息。你可以查看焦距、光圈、风向、滤镜、灯光和人物姿势。开发中的 1.2.0 还可解析普通、打卡、拼图和 DIY 照片的更多细节，包括服饰和染色。",
+     "a": "点开原图，在右上角选「详情」。3.0.0 内置的解码器 1.1.0 会在本机读取位置与场景、游戏时间与照片、相机参数、动作参数及其他 EXIF 五组信息。你可以查看焦距、光圈、风向、滤镜、灯光和人物姿势。12 月 27 日主分支的解码器 1.2.0 还能解析普通、打卡、拼图和 DIY 照片中的服饰、染色等细节。",
      "keywords": [
       "无限暖暖 相机参数解析",
       "喵星图 解码器",
       "照片地点",
-      "离线解码"
+      "离线解码",
+      "动作参数",
+      "镜头"
      ],
      "sources": [
       {
@@ -691,12 +748,14 @@
     {
      "id": "why-no-params",
      "q": "为什么有些照片在喵星图里读不出相机参数或地点？",
-     "a": "普通截图和低清副本本身不含游戏拍照参数。请先把同名的 NikkiPhotos_HighQuality 原图也加入图库。解码器会尝试为低清副本查找同账号的高清原图，为截图查找同游戏目录的高清原图。仍找不到时，检查文件是否被移动或重新压缩，再在参数卡中重新检测。",
+     "a": "3.0.0 的解码器会为低清副本查找同账号的同名高清原图，为 X6Game\\ScreenShot 截图查找同游戏目录下的同名高清原图。找不到时，请先检查原图是否被移动、改名或重新压缩，再到参数卡点「重新检测」。若只读到部分字段，已读出的参数仍会显示。开发中的解码器 1.2.0 只匹配已入库的原图，有多个候选且无法确定账号时会跳过。",
      "keywords": [
       "无限暖暖 截图 没有参数",
       "喵星图 读不出参数",
       "低清副本",
-      "拍照原图"
+      "拍照原图",
+      "重新检测",
+      "同名原图"
      ],
      "sources": [
       {
@@ -706,6 +765,14 @@
       {
        "label": "参数卡状态",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/gallery/NikkiParamsCard.tsx"
+      },
+      {
+       "label": "正式版匹配逻辑",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins/nikki-decoder-plugin/src/image/handlers.ts"
+      },
+      {
+       "label": "主分支匹配逻辑",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/b5aacc4f280c2716db4bbcfcc6c481edc90083ea/meow-star-map/plugins/nikki-decoder-plugin/src/image/copies.ts"
       }
      ]
     },
@@ -775,12 +842,14 @@
     {
      "id": "share-qr-history",
      "q": "喵星图能识别分享码二维码、分享历史或 ParamBox 备份吗？",
-     "a": "这组功能在开发中的解码器 1.2.0 里，3.0.0 正式版尚未提供。插件可离线提取 PNG、JPEG、WebP 二维码中的分享码，按时间整理本地分享历史，还能转换 ParamBox 清单里的集合、标签、相机、搭配和家园条目。解码器没有独立页面，需由其他插件调用。",
+     "a": "12 月 27 日主分支的解码器 1.2.0 增加了这些插件接口，3.0.0 正式版尚未提供。插件可离线解析独立相机码，从 PNG、JPEG 或 WebP 二维码提取分享码，按时间整理本地分享历史，还能转换 ParamBox 清单里的集合、标签、相机、搭配和家园条目。清单转换不包含封面文件。解码器没有独立页面。",
      "keywords": [
       "二维码解析",
       "分享历史",
       "ParamBox",
-      "分享码识别"
+      "分享码识别",
+      "相机码",
+      "二维码"
      ],
      "sources": [
       {
@@ -823,17 +892,19 @@
   {
    "id": "plugins",
    "name": "插件生态",
-   "desc": "插件安装、插件市场与足迹地图、相机工坊、时光绘卷、FlashGaze、NikkiSync。",
+   "desc": "按用途选插件，核对安装包、权限、共享范围和设备配对。",
    "items": [
     {
      "id": "install-plugin-zip",
      "q": "喵星图的插件怎么安装？对插件包有什么限制？",
-     "a": "在「设置 → 插件管理 → 安装插件」选择可信的 ZIP，核对作者、版本、签名与授权。3.0.0 正式版的压缩包、单文件、解压总量上限依次为 20、20、100 MB。开发中的 3.0.1 把这三项提高到 200 MB。两版都限制 1,000 个条目和 10 MB 渲染入口。市场版与独立包若标识相同，更新时要核对来源和作者，无法作为两个插件并排安装。",
+     "a": "在「设置 → 插件管理 → 安装插件」选择 ZIP，核对作者、版本、签名、所需权限和联网域名。3.0.0 正式版的 ZIP 和单文件各限 20 MB，解压总量限 100 MB。12 月 20 日的 3.0.1 构建将这三项上限提高到 200 MB。两版都限 1,000 个条目，渲染入口限 10 MB。相同标识的市场版与独立包无法并排安装。升级前先备份插件数据，再用同作者的更高版本覆盖。",
      "keywords": [
       "喵星图 安装插件",
       "插件管理 zip",
       "插件权限",
-      "200MB"
+      "200MB",
+      "权限",
+      "插件升级"
      ],
      "sources": [
       {
@@ -851,18 +922,28 @@
       {
        "label": "官网",
        "url": "https://meow.qianqianlulu.cn/"
+      },
+      {
+       "label": "12 月 20 日容量调整",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/commit/e0443221bde4c441ef4214dc047dae30f7abb1af"
+      },
+      {
+       "label": "权限与限额",
+       "url": "https://meow.qianqianlulu.cn/#/dev/d-host/doc012"
       }
      ]
     },
     {
      "id": "plugin-market-list",
      "q": "从哪里进入喵星图插件市场？目前有哪些插件？",
-     "a": "从官网「插件市场」进入。截至 2026-12-29，市场共有 13 项。回顾旅程可选足迹地图、时光绘卷，选片和创作有相册查重、FlashGaze、大喵相机工坊。连接设备或服务有大喵相机助手、跨网分享、暖立方。工具有 C 盘清理、故障诊断插件、插件市场、自定义更新源。离线解码器已内置。独立插件包及 NikkiSync 参考工程另列。",
+     "a": "从官网「插件市场」进入，或在客户端选装同名插件。截至 2026-12-30，市场有 13 项。回顾旅程可选足迹地图和时光绘卷，整理和创作有相册查重、FlashGaze、大喵相机工坊。连接设备或网页有大喵相机助手、跨网分享、暖立方。工具包括 C 盘清理、故障诊断插件、插件市场、自定义更新源。离线解码器已内置，无需另装。3 个独立包和 1 个参考工程另列。",
      "keywords": [
       "喵星图插件市场",
       "plugin.qianqianlulu.cn",
       "meow.album-dedupe",
-      "nikki.photostudio"
+      "nikki.photostudio",
+      "独立包",
+      "自定义更新源"
      ],
      "sources": [
       {
@@ -907,12 +988,14 @@
     {
      "id": "photo-studio-features",
      "q": "大喵相机工坊插件能做什么？",
-     "a": "照片工坊可将最多 9 张照片拼成长图或九宫格，添加最多 5 条水印。可选拍立得、信息卡、社交动态、相机取景和视频封面等模板。信息卡能展示时间、地点和相机参数。视频工坊按模板合成录屏并导出 MP4，首次使用时按需下载 FFmpeg。",
+     "a": "在画廊选中图片后打开「照片工坊」，最多可用 9 张原片拼成长图或九宫格，添加最多 5 条水印。拍立得、信息卡、社交动态、相机取景和视频封面等模板可供选择，信息卡能显示时间、地点和相机参数。选中录屏会出现「视频工坊」，可叠加模板并保留原声导出 MP4，首次使用时按需下载 FFmpeg。",
      "keywords": [
       "大喵相机工坊",
       "nikki.photostudio",
       "无限暖暖 拼图",
-      "九宫格 水印"
+      "九宫格 水印",
+      "视频工坊",
+      "照片工坊"
      ],
      "sources": [
       {
@@ -1083,12 +1166,14 @@
     {
      "id": "data-storage-location",
      "q": "喵星图的数据库、缓存和图库数据保存在电脑哪里？",
-     "a": "原图留在游戏相册或你选的文件夹。安装版在 %APPDATA%\\meow-star-map 保存用户数据，图库数据库在其中的 database\\meow_star_map.db。「设置 → 诊断」可以打开日志、用户数据或崩溃转储目录并清理转储。卸载默认保留用户数据。若勾选删除配置与图库数据库，会移除整个用户数据目录，包括整理记录和 library-import 下的插件导入件。请先备份。游戏相册等外部目录中的原图会保留。",
+     "a": "原图留在游戏相册或你选的文件夹。安装版将用户数据保存在 %APPDATA%\\meow-star-map，其中 database\\meow_star_map.db 是图库数据库。到「设置 → 诊断」可打开日志、数据与崩溃转储目录，也能清理转储。卸载开始后无法取消，默认保留用户数据。若选择清除配置与数据库，整个用户数据目录都会移除，包括整理记录和 library-import 下的插件导入件，务必先备份。外部原图保留。",
      "keywords": [
       "喵星图 数据库位置",
       "meow_star_map.db",
       "APPDATA",
-      "缓存目录"
+      "缓存目录",
+      "卸载",
+      "崩溃转储"
      ],
      "sources": [
       {
@@ -1108,12 +1193,14 @@
     {
      "id": "migrate-to-new-pc",
      "q": "从 2.x 升级或换电脑，怎样保留原有图库？",
-     "a": "同一台电脑升级时，安装版启动后会查找旧版 wxnn-photo-manager 图库，先做源库快照和目标库备份，再按文件路径去重、合并并恢复分类层级。旧库未变化时会跳过。换电脑前请退出程序，分别备份 %APPDATA%\\meow-star-map 和照片原文件，尽量在新电脑上沿用原路径。",
+     "a": "安装版会在启动时查找旧版 wxnn-photo-manager 图库，给源库做快照，备份目标库，再按路径合并媒体、重建分类层级并保留可用的评分、标签和备注，只补入缺少的设置。旧库未变时会跳过，日志里可查迁移报告。换电脑前请退出程序，分别备份 %APPDATA%\\meow-star-map 和原始照片、录屏，尽量在新电脑上沿用原路径。2.x 插件不能直接迁移。",
      "keywords": [
       "喵星图 换电脑",
       "图库迁移",
       "数据备份",
-      "NikkiSync 迁移"
+      "NikkiSync 迁移",
+      "旧图库",
+      "迁移报告"
      ],
      "sources": [
       {
@@ -1146,12 +1233,14 @@
     {
      "id": "cloud-or-mobile",
      "q": "喵星图有云端相册或手机 App 吗？",
-     "a": "喵星图是 Windows 本地相册，没有官方手机 App、小程序或云端相册。手机端 NikkiSync 属于独立项目。需要同步时可以选装大喵相机助手，在局域网内连接已授权的设备。",
+     "a": "喵星图是 Windows 本地相册，目前没有官方手机 App、小程序或云端相册。手机端 NikkiSync 属于独立项目。局域网连接可选装大喵相机助手，需要在浏览器看图可选装暖立方。网页访问本机服务时，先确认授权的站点、证书和共享范围。",
      "keywords": [
       "喵星图 云端相册",
       "喵星图 手机版",
       "喵星图 App",
-      "本地优先"
+      "本地优先",
+      "浏览器",
+      "暖立方"
      ],
      "sources": [
       {
@@ -1169,6 +1258,10 @@
       {
        "label": "NikkiSync 插件说明",
        "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/main/meow-star-map/plugins/nikkisync-plugin/README.md"
+      },
+      {
+       "label": "浏览器本地服务",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/docs/PLUGIN-DEVELOPMENT.md"
       }
      ]
     }
@@ -1182,12 +1275,14 @@
     {
      "id": "empty-gallery-after-scan",
      "q": "喵星图扫描后图库还是空的，找不到照片怎么办？",
-     "a": "先在画廊取消「只看收藏」等筛选，切到全部来源。在「设置 → 导入」确认目标目录已启用，检查照片是否保存在 X6Game\\Saved\\GamePlayPhotos\\{UID}\\NikkiPhotos_HighQuality 或 X6Game\\ScreenShot 等目录。自动发现失败时可手动添加目录再全量重扫。主动删除的照片需要从图库回收站恢复。",
+     "a": "先取消「只看收藏」等筛选，切到全部来源。到「设置 → 导入」确认目标目录已启用，检查原图是否仍在 X6Game\\Saved\\GamePlayPhotos\\{UID}\\NikkiPhotos_HighQuality 或 X6Game\\ScreenShot 等目录。可手动添加目录再全量重扫。主动删除的照片要到图库回收站恢复。若插件界面异常，可查看「插件管理」中的停用原因，或选装故障诊断插件，在设置中查看检查结果。",
      "keywords": [
       "喵星图 图库为空",
       "扫描不到照片",
       "无限暖暖 照片导入",
-      "重新扫描"
+      "重新扫描",
+      "故障诊断",
+      "插件停用"
      ],
      "sources": [
       {
@@ -1205,6 +1300,14 @@
       {
        "label": "NGA 玩家社区：从游戏照片提取搭配数据",
        "url": "https://nga.178.com/read.php?tid=43052968"
+      },
+      {
+       "label": "插件管理",
+       "url": "https://github.com/QianQianLuLu1/MeowStarMap/blob/MeowStarMap-3.0.0/meow-star-map/plugins-builtin/core-ui/PluginsPage.tsx"
+      },
+      {
+       "label": "故障诊断插件",
+       "url": "https://plugin.qianqianlulu.cn/"
       }
      ]
     },

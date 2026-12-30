@@ -26,17 +26,19 @@ python perf/tools/build_site.py
 
 ## 词条与插值
 
-当前 [中文键表](ui.zh.json) 有 586 个键。校验脚本按前缀区分两组，法、西、俄、阿四个包各有 488 个键。英文包包含两组和 12 个复数键，共 598 个键。
+当前 [中文键表](ui.zh.json) 有 717 个键。校验脚本按前缀区分两组，法、西、俄、阿四个包各有 619 个键。英文包包含两组和 12 个复数键，共 729 个键。
 
 | 分组 | 前缀 | 键数 |
 | --- | --- | ---: |
-| 公共界面（MKT） | `about` `dl` `foot` `hero` `lang` `look` `nav` `palette` `pg` `theme` `title` `toast` `tour` | 488 |
+| 公共界面（MKT） | `about` `dl` `foot` `hero` `lang` `look` `nav` `palette` `pg` `theme` `title` `toast` `tour` | 619 |
 | 工作区和历史教程界面（BI） | `dev` `doc` `gate` `notice` `search` `top` `tut` | 98 |
 
 - 译文可按语序调整占位符的位置，变量名集合与中文默认值保持一致。例如 `tour.p75Picked` 中的 `{{s}}` 表示入选线，`{{n}}` 表示入选张数。
 - `TN()` 的六个基础键为 `dev.docsCount`、`dev.catsTip`、`dev.countPages`、`dev.countGroups`、`dev.countDocs` 和 `tut.allTip`。英文包为每个键另提供 `.one` 和 `.other`。中文直接使用默认值，阿拉伯语界面下的工作区计数使用英文 `.other`。
 - 英文名称沿用 Meow Star Map、Infinity Nikki 和 Xianlu。阿拉伯语需留意箭头方向，例如返回首页用 `→`。
-- 导览的 `tour.*` 词条提供界面文案。市场条目取自 `site.marketPlugins`，独立包和参考插件取自 `site.extraPlugins`，插件安装上限取自 `site.pluginLimits`。这些字段都在 `content/faq.json` 中。
+- 「按任务找功能」和「按版本看更新」共用导览的 `tour.*` 词条。翻译链接标题时保留路由中的主题和版本标识，例如 `topic-recover`、`release-build` 和 `release-dev`。技术名称、权限标识与插件 ID 沿用原文。
+- 核对版本译文时须区分 3.0.0 正式版、12 月 20 日未公开发布的 3.0.1 构建、12 月 27 日主分支新增的解码器 1.2.0 和启动更新提示，以及 12 月 29 日的影像编辑器独立插件。
+- 市场条目取自 `site.marketPlugins`，独立包和参考插件取自 `site.extraPlugins`，插件安装上限取自 `site.pluginLimits`。这些字段都在 `content/faq.json` 中。
 
 ## 校验范围
 

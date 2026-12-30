@@ -73,6 +73,29 @@ async function gallery() {
     pick("gReset", "reset");
     expect(all(".tour-tile").length === 4, "重置后没有恢复四张照片");
   });
+  await check("来源过滤、排序和卡片大小变化，重排保留多选", ({ all, get, expect, input, pick }) => {
+    const change = (key, value) => input("[data-g75-select=" + key + "]", value, "change");
+    const images = () => all(".tour-tile").map(el => el.dataset.photo);
+    change("gOrigin", "library");
+    expect(images().length === 3 && !images().includes("spark"), "图库没有排除启动器缓存");
+    change("gOrigin", "cache");
+    expect(images().join() === "spark", "未单独显示缓存样图");
+    pick("gReset", "reset");
+    pick("multi", "toggle");
+    pick("picked", "bloom");
+    for (const [sort, first] of [["old", "spark"], ["modified", "prism"], ["size", "dusk"], ["stars", "bloom"], ["new", "bloom"]]) {
+      change("gSort", sort);
+      expect(images()[0] === first, "排序首项不符 " + sort);
+    }
+    const sizes = ["small", "medium", "large"].map(size => {
+      change("gSize", size);
+      return get(".tour-grid").clientHeight;
+    });
+    expect(sizes[0] < sizes[1] && sizes[1] < sizes[2], "卡片大小未变化");
+    expect(get(".tour-tile.picked").dataset.photo === "bloom", "重排后丢失多选状态");
+    change("gSize", "medium");
+    pick("multi", "toggle");
+  });
   await check("选片联动参数、命名模板、重名编号和插件信息卡", ({ get, expect, pick, input }) => {
     pick("photo", "prism");
     pick("gGroup", "camera");
@@ -94,6 +117,19 @@ async function gallery() {
     pick("gMatch", "toggle");
     get(".tour-decode .tour-missing");
     expect(!all(".tour-decode dd").length, "原片缺失时仍显示拍摄数据");
+    pick("source", "screen");
+    get(".tour-decode .tour-missing");
+    pick("gScreenMatch", "toggle");
+    const path = get(".tour-decode .tour-path").textContent;
+    expect(path.includes("ScreenShot") && path.includes("NikkiPhotos_HighQuality"), "截图回退未标注原图来源");
+    expect(all(".tour-decode dd").length > 0, "没有显示同名原图中的字段");
+    pick("source", "low");
+    get(".tour-decode .tour-missing");
+    pick("gMatch", "toggle");
+    pick("source", "screen");
+    get(".tour-decode .g75-recover");
+    pick("gScreenMatch", "toggle");
+    expect(!all(".tour-decode dd").length, "取消截图匹配后仍显示原图字段");
     pick("source", "original");
     distinct("gDiff", ["codes", "photo", "archive"], ".g75-compare");
     expect(get(".g75-compare").textContent.includes("ParamBox"), "缺少开发中的归档能力");
@@ -111,6 +147,52 @@ async function gallery() {
       }
     }
     expect(results.size === 4, "回收与隐藏示意没有区分四种路径");
+  });
+  await check("增量跳过未改动样图，操作历史可撤销改名和移动", ({ get, all, pick, expect }) => {
+    pick("folder", "detect");
+    pick("gScan", "delta");
+    expect(all(".y78-scan .y78-skipped").length === 1, "增量扫描未跳过未改动的样图");
+    pick("gScan", "full");
+    expect(!all(".y78-scan .y78-skipped").length, "全量重扫仍跳过文件");
+    pick("file", "history");
+    get('.y78-history [data-enlarge="history"]');
+    for (const action of ["rename", "move"]) {
+      pick("gHistory", action);
+      const before = get(".y78-result del").textContent;
+      const after = get(".y78-result strong").textContent;
+      pick("gUndo", "toggle");
+      expect(before !== after && get(".y78-result strong").textContent === before, "撤销未还原路径 " + action);
+    }
+  });
+  await check("录屏播放和循环，切换到幻灯片与首页收藏", ({ get, pick, input, expect }) => {
+    const clock = () => get(".g75-monitor bdi").textContent;
+    pick("gMedia", "video");
+    input(".g75-clip input[type=range]", 12);
+    pick("gLoop", "toggle");
+    get('[data-tour="gLoop"][aria-pressed="true"]');
+    pick("gPlay", "toggle");
+    expect(clock().startsWith("00:00"), "进度到末尾后未从头播放");
+    pick("gMedia", "slides");
+    get('[data-tour="gPlay"][aria-pressed="false"]');
+    pick("gStep", "next");
+    expect(clock() === "2 / 4", "幻灯片没有切到下一张");
+    pick("gStep", "prev");
+    expect(clock() === "1 / 4", "幻灯片没有回到上一张");
+    pick("gMedia", "home");
+    expect(clock() === "1 / 2", "首页预览未优先使用收藏");
+    pick("gMedia", "video");
+    pick("gLoop", "toggle");
+  });
+  await check("扫描、操作历史和录屏预览可打开，原图能解码", async ({ get, expect }) => {
+    for (const key of ["scan", "history", "video"]) {
+      get('[data-enlarge="' + key + '"]').click();
+      const dialog = get("dialog.tour-dialog[open]");
+      const image = dialog.querySelector('[data-tour-art="' + key + '"]');
+      await image.decode();
+      expect(image.naturalWidth > 0, "预览图未加载 " + key);
+      dialog.close();
+      await new Promise(resolve => dialog.addEventListener("close", resolve, { once: true }));
+    }
   });
 }
 
@@ -188,6 +270,92 @@ async function plugins() {
     pick("p75Send", "known");
     get(".phone .art-prism");
   });
+  await check("足迹时间与坐标、月度统计和插件版本来自当前选择", ({ get, pick, slide, expect, distinct }) => {
+    pick("group", "record");
+    distinct("pin", ["dusk", "bloom", "prism"], ".tour-map small");
+    pick("plugin", "nikki.report");
+    pick("p75Report", "trend");
+    slide("month", 1);
+    const first = get(".x78-stats").textContent;
+    slide("month", 12);
+    expect(first !== get(".x78-stats").textContent, "月度统计没有更新");
+    pick("group", "create");
+    pick("plugin", "nikki.decoder");
+    const decoder = JSON.parse(get("#faq-data").textContent).site.marketPlugins.find(p => p.id === "nikki.decoder");
+    for (const version of [decoder.version, decoder.bundled]) {
+      expect(get(".tour-plugin-copy").textContent.includes("v" + version), "未分列市场或内置版本 " + version);
+    }
+  });
+  await check("相机工坊可叠加水印、查看信息卡并拖动视频模板", ({ get, all, pick, slide, expect }) => {
+    pick("plugin", "nikki.photostudio");
+    pick("layout", "card");
+    get(".x78-proof .art-prism");
+    pick("x78Water", "toggle");
+    get(".x78-water");
+    pick("layout", "nine");
+    expect(all(".print-nine img").length === 9 && get(".x78-water"), "九宫格丢失水印");
+    pick("x78Water", "toggle");
+    expect(!all(".x78-water").length, "无法撤销水印");
+    pick("layout", "video");
+    const frames = [1, 4].map(value => {
+      slide("studio", value);
+      return get(".x78-frames .tour-photo:not([hidden]) img").dataset.tourArt;
+    });
+    expect(frames[0] === "prism" && frames[0] !== frames[1], "视频模板与选片或进度不符");
+    pick("layout", "pair");
+  });
+  await check("工具预览区分安装与取消、更新源回退、诊断异常和清理范围", ({ get, pick, expect, distinct }) => {
+    pick("group", "tools");
+    pick("plugin", "meow-star-map.plugin-market");
+    distinct("x78Package", ["check", "allow", "cancel"], ".x78-result .x78-note");
+    pick("plugin", "meow-star-map.custom-update-source");
+    distinct("x78Source", ["builtin", "custom", "off"], ".x78-result .x78-note");
+    expect(get(".x78-result strong").textContent === "AtomGit", "停用更新源未恢复默认源");
+    pick("plugin", "meow-star-map.host-doctor");
+    distinct("x78Health", ["ui", "plugin", "connection"], ".x78-result strong");
+    pick("plugin", "local.c-drive-cleaner");
+    pick("x78Preview", "toggle");
+    expect(parseFloat(get(".x78-meter i").style.width) === 0, "清理预览没有更新");
+    pick("x78Disk", "large");
+    expect(parseFloat(get(".x78-meter i").style.width) > 0, "切换清理范围后未重置预览");
+  });
+  await check("手动保留与批量调色互相独立，动图、关键帧、回忆短片可预览", ({ get, all, pick, expect, slide }) => {
+    pick("p75Channel", "extra");
+    pick("p75Extra", "meow.editor");
+    pick("p75Edit", "review");
+    pick("x78Picks", "prism");
+    pick("x78Batch", "toggle");
+    get(".x78-review.adjusted [data-value=prism][aria-pressed=true]");
+    pick("x78Batch", "toggle");
+    expect(!all(".x78-review.adjusted").length, "逐张调色不能整批撤销");
+    get(".x78-review [data-value=prism][aria-pressed=true]");
+    pick("p75Edit", "frames");
+    slide("frame", 1);
+    get(".x78-frames .art-prism:not([hidden])");
+    slide("frame", 3);
+    expect(all(".x78-frames .tour-photo:not([hidden])").length === 1 && get(".x78-frames .art-prism").hidden, "动图帧切换异常");
+    pick("p75Edit", "film");
+    expect(all(".p75-tracks > *").length === 5, "混剪轨道不完整");
+    slide("head", 0);
+    const start = get(".p75-film").style.getPropertyValue("--pip");
+    slide("head", 9);
+    expect(start !== get(".p75-film").style.getPropertyValue("--pip"), "关键帧位置未更新");
+    pick("x78Film", "memories");
+    expect(get(".x78-frames output").textContent.includes("MP4"), "回忆短片未显示输出格式");
+    pick("x78Film", "tracks");
+    pick("p75Edit", "tone");
+  });
+  await check("独立助手需电脑确认删除申请，只读参考插件没有删除入口", ({ get, all, pick, expect }) => {
+    pick("p75Extra", "local.damiaocamera");
+    pick("p75Sync", "delete");
+    const pending = get(".p75-pairing").textContent;
+    pick("x78Delete", "toggle");
+    expect(get(".p75-pairing").textContent !== pending, "电脑确认后状态未变");
+    pick("p75Extra", "nikkisync.companion");
+    expect(!all("[data-tour=p75Sync][data-value=delete]").length, "只读插件出现删除申请");
+    pick("p75Channel", "market");
+    pick("group", "record");
+  });
 }
 
 async function responsive() {
@@ -217,8 +385,8 @@ try {
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await viewport(1440, 900);
   await goto("#/");
-  await check("首屏三幅截图可切换且能离线解码", async ({ get, expect, pick }, single) => {
-    for (const key of ["selection", "camera", "gallery"]) {
+  await check("首屏四幅截图可切换且能离线解码", async ({ get, expect, pick }, single) => {
+    for (const key of ["selection", "camera", "home", "gallery"]) {
       pick("screen", key);
       const image = get('.tour-hero [data-enlarge="' + key + '"] img');
       await image.decode();
@@ -244,7 +412,7 @@ try {
   });
   await check("安装场景、版本时间线、三项容量的数值和比例", ({ all, expect, distinct }) => {
     distinct("wizard", ["install", "upgrade", "update", "remove"], ".r75-explain p");
-    distinct("release", ["beta", "stable", "dev", "planned"], ".r75-release p");
+    distinct("release", ["beta", "stable", "build", "dev", "extra", "planned"], ".r75-release p");
     const limits = all(".tour-limits>div").map(row => [...row.querySelectorAll(":scope>span")].map(cell => {
       const value = parseInt(cell.querySelector("bdi").textContent);
       expect(parseFloat(cell.querySelector("i").style.getPropertyValue("--amount")) === value / 2, cell.textContent);

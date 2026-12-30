@@ -6,13 +6,17 @@
 
 ## 喵星图 3.0
 
-| 状态 | 可以做什么 |
+公开下载的是 **3.0.0 正式版**。从 AtomGit 的 `MeowStarMap-3.0.0` 标签下选择 `MeowStarMap-Installer-3.0.0.exe`。首次打开画廊时扫描游戏目录，后续可在「设置 → 关于」手动检查更新。
+
+| 时间与来源 | 可以做什么 |
 | --- | --- |
-| [3.0.0 正式版](https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0) · 2026-12-19 | 自动识别游戏相册和录屏，迁移旧图库，切换四种视图，按收藏和星级选片。有账号或套装记录时还可按对应字段筛选。内置解码器 1.1.0 可读取原图参数。 |
-| [插件市场](https://plugin.qianqianlulu.cn/) · 2026-12-29 | 13 个条目含已内置的解码器。按需选装足迹地图、时光绘卷、相册查重、FlashGaze、大喵相机工坊、跨网分享等工具。 |
-| 独立包与参考插件 | 影像编辑器 1.4.0 支持修图与视频混剪，需支持 200 MB 插件包的客户端，3.0.0 无法安装。FlashGaze 1.4.0、大喵相机助手 1.1.3 另有独立包。NikkiSync 1.0.0 是需自行构建的只读参考插件。 |
-| [3.0.1 开发中](https://github.com/QianQianLuLu1/MeowStarMap/tree/b5aacc4f280c2716db4bbcfcc6c481edc90083ea) | 解码器 1.2.0 增加二维码、分享历史、ParamBox 与 v2 归档。插件包、单文件及解压总量上限提高到 200 MB。启动时静默检查更新。 |
-| 规划中 | 共鸣录、独立局域网传输与整库备份。 |
+| [3.0.0 测试版](https://meow.qianqianlulu.cn/#/features@release-beta) · 2026-12-12 | 迁移旧图库，扫描照片与录屏，在瀑布流、网格、列表和时间线之间切换，安装扩展插件。 |
+| [3.0.0 正式版](https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0) · 2026-12-19 | 启动直达画廊。按收藏与星级选片，有账号或套装记录时还可按这些字段筛选。内置解码器 1.1.0 在照片详情中显示原片参数。新增三档玻璃材质、点触光感和四档动效。 |
+| [3.0.1 构建预览](https://github.com/QianQianLuLu1/MeowStarMap/commits/15511c3555d920fd0e4ee76f1ef1d63b64fe1ee7/) · 2026-12-20 | 改进柔和玻璃，将插件 ZIP、单文件和解压总量上限提高到 200 MB。仍内置解码器 1.1.0，暂无公开正式安装包。 |
+| [主分支](https://github.com/QianQianLuLu1/MeowStarMap/tree/b5aacc4f280c2716db4bbcfcc6c481edc90083ea) · 2026-12-27 | 新增启动时静默检查更新。解码器 1.2.0 扩展打卡、拼图与 DIY 照片解析，支持独立相机码、分享码二维码、分享历史、ParamBox 清单和 v2 归档。 |
+| [影像编辑器 1.4.0](https://github.com/QianQianLuLu1/MeowStarMap/commit/7dc5b7357fb0e6bc9ce96703cc6e2800b81abee9) · 2026-12-29 | 开发分支新增独立插件，支持批量调色、主体抠图、人像修饰、模板与多轨混剪。需要支持 200 MB 插件包的客户端，3.0.0 正式版无法安装。 |
+| [插件市场](https://plugin.qianqianlulu.cn/) · 2026-12-30 | 市场列出 13 项，含已内置的离线解码器。FlashGaze 1.4.0 和大喵相机助手 1.1.3 另有独立包。NikkiSync 1.0.0 为只读参考工程，需自行构建。 |
+| [规划中](https://meow.qianqianlulu.cn/#/features@release-planned) | 共鸣录、独立局域网传输与整库备份。 |
 
 客户端支持 Windows 10（1803 及以上）和 Windows 11 x64，界面目前使用中文。官网界面有中、英、法、西、俄、阿六种语言。插件和客户端各自使用独立的版本号。
 
@@ -21,8 +25,9 @@
 | 路由 | 内容 |
 | --- | --- |
 | `#/` | 3.0 客户端界面截图、AtomGit 下载、迅雷 / 百度 / 移动云盘、交互示例与关于 |
-| `#/features` | 扫描、画廊、整理、照片参数、插件、外观、安装与更新、版本进展 |
-| `#/features@gallery` 等章节链接 | 在功能页路由后加 `@章节名` 可直达对应演示，见下表 |
+| `#/features` | 按任务找功能或按版本看更新，保留扫描、画廊、整理、照片参数、插件、外观、安装与更新、版本进展八个章节 |
+| `#/features@gallery` · `#/features@topic-recover` | 章节链接定位到画廊，主题链接可直接选中相应演示，例如从普通截图查找高清原图 |
+| `#/features@release-build` · `#/features@release-dev` | 分别定位到 12 月 20 日的构建和 12 月 27 日的主分支进展 |
 | `#/resonance` · `#/privacy` | 共鸣录规划、共享授权与诊断说明 |
 | `#/download` · `#/download/start` | 安装包来源、系统要求和首次扫描 |
 | `#/faq` | 8 组 42 条问答及依据，另提供 [静态 FAQ](site/faq.html) |
@@ -32,25 +37,43 @@
 
 ## 功能与版本依据
 
-官网按[正式发布记录](https://github.com/QianQianLuLu1/MeowStarMap/releases/tag/MeowStarMap-3.0.0)介绍安装包内置能力。开发中的功能以[主分支快照](https://github.com/QianQianLuLu1/MeowStarMap/tree/b5aacc4f280c2716db4bbcfcc6c481edc90083ea)为依据，独立包另查[影像编辑器所在的开发分支提交](https://github.com/QianQianLuLu1/MeowStarMap/commit/7dc5b7357fb0e6bc9ce96703cc6e2800b81abee9)。更新时可按下面三组入口核对[产品资料和问答](content/faq.json)与[开发者文档](content/dev-docs.json)。
+[功能总览](https://meow.qianqianlulu.cn/#/features)把任务分为图库与整理、参数与足迹、选片与创作、同步与分享、外观与维护、插件与权限、插件开发七组。按版本浏览时，可分别查看[正式版](https://meow.qianqianlulu.cn/#/features@release-stable)、[构建预览](https://meow.qianqianlulu.cn/#/features@release-build)、[主分支](https://meow.qianqianlulu.cn/#/features@release-dev)与[独立包和参考工程](https://meow.qianqianlulu.cn/#/features@release-extra)。
 
-| 主题 | 官网入口 | 维护要点 |
+### 3.0 更新日志的 37 个主题
+
+下表沿用独立版更新日志的三类主题。点选链接可打开对应演示或开发者文档。
+
+| 分类 | 场景 | 主题直达 |
 | --- | --- | --- |
-| 图库与管理 | [扫描](https://meow.qianqianlulu.cn/#/features@import) · [画廊](https://meow.qianqianlulu.cn/#/features@gallery) · [整理](https://meow.qianqianlulu.cn/#/features@manage) · [照片参数](https://meow.qianqianlulu.cn/#/features@decoder) · [外观](https://meow.qianqianlulu.cn/#/features@look) · [安装与更新](https://meow.qianqianlulu.cn/#/features@setup) | 核对引用目录与旧库迁移、筛选和多选、导出命名、回收站、原图参数，以及正式版手动检查更新与开发版启动提示的区别。 |
-| 插件生态 | [插件演示](https://meow.qianqianlulu.cn/#/features@plugins) · [插件目录](https://meow.qianqianlulu.cn/#/dev/d-plugin/doc021) · [插件生命周期](https://meow.qianqianlulu.cn/#/dev/d-arch/doc005) | `site.marketPlugins` 记录市场条目。`site.extraPlugins` 分列 3 个独立包和 1 个参考工程，同一插件在不同渠道的版本分别标注。 |
-| 权限与配额 | [宿主能力](https://meow.qianqianlulu.cn/#/dev/d-host/doc012) · [版本进展](https://meow.qianqianlulu.cn/#/features@versions) · [隐私与本地数据](https://meow.qianqianlulu.cn/#/privacy) | 核对插槽、授权范围与网络用量。`site.pluginLimits` 按 ZIP、单文件、解压总量排列，正式版依次为 20、20、100 MB，开发版三项均为 200 MB。 |
+| **图库与管理 · 10 项** | 浏览与导入 | [首页与画廊](https://meow.qianqianlulu.cn/#/features@topic-home) · [筛选、多选与分类](https://meow.qianqianlulu.cn/#/features@topic-filter) · [大图、录屏与参数](https://meow.qianqianlulu.cn/#/features@topic-video) · [导入与扫描](https://meow.qianqianlulu.cn/#/features@topic-scan) |
+|  | 整理与外观 | [导出与操作历史](https://meow.qianqianlulu.cn/#/features@topic-export) · [回收站与隐藏记录](https://meow.qianqianlulu.cn/#/features@topic-trash) · [外观与动效](https://meow.qianqianlulu.cn/#/features@topic-look) |
+|  | 安装与维护 | [通用设置与诊断](https://meow.qianqianlulu.cn/#/features@topic-diag) · [安装与旧库迁移](https://meow.qianqianlulu.cn/#/features@topic-upgrade) · [更新源与提示](https://meow.qianqianlulu.cn/#/features@topic-update) |
+| **插件体系 · 22 项** | 选片与创作 | [FlashGaze 选片](https://meow.qianqianlulu.cn/#/features@topic-review) · [相册查重](https://meow.qianqianlulu.cn/#/features@topic-dedupe) · [大喵相机工坊](https://meow.qianqianlulu.cn/#/features@topic-studio) · [影像编辑器](https://meow.qianqianlulu.cn/#/features@topic-editor) |
+|  | 回顾与分享 | [足迹地图](https://meow.qianqianlulu.cn/#/features@topic-map) · [时光绘卷](https://meow.qianqianlulu.cn/#/features@topic-report) · [大喵相机助手](https://meow.qianqianlulu.cn/#/features@topic-assistant) · [同步页与 NikkiSync](https://meow.qianqianlulu.cn/#/features@topic-sync) |
+|  | 设备与工具 | [跨网分享](https://meow.qianqianlulu.cn/#/features@topic-send) · [暖立方](https://meow.qianqianlulu.cn/#/features@topic-cube) · [C 盘清理](https://meow.qianqianlulu.cn/#/features@topic-cleaner) |
+|  | 平台与安装 | [微内核与内置插件](https://meow.qianqianlulu.cn/#/dev/d-arch/doc005) · [启停与健康监测](https://meow.qianqianlulu.cn/#/features@topic-manage) · [插件市场与签名](https://meow.qianqianlulu.cn/#/features@topic-market) |
+|  | 解码与诊断 | [内置解码器 1.1.0](https://meow.qianqianlulu.cn/#/features@topic-decoder) · [主分支解码器 1.2.0](https://meow.qianqianlulu.cn/#/features@topic-codes) · [故障诊断](https://meow.qianqianlulu.cn/#/features@topic-doctor) |
+|  | 界面与后台 | [材质与动效接入](https://meow.qianqianlulu.cn/#/dev/d-motion/doc018) · [后台任务与托盘](https://meow.qianqianlulu.cn/#/dev/d-plugin/g-plugin-runtime/doc010) · [媒体、文件与视频合成](https://meow.qianqianlulu.cn/#/dev/d-host/doc013) |
+|  | 设备连接 | [联网授权、密钥与直连](https://meow.qianqianlulu.cn/#/dev/d-plugin/g-plugin-runtime/doc011) · [局域网与浏览器服务](https://meow.qianqianlulu.cn/#/dev/d-host/doc013@本地服务与发现) |
+| **权限与配额 · 5 项** | 扩展与授权 | [七种插件插槽](https://meow.qianqianlulu.cn/#/dev/d-host/doc012@渲染层插槽) · [权限与授权范围](https://meow.qianqianlulu.cn/#/features@topic-auth) |
+|  | 资源用量 | [安装包、存储与调用](https://meow.qianqianlulu.cn/#/dev/d-host/doc012@资源与调用限额) · [媒体、文件与解码](https://meow.qianqianlulu.cn/#/dev/d-plugin/doc021@示例与参考) · [网络、监听与上传](https://meow.qianqianlulu.cn/#/dev/d-plugin/g-plugin-runtime/doc011@点对点上传确认) |
+
+维护时请对照[产品资料和问答](content/faq.json)、[开发者文档](content/dev-docs.json)与上方发布记录。`site.marketPlugins` 记录市场条目，`site.extraPlugins` 另列 3 个独立包和 1 个参考工程。`site.pluginLimits` 按 ZIP、单文件和解压总量排列，正式版依次为 20、20、100 MB，12 月 20 日的构建三项均为 200 MB。
 
 ## 交互与动效
 
-画廊、照片参数和插件示例共用当前选片。选一张照片后，可以预览导出文件名、查看拍摄参数、试调色和排版。录屏进度由四张样图模拟。演示只使用随站数据，不读取访客文件，也不连接设备。
+画廊、照片参数、导出和插件示例共用当前选片。演示只使用随站数据，不读取访客文件，也不连接设备。
 
+- 在[画廊](https://meow.qianqianlulu.cn/#/features@gallery)收藏样图后，可切换到首页放映或幻灯片。录屏示例用四张样图模拟播放、拖动进度和循环。
+- 打开[照片参数](https://meow.qianqianlulu.cn/#/features@topic-params)，可比较原片、低清副本和[同名截图](https://meow.qianqianlulu.cn/#/features@topic-recover)。在[操作历史](https://meow.qianqianlulu.cn/#/features@topic-history)中试着撤销改名或移动。
+- 拖动[日夜对比](https://meow.qianqianlulu.cn/#/features@topic-contrast)滑杆查看界面差异。插件权限名称可直达授权明细，例如 [net.listen](https://meow.qianqianlulu.cn/#/dev/d-host/doc012@scope-net.listen)。[视频合成](https://meow.qianqianlulu.cn/#/dev/d-host/g-host-tools/doc014@FFmpeg工具链)和媒体导入另有流程图。
 - 图库重排时仍可选片、收藏、筛选或切换布局。从首页进入功能页会接续照片布局。大图支持下拉关闭，加载失败可原地重试。
 - 导航、面板和照片过渡支持中途切换。启用减少动态效果时直接显示操作结果。浏览器前进、后退可恢复阅读位置、展开项和文档筛选。页面内存最多保留 80 条快照，刷新后清空。
 - 周年庆页面支持提前进入。许愿后可用同一按钮重新点亮蜡烛。键盘、触摸、焦点和低动效检查见[交互动效复验](CONTRIBUTING.md#交互动效复验)。
 
 ## 本地运行
 
-**离线浏览**可直接用浏览器打开 [Meow Star Map 官网.html](Meow%20Star%20Map%20官网.html)（约 26.69 MiB）。主站所需的界面、字体、示例图片、语言包、文档和 Mermaid 均在文件内。若需进入周年庆，保留相邻的 `site/anniversary.html`。访问外部下载、插件市场和在线参考资料需要联网。
+**离线浏览**可直接用浏览器打开 [Meow Star Map 官网.html](Meow%20Star%20Map%20官网.html)（约 27.49 MiB）。主站所需的界面、字体、示例图片、语言包、文档和 Mermaid 均在文件内。若需进入周年庆，保留相邻的 `site/anniversary.html`。访问外部下载、插件市场和在线参考资料需要联网。
 
 **预览部署版**可在仓库根目录启动静态服务器，打开 [http://localhost:8080/](http://localhost:8080/)。仓库已包含构建好的 `site/`，预览前无需重建。
 
@@ -131,6 +154,7 @@ node tests/persistent_nav_check.mjs --target single
 | 脚本 | 检查范围 |
 | --- | --- |
 | `tests/persistent_nav_check.mjs` | 导航、FAQ、移动菜单、产品演示和下载回归，可用 `--tour-only` 单测导览 |
+| `tests/guide_check.mjs` | 七组任务、38 个演示链接和六个版本节点，检查权限定位、选择恢复、日夜对照、五组动效偏好与六语布局 |
 | `tests/product_extras_check.mjs` | 导览回归，覆盖选片联动、插件渠道与编辑器、安装和版本、宿主权限与容量、六语窄屏布局 |
 | `tests/motion_check.mjs` | 动效中断、焦点、触屏、语言切换、减少动态效果，部署版另测静态 FAQ 与周年庆 |
 | `tests/gallery_motion_check.mjs` | 图库移动时命中、跨帧按下与松开、筛选、RTL 与多选 |
@@ -161,7 +185,7 @@ node tests/anniversary_motion_check.mjs
 | `Meow Star Map 官网.html` | 单文件主站源，包含界面逻辑、样式、中文默认值和内嵌资源。生成器通过 `MERMAID`、`I18N-BOOT` 等标记定位片段。 |
 | [content/](content/) | `faq.json` 存放产品资料和 8 组 42 条问答。`dev-docs.json` 含 6 个板块、2 个子分类、22 篇文档及 3 张流程图。`tutorial.json` 保留历史教程的 9 个模块、36 页和 48 张图。 |
 | [locales/](locales/README.md) | 五个外语界面包、中文键表快照及历史教程英文包。部署版中文首屏不加载外语包，英文仅加载英文包，其他语言加载英文和当前语言包。打开语言菜单时预取其余界面包。 |
-| [site/](site/README.md) | 部署版首页 HTML 和 CSS 合计约 0.85 MiB。浏览器按需加载同源 WOFF2 字体和导览图片。开发文档可在悬停链接时预取，打开流程图文档时再加载 Mermaid，渲染失败时保留源码。 |
+| [site/](site/README.md) | 部署版首页 HTML 和 CSS 合计约 0.91 MiB。浏览器按需加载同源 WOFF2 字体和导览图片。开发文档可在悬停链接时预取，打开流程图文档时再加载 Mermaid，渲染失败时保留源码。 |
 | [perf/tools/](perf/tools/) 与 [tests/](tests/) | 内容同步、翻译、建站、六语回归及专项测试。 |
 | [.github/](.github/) | Issue 与 PR 模板、自动部署工作流。 |
 

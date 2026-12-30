@@ -504,7 +504,7 @@ async function testProductTour() {
       ["4jae", "y7t9"].every((code, i) => backup[i].href.includes(code) && backup[i].textContent.includes(code)))
       || links.map(a => a.href);
   }, url, mirrors);
-  await check("十张导览资源与九张小图可解码，演示无外部图片请求", async () => {
+  await check("十九张导览资源与十八张小图可解码，演示无外部图片请求", async () => {
     const srcs = Object.values(JSON.parse(document.getElementById("tour-assets").textContent));
     const sizes = await Promise.all(srcs.map(async src => {
       const img = new Image();
@@ -512,7 +512,7 @@ async function testProductTour() {
       await img.decode();
       return [img.naturalWidth, img.naturalHeight];
     }));
-    return (srcs.length === 19 && srcs.every(src => /^(data:image\/webp;base64,|assets\/tour\/)/.test(src)) &&
+    return (srcs.length === 37 && srcs.every(src => /^(data:image\/webp;base64,|assets\/tour\/)/.test(src)) &&
       sizes.every(([w, h]) => w > 0 && h > 0)) || sizes;
   });
   await run(() => document.querySelector(".tour-shot").click());
@@ -627,7 +627,7 @@ async function testProductTour() {
       widget.querySelector('[data-value="' + group + '"]').click();
       return [...widget.querySelectorAll(".tour-api code")].map(c => c.textContent);
     });
-    const link = widget.querySelector("a").hash;
+    const link = widget.querySelector("a.tour-link").hash;
     section.querySelector("summary").click();
     return (new Set(scopes).size === 13 && scopes.includes("identity") && scopes.includes("library.delete") &&
       scopes.includes("net.p2p") && link === "#/dev/d-host/doc012") || { scopes, link };
@@ -660,7 +660,7 @@ async function testProductTour() {
     look.querySelector("[data-value=soft]").click();
     const limits = [...document.querySelectorAll(".tour-limits>div")].map(row => row.textContent);
     return (theme === document.documentElement.dataset.theme && !!look.querySelector(".tone-night.glass-soft") &&
-      document.querySelectorAll(".tour-versions li").length === 4 && !!document.querySelector(".tour-versions .st-dev") &&
+      document.querySelectorAll(".tour-versions li").length === 6 && !!document.querySelector(".tour-versions .st-dev") &&
       !!document.querySelector(".tour-versions .st-planned") && /3\.0\.0.*20 MB.*100 MB/.test(limits[0]) &&
       /3\.0\.1.*200 MB.*200 MB/.test(limits[1])) || limits;
   });
