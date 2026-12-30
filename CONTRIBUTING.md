@@ -35,7 +35,7 @@
 
 ```powershell
 foreach ($target in "site", "single") {
-    foreach ($name in "gallery_motion", "photo_motion", "tour_motion", "shell_motion", "motion") {
+    foreach ($name in "continuity", "gallery_motion", "photo_motion", "tour_motion", "shell_motion", "motion") {
         node "tests/$($name)_check.mjs" --target $target
         if ($LASTEXITCODE) { throw "$target $name" }
     }
@@ -44,11 +44,12 @@ foreach ($target in "site", "single") {
 
 在桌面和窄屏上用键盘、鼠标和触屏复验以下行为，也检查系统开启「减少动态效果」时能否直接显示操作结果。
 
+- 首屏出现后立即打开下载选项。快速切换功能目录的任务与版本，检查入口位置与键盘焦点。在幻灯片切换途中点上一张，再切到录屏拖动进度，检查画面与计数是否同步。
 - 在图库重排中途点选照片，确认选中的是点击位置显示的照片。进入照片参数区再返回，检查选片是否一致、打断过渡后是否有残留图层遮挡点击。
 - 连续切换演示面板和截图，确认最后一次选择生效。模拟图片加载失败后原地重试，下拉关闭大图后焦点回到原控件。
 - 中途反向拖动抽屉，检查焦点与遮罩。用浏览器前进、后退，确认阅读位置、展开项和文档筛选随当前页面的历史记录恢复。拒绝剪贴板权限时，应能手动复制网盘提取码。
 
-评估性能时，可在空闲的 60 Hz 环境中运行 `node tests/motion_perf_check.mjs --target site --budget`，再换成 `--target single`。脚本在 1440 和 390 像素宽度检查首页 CLS ≤ 0.05、图库和插件切换的帧回调间隔 P95 各 ≤ 20 毫秒。省略 `--budget` 可观察本机数据，帧回调间隔不能代表真实设备的显示帧率。
+评估性能时，可在空闲的 60 Hz 环境中运行 `node tests/motion_perf_check.mjs --target site --budget`，再换成 `--target single`。脚本在 1440 和 390 像素宽度检查首页 CLS ≤ 0.05。功能目录、图库视图、卡片大小与插件切换的帧回调间隔 P95 各 ≤ 20 毫秒。省略 `--budget` 可观察本机数据，帧回调间隔不能代表真实设备的显示帧率。
 
 修改周年庆页后，可单独运行以下检查，覆盖 2D 与 WebGL、触摸与键盘操作、提前进入和完整开场。第二条命令同时检查独立 FAQ 页。
 

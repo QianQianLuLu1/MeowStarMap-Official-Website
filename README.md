@@ -64,16 +64,18 @@
 
 画廊、照片参数、导出和插件示例共用当前选片。演示只使用随站数据，不读取访客文件，也不连接设备。
 
-- 在[画廊](https://meow.qianqianlulu.cn/#/features@gallery)收藏样图后，可切换到首页放映或幻灯片。录屏示例用四张样图模拟播放、拖动进度和循环。
+- 首页的下载入口和截图从首帧即可操作。[功能目录](https://meow.qianqianlulu.cn/#/features)支持连续切换任务和版本，目录下方的章节会随内容高度移动。
+- 在[画廊](https://meow.qianqianlulu.cn/#/features@gallery)收藏样图后，可切换到首页放映或幻灯片。连续点上一张、下一张时，放映会从画面当前的混合比例继续。拖动录屏进度时立即切帧，转入后台时暂停播放。
 - 打开[照片参数](https://meow.qianqianlulu.cn/#/features@topic-params)，可比较原片、低清副本和[同名截图](https://meow.qianqianlulu.cn/#/features@topic-recover)。在[操作历史](https://meow.qianqianlulu.cn/#/features@topic-history)中试着撤销改名或移动。
 - 拖动[日夜对比](https://meow.qianqianlulu.cn/#/features@topic-contrast)滑杆查看界面差异。插件权限名称可直达授权明细，例如 [net.listen](https://meow.qianqianlulu.cn/#/dev/d-host/doc012@scope-net.listen)。[视频合成](https://meow.qianqianlulu.cn/#/dev/d-host/g-host-tools/doc014@FFmpeg工具链)和媒体导入另有流程图。
 - 图库重排时仍可选片、收藏、筛选或切换布局。从首页进入功能页会接续照片布局。大图支持下拉关闭，加载失败可原地重试。
 - 导航、面板和照片过渡支持中途切换。启用减少动态效果时直接显示操作结果。浏览器前进、后退可恢复阅读位置、展开项和文档筛选。页面内存最多保留 80 条快照，刷新后清空。
-- 周年庆页面支持提前进入。许愿后可用同一按钮重新点亮蜡烛。键盘、触摸、焦点和低动效检查见[交互动效复验](CONTRIBUTING.md#交互动效复验)。
+- 在文档中，滚轮可以接管回顶滚动，按住 Ctrl 滚动可以接管流程图缩放。用键盘回顶会直接聚焦标题。[静态 FAQ](site/faq.html)使用原生目录定位，支持 CSS 滚动时间线的浏览器还会显示阅读进度。
+- 周年庆页面支持提前进入。许愿后可用同一按钮重新点亮蜡烛。打开信件时舞台暂停，关信后焦点回到入口。键盘、触摸、焦点和低动效检查见[交互动效复验](CONTRIBUTING.md#交互动效复验)。
 
 ## 本地运行
 
-**离线浏览**可直接用浏览器打开 [Meow Star Map 官网.html](Meow%20Star%20Map%20官网.html)（约 27.49 MiB）。主站所需的界面、字体、示例图片、语言包、文档和 Mermaid 均在文件内。若需进入周年庆，保留相邻的 `site/anniversary.html`。访问外部下载、插件市场和在线参考资料需要联网。
+**离线浏览**可直接用浏览器打开 [Meow Star Map 官网.html](Meow%20Star%20Map%20官网.html)（约 27.5 MiB）。主站所需的界面、字体、示例图片、语言包、文档和 Mermaid 均在文件内。若需进入周年庆，保留相邻的 `site/anniversary.html`。访问外部下载、插件市场和在线参考资料需要联网。
 
 **预览部署版**可在仓库根目录启动静态服务器，打开 [http://localhost:8080/](http://localhost:8080/)。仓库已包含构建好的 `site/`，预览前无需重建。
 
@@ -157,9 +159,10 @@ node tests/persistent_nav_check.mjs --target single
 | `tests/guide_check.mjs` | 七组任务、38 个演示链接和六个版本节点，检查权限定位、选择恢复、日夜对照、五组动效偏好与六语布局 |
 | `tests/product_extras_check.mjs` | 导览回归，覆盖选片联动、插件渠道与编辑器、安装和版本、宿主权限与容量、六语窄屏布局 |
 | `tests/motion_check.mjs` | 动效中断、焦点、触屏、语言切换、减少动态效果，部署版另测静态 FAQ 与周年庆 |
+| `tests/continuity_check.mjs` | 首屏按下、导航与功能目录折返、换图与播放、撤销与容量预览、复制竞态、回顶与流程图中断 |
 | `tests/gallery_motion_check.mjs` | 图库移动时命中、跨帧按下与松开、筛选、RTL 与多选 |
 | `tests/photo_motion_check.mjs` | 配色折返、截图失败重试、共享照片、大图下拉、复制提取码 |
-| `tests/motion_perf_check.mjs` | 桌面与窄屏的首页布局偏移、图库与插件切换帧间隔。加 `--budget` 时检查性能阈值 |
+| `tests/motion_perf_check.mjs` | 桌面与窄屏的首页布局偏移、功能目录、图库视图、卡片大小与插件切换帧间隔。加 `--budget` 时检查性能阈值 |
 | `tests/tour_motion_check.mjs` | 截图乱序解码、插件选框、录屏复用与缺少动画能力时的回退 |
 | `tests/shell_motion_check.mjs` | 历史方向、目录复点、手势接续、通知和焦点 |
 | `tests/look_menu_glass_check.mjs` | 顶栏「视觉风格」弹窗 iOS 毛玻璃回归，覆盖视觉、交互和降级 |

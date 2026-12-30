@@ -14,10 +14,13 @@ async function measure(selector,key,values){
     await frame();await frame();
     const samples=[],dispatch=[];
     for(const value of values){
-      const control=root.querySelector('[data-tour="'+key+'"][data-value="'+value+'"]');
+      const control=root.querySelector('[data-tour="'+key+'"][data-value="'+value+'"],[data-g75-select="'+key+'"]');
       let last=await frame();
       const begin=performance.now();
-      control.click();
+      if(control instanceof HTMLSelectElement){
+        control.value=value;
+        control.dispatchEvent(new Event("change",{bubbles:true}));
+      }else control.click();
       dispatch.push(performance.now()-begin);
       for(let i=0;i<20;i++){
         const now=await frame();
@@ -51,20 +54,26 @@ try{
     await evaluate("document.fonts.ready.then(()=>true)");
     await sleep(1050);
     const cls=await evaluate("window.__cls");
+    await goto("#/features");
+    await sleep(320);
+    const finder=await measure(".guide-browser","findGroup",["photo","create","share","desktop","plugins","developer","library"]);
     await goto("#/features@gallery");
     await sleep(320);
     const gallery=await measure(".tour-gallery","view",["list","grid","timeline","waterfall","grid","timeline","list","waterfall"]);
+    const size=await measure(".tour-gallery","gSize",["large","small","medium","large","medium","small","large","medium"]);
     await goto("#/features@plugins");
     await sleep(300);
     const plugins=await measure(".tour-market","group",["tools","create","record","share","organize","tools","share","record"]);
     await sleep(440);
-    const leftovers=await evaluate('document.querySelectorAll(".photo-bridge,.photo-arriving,.tour-moving,[data-motion-copy],.ios-ghost").length');
+    const leftovers=await evaluate('document.querySelectorAll(".photo-bridge,.photo-arriving,.tour-moving,[data-motion-copy],.ios-ghost,.shot-prior,.guide-cover[aria-busy],.appearance-fade").length');
     assert.equal(leftovers,0);
     assert.deepEqual(await evaluate("window.__pageErrors"),[]);
-    console.log(JSON.stringify({target,width,cls,gallery,plugins,leftovers}));
+    console.log(JSON.stringify({target,width,cls,finder,gallery,size,plugins,leftovers}));
     if(argv.includes("--budget")){
       assert.ok(cls<=.05,"首页 CLS 超过 0.05");
-      assert.ok(gallery.p95<=20&&plugins.p95<=20,"在空闲的 60 Hz 环境下复核帧间隔");
+      for(const [name,stats] of Object.entries({finder,gallery,size,plugins})){
+        assert.ok(stats.p95<=20,`${name} P95 ${stats.p95} ms，请在空闲的 60 Hz 环境下复核帧间隔`);
+      }
     }
   }
 }finally{await closeBrowser();}

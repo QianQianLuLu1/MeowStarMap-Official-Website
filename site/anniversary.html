@@ -165,7 +165,14 @@ h1{margin-top:12px;font-size:32px;line-height:1.2;font-weight:800;letter-spacing
 .bar{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(18,18,24,.82);border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 30px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .bar button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:#a7a7b2;font:inherit;font-size:13px;padding:9px 13px;border-radius:999px;display:flex;align-items:center;gap:5px;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
 .bar button svg{width:14px;height:14px;flex:none}
-.bar button.on{background:linear-gradient(135deg,rgba(120,150,255,.35),rgba(255,170,120,.28));color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.bar button{position:relative;isolation:isolate}
+.bar button::before{
+  content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(120,150,255,.35),rgba(255,170,120,.28));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+  transition:opacity var(--motion-state) var(--motion-ease)
+}
+.bar button.on{color:#fff}
+.bar button.on::before{opacity:1}
 .modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
 .paper{position:relative;display:flex;flex-direction:column;max-width:420px;width:100%;max-height:86vh;overflow:hidden;padding:0;border-radius:18px;background:linear-gradient(160deg,#141a33,#0b0d1c);border:1px solid rgba(190,170,255,.25);box-shadow:0 0 60px rgba(110,120,255,.25)}
 .paperScroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:24px}
@@ -317,7 +324,8 @@ html[dir="rtl"] .panel h1{font-size:clamp(30px,3.2vw,46px)}
 html[dir="rtl"] #intro .go span[aria-hidden]{transform:scaleX(-1)}
 #intro.quick.out{transform:none;transition:opacity var(--motion-enter) var(--motion-ease)}
 .bar button{min-height:44px}
-.bar button svg{transition:scale var(--motion-enter) var(--motion-settle)}
+.bar button svg{transition:scale var(--motion-enter) var(--motion-settle),rotate var(--motion-enter) var(--motion-settle)}
+:is(.hint,.bar button,.close,.letterBtn,#intro button){touch-action:manipulation}
 .close{border-radius:50%}
 :is(button,a,select):focus-visible{outline:2px solid #ffd38a;outline-offset:3px}
 #intro button:focus-visible{outline-color:#a8234f}
@@ -328,9 +336,17 @@ html[dir="rtl"] #intro .go span[aria-hidden]{transform:scaleX(-1)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   :is(.letterBtn,.hint):hover{translate:0 -1px}
+  .bar button:not(.on):hover svg{scale:1.07}
+  .close:hover{rotate:8deg}
+  .close{transition-property:background-color,color,rotate,scale}
 }
 @media(prefers-reduced-motion:no-preference){
-  .bar button.on svg{scale:1.1}
+  .bar button.on svg{scale:1.12;rotate:8deg}
+  .hint span{translate:0 0;transition:opacity var(--motion-state),translate var(--motion-enter) var(--motion-settle)}
+  .hint:not(.relight) span:last-child,.hint.relight span:first-child{translate:0 3px}
+  #intro .go span[aria-hidden]{transition:translate var(--motion-state) var(--motion-settle)}
+  #intro .go:focus-visible span[aria-hidden]{translate:3px 0}
+  [dir=rtl] #intro .go:focus-visible span[aria-hidden]{translate:-3px 0}
   :is(.letterBtn,.hint,.bar button,.close,.dockFallback button):active{scale:.98;translate:0 1px;transition-duration:var(--motion-press)}
   #intro:not(.started) .tap:active,#intro .go:active{scale:.975;transition-duration:var(--motion-press)}
 }
@@ -339,10 +355,22 @@ html[dir="rtl"] #intro .go span[aria-hidden]{transform:scaleX(-1)}
   transition:opacity var(--motion-exit) ease,visibility 0s var(--motion-exit)
 }
 .modal.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--motion-enter) var(--motion-ease)}
-.paper{transform:translateY(10px) scale(.985);transition:transform var(--motion-exit) var(--motion-ease)}
-.show .paper{transform:none;transition:transform var(--motion-enter) var(--motion-settle)}
-.wishMsg{translate:0 5px;transition:opacity var(--motion-exit),translate var(--motion-exit) var(--motion-ease),visibility 0s var(--motion-exit)}
-.wishMsg.vis{translate:0 0;transition:opacity var(--motion-enter),translate var(--motion-enter) var(--motion-ease)}
+.paper{
+  transform:translate(var(--paper-x,0),var(--paper-y,10px)) scale(.955);
+  transform-origin:var(--paper-origin,50% 50%);
+  transition:transform var(--motion-exit) var(--motion-ease)
+}
+.show .paper{transform:none;transition:transform var(--motion-route) var(--motion-settle)}
+@media(prefers-reduced-motion:no-preference){
+  .paper h2,.paper .sign{opacity:.72;transition:opacity var(--motion-exit)}
+  .show .paper h2,.show .paper .sign{opacity:1;transition:opacity var(--motion-enter) var(--motion-ease) 45ms}
+  .wishMsg{transform:scale(.98);transform-origin:50% 100%}
+  .wishMsg.vis{transform:none}
+}
+.wishMsg{translate:0 6px;transition:opacity var(--motion-exit),translate var(--motion-exit) var(--motion-ease),
+  transform var(--motion-exit) var(--motion-ease),visibility 0s var(--motion-exit)}
+.wishMsg.vis{translate:0 0;transition:opacity var(--motion-enter),translate var(--motion-enter) var(--motion-settle),
+  transform var(--motion-enter) var(--motion-settle)}
 .nogl{transition:opacity var(--motion-state) var(--motion-exit),visibility 0s var(--motion-exit)}
 .wishMsg.vis+.nogl{transition:opacity var(--motion-press),visibility 0s var(--motion-press)}
 @media(prefers-reduced-transparency:reduce){
@@ -923,15 +951,29 @@ function setLetterBackgroundInert(active){
     letterInertState = [];
   }
 }
+// 只测量未变换的纸张。关到一半重新打开时，浏览器从当前矩阵反向过渡。
+function placeLetter(){
+  var paper=$("modal").querySelector(".paper"), source=$("letterBtn").getBoundingClientRect();
+  var x=source.left+source.width/2-paper.offsetLeft, y=source.top+source.height/2-paper.offsetTop;
+  var w=paper.offsetWidth, h=paper.offsetHeight;
+  var clamp=function(v,min,max){return Math.min(max,Math.max(min,v));};
+  paper.style.setProperty("--paper-origin",clamp(x,0,w)+"px "+clamp(y,0,h)+"px");
+  paper.style.setProperty("--paper-x",clamp((x-w/2)*.05,-14,14)+"px");
+  paper.style.setProperty("--paper-y",clamp((y-h/2)*.05,-12,12)+"px");
+}
 function openLetter(){
   var modal = $("modal");
   if(modal.classList.contains("show")) return;
-  letterReturnFocus = document.activeElement;
+  letterReturnFocus = $("letterBtn");
+  placeLetter();
   setLetterBackgroundInert(true);
   modal.inert=false;
   modal.classList.add("show");
-  $("closeBtn").focus();
+  $("closeBtn").focus({preventScroll:true});
 }
+window.addEventListener("resize",function(){
+  if($("modal").classList.contains("show"))placeLetter();
+});
 function closeLetter(){
   var modal = $("modal");
   if(!modal.classList.contains("show")) return;
@@ -940,6 +982,7 @@ function closeLetter(){
   setLetterBackgroundInert(false);
   window.dispatchEvent(new Event("birthday:resume"));
   if(letterReturnFocus) letterReturnFocus.focus({preventScroll:true});
+  letterReturnFocus=null;
 }
 function trapLetterFocus(e){
   if(e.key !== "Tab" || !$("modal").classList.contains("show")) return;
@@ -1237,6 +1280,8 @@ window.__music = {tracks:TRACKS, sp:SP, state:function(){ var s = SP.state(); s.
 
 /* ---------- UI state shared by 3D and 2D ---------- */
 var lit = true, msgTimer = null;
+// 烛光与舞台效果都从当前亮度趋近目标，按帧间隔计算。
+function approach(v, target, rate, dt){ return v + (target - v)*(1-Math.exp(-rate*dt)); }
 function dismissWish(){
   clearTimeout(msgTimer);
   $("wishMsg").classList.remove("vis","show");
@@ -1251,6 +1296,7 @@ function showWish(){
 function hideWish(){
   dismissWish();
   $("hint").classList.remove("relight");
+  $("bloomBtn").classList.remove("glow");
 }
 
 // 提示显隐前后预留同一块舞台，仅在重排时测量。短横屏把蛋糕放在标题旁边。
@@ -1922,7 +1968,6 @@ function layout(){
 
 /* --- animation --- */
 var time = 0, spinOff = false;
-function approach(v, target, rate, dt){ return v + (target - v)*(1-Math.exp(-rate*dt)); }
 function frame(elapsed){
   var still=motion.matches, dt = Math.min(elapsed, .05);
   if(still){
@@ -1941,7 +1986,9 @@ function frame(elapsed){
   if (!drag){
     // yawV 以弧度/秒计，按实际帧间隔积分，松手滑行距离不随刷新率变化。
     var decay=Math.exp(-4*elapsed);
-    yaw+=yawV*(1-decay)/4+(spinOff ? 0 : dt*.12);
+    // 松手后先消化拖动速度，再逐渐恢复自动旋转。
+    var drift=Math.max(0,Math.min(1,(idle-.2)/.6));
+    yaw+=yawV*(1-decay)/4+(spinOff ? 0 : dt*.12*drift*drift*(3-2*drift));
     yawV*=decay;
     idle+=dt;
     pitch=approach(pitch, 0, idle>2 ? .6 : 0, dt);
@@ -2049,7 +2096,7 @@ function start2D(){
   $("stage").style.display = "none"; $("bar").style.display = "none"; $("nogl").style.display = "block";
   var cv = $("fallback2d"); cv.style.display = "block"; var c = cv.getContext("2d"), W, H, DPR;
   var st = []; for (var i=0;i<160;i++) st.push([Math.random(), Math.random(), Math.random()*2+.4, Math.random()*6]);
-  var parts = [], g, t=0, burstAge=0;
+  var parts = [], g, t=0, burstAge=0, flameLevel=1;
   function fitCake(){
     var ratio=Math.min(window.devicePixelRatio||1,2);
     if(W!==cv.clientWidth || H!==cv.clientHeight || DPR!==ratio){
@@ -2083,8 +2130,11 @@ function start2D(){
   });
   $("hint").addEventListener("click",toggleCandle);
   function loop(elapsed){
-    if(motion.matches){t=0;parts.length=0;}
-    else t+=elapsed*1000;
+    if(motion.matches){flameLevel=lit?1:0;parts.length=0;}
+    else {
+      t+=elapsed*1000;
+      flameLevel=approach(flameLevel,lit?1:0,lit?8:16,elapsed);
+    }
     c.fillStyle = "#000"; c.fillRect(0,0,W,H);
     st.forEach(function(s){ c.globalAlpha = .4+.6*Math.abs(Math.sin(t/900+s[3])); c.fillStyle = "#fff"; c.fillRect(s[0]*W, s[1]*H, s[2], s[2]); });
     c.globalAlpha = 1;
@@ -2095,9 +2145,14 @@ function start2D(){
     c.fillStyle = "#f6f3ff"; c.beginPath(); c.ellipse(g.cx, g.cy-g.h/2, g.w/2, g.w*.1, 0, 0, 6.283); c.fill();
     c.fillStyle = "#ffd34a"; for (var i=0;i<9;i++){ c.beginPath(); c.arc(g.cx-g.w/2+20+((i*53)%(g.w-40)), g.cy-g.h/2+25+((i*37)%(g.h-40)), 3.5, 0, 6.283); c.fill(); }
     c.fillStyle = "#fbf8ff"; c.fillRect(g.cx-5, g.cy-g.h/2-48, 10, 46);
-    if (lit){ var fl = 1+Math.sin(t/60)*.08; var rg = c.createRadialGradient(g.cx, g.cy-g.h/2-62, 0, g.cx, g.cy-g.h/2-62, 60);
+    if (flameLevel>.01){
+      c.globalAlpha=flameLevel;
+      var fl=(1+Math.sin(t/60)*.08)*flameLevel;
+      var rg=c.createRadialGradient(g.cx, g.cy-g.h/2-62, 0, g.cx, g.cy-g.h/2-62, 60);
       rg.addColorStop(0,"rgba(255,200,110,.8)"); rg.addColorStop(1,"rgba(255,150,60,0)"); c.fillStyle = rg; c.fillRect(g.cx-60, g.cy-g.h/2-122, 120, 120);
-      c.fillStyle = "#fff3c4"; c.beginPath(); c.ellipse(g.cx, g.cy-g.h/2-60, 6, 13*fl, 0, 0, 6.283); c.fill(); }
+      c.fillStyle = "#fff3c4"; c.beginPath(); c.ellipse(g.cx, g.cy-g.h/2-48-12*fl, 6*Math.sqrt(flameLevel), 13*fl, 0, 0, 6.283); c.fill();
+      c.globalAlpha=1;
+    }
     // 用累计秒数求抛物线。以原先 60 Hz 的轨迹为基准，换刷新率或转屏时仍跟随蜡烛。
     burstAge+=elapsed;
     if(burstAge>=1/.48)parts.length=0;

@@ -26,7 +26,7 @@ try {
     const secondary=[];
     const move = act => new Promise(resolve => {
       addEventListener("hashchange", () => {
-        const el = document.querySelector(".pg-hero,.tour-index");
+        const el = document.querySelector(".pg-hero h1,.tour-index h1");
         const next=document.querySelector(".tour-index .guide-browser,.pg-hero+.pg-sec>:first-child");
         secondary.push(next?.getAnimations().some(a=>a.effect.getTiming().delay>0));
         const path = el.getAnimations().map(a=>a.effect.getKeyframes()[0].translate).find(Boolean);

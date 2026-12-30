@@ -193,14 +193,14 @@ def faq_page_html(faq: dict, today: str) -> str:
                 for s in item["sources"]
             )
             items.append(
-                f'<article class="qa" id="q-{e(item["id"])}">'
+                f'<article class="qa" id="q-{e(item["id"])}" tabindex="-1">'
                 f'<h3>{e(item["q"])}</h3>'
                 f'<p>{e(item["a"])}</p>'
                 f'<p class="src"><b>依据</b>{sources}</p>'
                 "</article>"
             )
         sections.append(
-            f'<section class="group" id="{e(group["id"])}">'
+            f'<section class="group" id="{e(group["id"])}" tabindex="-1">'
             f'<h2>{e(group["name"])}</h2><p class="desc">{e(group["desc"])}</p>'
             + "".join(items)
             + "</section>"
@@ -247,9 +247,9 @@ header.top{{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--b
 header.top .wrap{{display:flex;align-items:center;gap:14px;min-height:54px;flex-wrap:wrap}}
 .brand{{font-weight:800;color:var(--tx);margin-right:auto}}
 header.top nav{{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}}
-main{{padding:30px 0 10px}}
+main.wrap{{padding-block:30px 10px;overflow-wrap:anywhere}}
 .kicker{{margin:0 0 6px;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.08em}}
-h1{{margin:0 0 10px;font-size:clamp(26px,4vw,36px);line-height:1.25;letter-spacing:-.01em}}
+h1{{margin:0 0 10px;font-size:clamp(26px,4vw,36px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}}
 .lead{{margin:0 0 10px;font-size:16px;color:var(--tx2)}}
 .note{{margin:0 0 20px;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--tx2);font-size:13px}}
 .toc{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}}
@@ -269,30 +269,51 @@ h2{{margin:34px 0 6px;font-size:21px}}
 footer{{margin:36px 0 0;padding:20px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}}
 footer p{{margin:4px 0}}
 .group,.qa,.facts{{scroll-margin-top:72px}}
-@media(max-width:640px){{.group,.qa,.facts{{scroll-margin-top:104px}}}}
+@media(max-width:640px){{
+  h1{{font-size:clamp(20px,6.2vw,26px)}}
+  h2{{font-size:clamp(18px,5.5vw,21px)}}
+  header.top .wrap{{padding-block:6px;row-gap:4px}}
+  header.top nav{{gap:2px 10px}}
+  header.top a{{display:inline-flex;align-items:center;min-height:30px}}
+  .group,.qa,.facts{{scroll-margin-top:104px}}
+}}
 @media(max-width:370px){{.group,.qa,.facts{{scroll-margin-top:132px}}}}
-a{{text-underline-offset:.2em}}
+a{{text-underline-offset:.2em;touch-action:manipulation}}
 header.top a,.src a,footer a{{text-decoration:underline transparent;text-decoration-thickness:.09em}}
 :is(header.top,.src,footer) a:is(:hover,:focus-visible,:active){{text-decoration-color:currentColor}}
 a:focus-visible,.facts:target{{outline:2px solid var(--acc);outline-offset:3px}}
+.group:focus-visible{{outline:none}}
+.group:focus-visible>h2{{outline:2px solid var(--acc);outline-offset:3px}}
 .group:target>h2,.facts:target>h2,.qa:target>h3{{color:var(--acc)}}
 .qa:target,.facts:target{{background-color:var(--soft)}}
+.qa:focus-within{{border-color:var(--acc)}}
 .toc a:is(:focus-visible,:hover){{background:var(--soft);border-color:var(--acc);text-decoration:none}}
 @media screen and (prefers-reduced-motion:no-preference){{
-  :root{{--motion-press:90ms;--motion-state:160ms;--motion-enter:230ms;--motion-ease:cubic-bezier(.2,.78,.2,1)}}
+  :root{{--motion-press:90ms;--motion-state:160ms;--motion-enter:230ms;--motion-route:280ms;
+    --motion-ease:cubic-bezier(.2,.78,.2,1);--motion-settle:cubic-bezier(.22,1,.36,1)}}
+  /* 静态页面直接接入浏览器滚动时间线。旧浏览器只显示原来的导航。 */
+  @supports (animation-timeline:scroll(root block)){{
+    header.top::after{{
+      content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--acc);pointer-events:none;
+      transform-origin:left;animation:reading linear both;animation-timeline:scroll(root block)
+    }}
+    @keyframes reading{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
+  }}
+  html:not(:has(:target)) h1{{animation:arrive var(--motion-route) var(--motion-settle)}}
   h2,h3,a,.qa,.facts{{
     transition-property:color,background-color,border-color,text-decoration-color,text-underline-offset,translate;
     transition-duration:var(--motion-state);transition-timing-function:var(--motion-ease)
   }}
-  .qa,.facts{{transition-property:background-color;transition-duration:var(--motion-enter)}}
+  .qa,.facts{{transition-property:background-color,border-color;transition-duration:var(--motion-enter)}}
   :is(header.top,.src,footer) a:is(:hover,:focus-visible){{text-underline-offset:.32em}}
   @media(hover:hover) and (pointer:fine){{.toc a:hover{{translate:0 -1px}}}}
   a:active{{text-underline-offset:.16em;transition-duration:var(--motion-press)}}
   .toc a:active{{translate:0 1px;scale:.985}}
   .toc a{{transition-property:color,background-color,border-color,translate,scale}}
-  .group:target>h2,.qa:target>h3,.facts:target>h2{{animation:arrive 230ms var(--motion-ease)}}
+  .group:target>h2,.qa:target>h3,.facts:target>h2{{animation:arrive var(--motion-enter) var(--motion-settle)}}
   @keyframes arrive{{from{{opacity:.64;translate:0 4px}}to{{opacity:1;translate:0 0}}}}
 }}
+@media(prefers-reduced-motion:reduce){{*,*::before,*::after{{transition:none!important;animation:none!important}}}}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){{header.top{{background:var(--bg);backdrop-filter:none}}}}
 @media print{{header.top{{position:static}}.qa{{break-inside:avoid}}}}
 </style>
@@ -310,7 +331,7 @@ a:focus-visible,.facts:target{{outline:2px solid var(--acc);outline-offset:3px}}
 <p class="lead">{e(page["lead"])}</p>
 <p class="note">{e(page["note"])}</p>
 <nav class="toc" aria-label="问答分组">{toc}</nav>
-<section class="facts" id="facts"><h2>关键事实</h2><ul>{facts}</ul></section>
+<section class="facts" id="facts" tabindex="-1"><h2>关键事实</h2><ul>{facts}</ul></section>
 {"".join(sections)}
 <footer>
 <p>本页由官网 canonical 数据文件 content/faq.json 生成，更新于 {e(faq["updatedAt"])}（生成日期 {today}），共 {len(faq["groups"])} 组 {total} 条问答。</p>

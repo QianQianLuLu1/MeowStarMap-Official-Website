@@ -581,6 +581,30 @@ async function standalone() {
     return (fading && !m.inert && m.contains(document.activeElement) && state.opacity==="1" &&
       state.draws>0 && !state.errors.length) || state;
   });
+  await check("读信时纸张从按钮方向展开，正文保持阅读位置并支持从当前帧收起",async()=>{
+    const modal=document.getElementById("modal"),paper=modal.querySelector(".paper"),body=document.getElementById("letterBody");
+    const btn=document.getElementById("letterBtn");
+    const origin=getComputedStyle(paper).transformOrigin.split(" ").map(parseFloat);
+    const rect=btn.getBoundingClientRect(),box=paper.getBoundingClientRect();
+    const clamped=(x,max)=>Math.min(max,Math.max(0,x));
+    const dx=clamped(rect.left+rect.width/2-box.left,box.width);
+    const dy=clamped(rect.top+rect.height/2-box.top,box.height);
+    body.scrollTop=40;
+    const scroll=body.scrollTop;
+    const seek=t=>{
+      for(const a of paper.getAnimations()){a.pause();a.currentTime=t;}
+      return paper.getBoundingClientRect().top;
+    };
+    document.getElementById("closeBtn").click();
+    const mid=seek(70);
+    btn.click();
+    const back=seek(0);
+    for(const a of paper.getAnimations())a.play();
+    await Promise.allSettled(modal.getAnimations({subtree:true}).map(a=>a.finished));
+    document.getElementById("closeBtn").click();
+    return Math.abs(dx-origin[0])<2&&Math.abs(dy-origin[1])<2&&Math.abs(back-mid)<1&&
+      body.scrollTop===scroll&&document.activeElement===btn||{origin,dx,dy,mid,back};
+  });
   await send("Page.navigate", {url:pageURL+"?opening"});
   await waitFor(()=>document.readyState==="complete" && !!document.querySelector("#iTap"));
   await run(()=>document.querySelector("#iTap").click());
@@ -631,6 +655,36 @@ async function standalone() {
     return document.querySelectorAll(".qa").length===42 && y>=document.querySelector(".top").getBoundingClientRect().bottom &&
       y<innerHeight/2 && [...document.querySelectorAll(".toc a")].every(a=>!!document.getElementById(a.hash.slice(1)));
   });
+  await reduce(false);
+  await run(()=>document.querySelector('.toc a').focus());
+  await press("Enter");
+  await waitFor(()=>location.hash===document.querySelector('.toc a').hash);
+  await check("静态 FAQ 目录交给原生焦点，阅读条跟随滚动",async()=>{
+    const next=document.querySelector(':target');
+    if(document.activeElement!==next)return "目录未交还焦点";
+    if(!CSS.supports("animation-timeline: scroll(root block)"))return true;
+    const progress=async fraction=>{
+      scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*fraction,behavior:'instant'});
+      await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+      const style=getComputedStyle(document.querySelector(".top"),"::after");
+      return new DOMMatrixReadOnly(style.transform).a;
+    };
+    const a=await progress(.21),b=await progress(.79);
+    return Math.abs(a-.21)<.02&&Math.abs(b-.79)<.02||{a,b};
+  });
+  for(const width of [390,320]){
+    await viewport(width,844);
+    await check(width+"px 静态 FAQ 长网址正常换行，跳转后题目完整可见",()=>{
+      const qa=document.querySelector(".qa");
+      qa.scrollIntoView({block:"start",behavior:"instant"});
+      const header=document.querySelector(".top").getBoundingClientRect();
+      return document.documentElement.scrollWidth<=innerWidth+1&&qa.getBoundingClientRect().top>=header.bottom&&
+        [...document.querySelectorAll(".facts li,.qa p")].every(el=>el.scrollWidth<=el.clientWidth+1);
+    });
+  }
+  await reduce(true);
+  await check("静态 FAQ 低动效无滚动动画，链接与答案仍然可用",()=>
+    !document.getAnimations().length&&!!document.querySelector(".qa .src a"));
 }
 try {
   await launch({webgl:argv.includes("--webgl")});
