@@ -413,7 +413,7 @@ test("A6 首选 AtomGit 发布页，移除过期站内安装包，保留三种�
 test("A7 导览素材可离线使用，线上版只保留本地图片路径", () => {
   const assets = file => JSON.parse(read(file).match(/<script id="tour-assets" type="application\/json">(.+?)<\/script>/)[1]);
   const embedded = assets(SINGLE), built = assets("site/index.html");
-  const full = ["bloom","camera","dusk","gallery","mark","prism","setup","spark"];
+  const full = ["bloom","camera","dusk","gallery","mark","prism","setup","spark","selection","options"];
   const previews = ["bloom-144","dusk-144","prism-144","bloom-384","dusk-384","prism-384","spark-384","gallery-720","setup-640"];
   assert.deepEqual(Object.keys(built).sort(), [...full,...previews].sort());
   for (const [key, src] of Object.entries(built)) {
@@ -464,6 +464,22 @@ test("A8.1 分享卡片使用官网同源的画廊截图", () => {
       assert.ok(html.includes(tag.replace('image"', 'image:alt"')), file);
     }
   }
+});
+
+test("A8.2 独立包和参考插件在 llms.txt 中分渠道列出，正式版功能列表排除编辑器", () => {
+  const { site } = loadFaq();
+  const text = read("site/llms.txt");
+  const section = heading => text.split("## " + heading)[1].split("## ")[0];
+  const market = section("插件市场");
+  const extras = { standalone: section("独立插件包"), reference: section("仓库参考工程") };
+  assert.equal(site.extraPlugins.length, 4);
+  for (const { id, channel, version, name, requires200 } of site.extraPlugins) {
+    const item = name + " " + version + "（" + id;
+    assert.ok(extras[channel].includes(item), item);
+    assert.ok(!market.includes(item), item);
+    if (requires200) assert.match(extras[channel], /200 MB.*3\.0\.0 正式版无法安装/);
+  }
+  assert.doesNotMatch(site.featureList.join(" "), /影像编辑器|多轨混剪/);
 });
 
 test("A9 sitemap 覆盖 /faq.html，robots 提及 llms.txt", () => {

@@ -536,7 +536,7 @@ async function standalone() {
     await pause();
     const m=window.__draws;
     if(n>=m || !document.querySelector("#wishMsg.vis"))return "未许愿";
-    if(window.__bday)window.__bday.relight();else document.querySelector("#fallback2d").click();
+    if(window.__bday)window.__bday.relight();else document.querySelector("#hint").click();
     await pause();
     return !document.querySelector("#wishMsg.show") && window.__draws>m && !window.__pageErrors.length;
   },argv.includes("--webgl"));

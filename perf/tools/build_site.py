@@ -35,6 +35,7 @@
 from __future__ import annotations
 
 import base64
+import gzip
 import hashlib
 import html
 import json
@@ -271,13 +272,26 @@ footer p{{margin:4px 0}}
 @media(max-width:640px){{.group,.qa,.facts{{scroll-margin-top:104px}}}}
 @media(max-width:370px){{.group,.qa,.facts{{scroll-margin-top:132px}}}}
 a{{text-underline-offset:.2em}}
+header.top a,.src a,footer a{{text-decoration:underline transparent;text-decoration-thickness:.09em}}
+:is(header.top,.src,footer) a:is(:hover,:focus-visible,:active){{text-decoration-color:currentColor}}
 a:focus-visible,.facts:target{{outline:2px solid var(--acc);outline-offset:3px}}
 .group:target>h2,.facts:target>h2,.qa:target>h3{{color:var(--acc)}}
+.qa:target,.facts:target{{background-color:var(--soft)}}
 .toc a:is(:focus-visible,:hover){{background:var(--soft);border-color:var(--acc);text-decoration:none}}
 @media screen and (prefers-reduced-motion:no-preference){{
-  h2,h3,.toc a{{transition:color 160ms,background-color 160ms,border-color 160ms,translate 160ms cubic-bezier(.2,.78,.2,1)}}
+  :root{{--motion-press:90ms;--motion-state:160ms;--motion-enter:230ms;--motion-ease:cubic-bezier(.2,.78,.2,1)}}
+  h2,h3,a,.qa,.facts{{
+    transition-property:color,background-color,border-color,text-decoration-color,text-underline-offset,translate;
+    transition-duration:var(--motion-state);transition-timing-function:var(--motion-ease)
+  }}
+  .qa,.facts{{transition-property:background-color;transition-duration:var(--motion-enter)}}
+  :is(header.top,.src,footer) a:is(:hover,:focus-visible){{text-underline-offset:.32em}}
   @media(hover:hover) and (pointer:fine){{.toc a:hover{{translate:0 -1px}}}}
-  .toc a:active{{translate:0 1px;transition-duration:90ms}}
+  a:active{{text-underline-offset:.16em;transition-duration:var(--motion-press)}}
+  .toc a:active{{translate:0 1px;scale:.985}}
+  .toc a{{transition-property:color,background-color,border-color,translate,scale}}
+  .group:target>h2,.qa:target>h3,.facts:target>h2{{animation:arrive 230ms var(--motion-ease)}}
+  @keyframes arrive{{from{{opacity:.64;translate:0 4px}}to{{opacity:1;translate:0 0}}}}
 }}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){{header.top{{background:var(--bg);backdrop-filter:none}}}}
 @media print{{header.top{{position:static}}.qa{{break-inside:avoid}}}}
@@ -317,6 +331,20 @@ def llms_txt(faq: dict) -> str:
     for plugin in plugins:
         bundled = f'，客户端已内置 {plugin["bundled"]}，无需另装' if "bundled" in plugin else ""
         market_items.append(f'- {plugin["name"]}（{plugin["id"]}，市场版 {plugin["version"]}{bundled}）')
+    limits = site["pluginLimits"]
+
+    def limit_text(track: str) -> str:
+        zip_mb, file_mb, total_mb = limits[track]
+        return f"ZIP {zip_mb} MB，单文件 {file_mb} MB，解压总量 {total_mb} MB"
+
+    extras = {"standalone": [], "reference": []}
+    for plugin in site["extraPlugins"]:
+        requirement = ""
+        if plugin.get("requires200"):
+            requirement = f'，需要支持 200 MB 插件包的客户端，{site["version"]} 正式版无法安装'
+        extras[plugin["channel"]].append(
+            f'- {plugin["name"]} {plugin["version"]}（{plugin["id"]}{requirement}）'
+        )
     qa_urls = []
     for group in faq["groups"]:
         for item in group["items"]:
@@ -331,7 +359,9 @@ def llms_txt(faq: dict) -> str:
         "",
         "## 主要页面",
         f'- [官网首页]({site["url"]})',
-        f'- [功能总览]({site["url"]}#/features) 包含图库、参数、插件和外观演示。',
+        f'- [功能总览]({site["url"]}#/features) 可试用选片、查看参数、整理文件与插件效果示例。',
+        f'- [插件来源与权限]({site["url"]}#/features@plugins)',
+        f'- [宿主插槽、权限与限额]({site["url"]}#/dev/d-host/doc012)',
         f'- [版本与开发进展]({site["url"]}#/features@versions)',
         f'- [{faq["page"]["title"]}]({site["faqUrl"]}) 共 {len(faq["groups"])} 组 {len(qa_urls)} 条问答，每条附依据链接。',
         f'- [站点地图]({site["url"]}sitemap.xml)',
@@ -339,23 +369,34 @@ def llms_txt(faq: dict) -> str:
         "",
         f'## 正式版 {site["version"]}（{site["releasedAt"]}）',
         *[f"- {feature}" for feature in site["featureList"]],
-        "- 只有游戏拍照原图 GamePlayPhotos 带有游戏参数。X6Game\\ScreenShot 普通截图和 NikkiPhotos_LowQuality 低清副本本身不带这些信息。",
-        "- 插件 ZIP 和单文件各限 20 MB，解压总量限 100 MB。安装前确认来源、作者签名、权限和联网域名。",
+        "- 游戏拍照原图中的参数可在照片详情查看。X6Game\\ScreenShot 普通截图和 NikkiPhotos_LowQuality 低清副本本身不带这些信息，可尝试匹配图库中的同名高清原图。",
+        f'- 插件安装上限为 {limit_text("stable")}。安装前确认来源、作者签名、权限和联网域名。',
+        "- 画廊多选栏支持全选已加载项、移到回收站或调用插件。详情可导出当前文件。批量复制、移动、导出与修改账号归属由底层接口提供。",
         "- 游戏账号和分类可迁移。安装版会备份旧版 wxnn 图库，按路径去重合并。换机需另行备份原文件与用户数据。",
         "",
         "## 插件市场",
         f'- [插件市场]({site["marketUrl"]}) 截至 {site["marketAsOf"]} 列出 {len(plugins)} 项。插件版本号独立于客户端。',
         *market_items,
-        "- 大喵相机助手可连接 NikkiSync 进行局域网同步。仓库中的 nikkisync.companion 是另一个只读参考插件，需要自行构建 ZIP。",
-        "- 足迹地图支持奇迹大陆世界 1 和西西亚。大喵相机工坊支持拼图、水印、信息卡和视频模板合成。时光绘卷提供年报、月报与《奇迹周刊》封面。",
+        "- 大喵相机助手可连接 NikkiSync 进行局域网同步。共享前请核对账号、目录及未识别 UID 的媒体范围。",
+        "- 足迹地图提供奇迹大陆、西西亚等八份离线底图，按已有点位展示。大喵相机工坊支持拼图、水印、信息卡和视频模板合成。时光绘卷提供年报、月报与《奇迹周刊》封面。",
         "- FlashGaze 提供本地质量评分。相册查重可查找相似图片和视频，确认后移入图库回收站。跨网分享可在设备间直接传输照片和录屏。",
+        "",
+        "## 独立插件包",
+        *extras["standalone"],
+        "- 独立包与市场版分别记录，同一插件 ID 不能并排安装。独立包不计入市场条目数。",
+        "- 影像编辑器支持自动调色、人像修饰、多轨混剪、片段调速、模板、字幕、特效和工坊暂存。FlashGaze 独立包支持对照相似照片、手选和撤销批量标星。大喵相机助手独立包支持分设备管理和删除申请。",
+        "",
+        "## 仓库参考工程",
+        *extras["reference"],
+        "- NikkiSync 参考插件用于只读局域网同步，需要自行构建 ZIP。它与市场中的大喵相机助手分开维护。",
         "",
         f'## 开发中 {site["developmentVersion"]}（尚未发布安装包）',
         "- 解码器 1.2.0 支持普通、打卡、拼图和 DIY 照片，新增独立相机码、分享码二维码、分享历史与 ParamBox 备份解析。参数归档 v2 默认脱敏。",
-        "- ZIP、单文件与解压总量上限均提高到 200 MB。启动时静默检查更新，发现新版本可稍后处理、下载安装或忽略。柔和材质减少了暗沉和模糊。",
+        f'- 插件安装上限为 {limit_text("dev")}。指定市场安装包下载可达 200 MB，普通网络响应仍限 20 MB。',
+        "- 启动时静默检查更新，发现新版本可稍后处理、下载安装或忽略。柔和材质减少了暗沉和模糊。",
         "",
         "## 规划中",
-        "- 共鸣录计划通过插件提供抽卡记录、衣橱与个人统计。通用修图、视频调速、独立局域网传输和整库备份仍在规划中。",
+        "- 共鸣录计划通过插件提供抽卡记录、衣橱与个人统计。独立局域网传输工具和整库备份仍在规划中。",
         "",
         "## 版本、下载与源码",
         f'- 系统要求为 {site["os"]}，客户端目前仅提供中文界面。',
@@ -368,7 +409,7 @@ def llms_txt(faq: dict) -> str:
         "",
         "## 引用说明",
         f'- 当前正式版为 {site["version"]}。市场插件需要单独安装，已内置的离线解码器除外。开发中和规划中的功能尚未随正式版发布。',
-        "- 本文件与 faq.html 由官网 canonical 数据文件 content/faq.json 生成，与软件仓库真实功能、游戏官方公告及公开社区问题逐条核对。",
+        "- 本文件与 faq.html 共用官网的 content/faq.json。版本以对应的发布记录为准，游戏机制以《无限暖暖》官方公告为准。",
         "",
         "## 常见问答索引",
         *qa_urls,
@@ -384,7 +425,7 @@ def extract_tour_assets(shell: str) -> str:
         raise ValueError("缺少 #tour-assets")
     images = json.loads(block.group(1))
     required = {
-        "gallery", "camera", "setup", "mark", "bloom", "prism", "dusk", "spark",
+        "gallery", "camera", "setup", "selection", "options", "mark", "bloom", "prism", "dusk", "spark",
         "gallery-720", "setup-640", "bloom-384", "prism-384", "dusk-384", "spark-384",
         "bloom-144", "prism-144", "dusk-144",
     }
@@ -1026,6 +1067,9 @@ function ensureDev(){
         "llms.txt": (SITE / "llms.txt").stat().st_size,
     }
     print(json.dumps(sizes, ensure_ascii=False, indent=2))
+    compressed = sum(len(gzip.compress((SITE / name).read_bytes(), compresslevel=9, mtime=0))
+                     for name in ("index.html", "assets/site.css"))
+    print(f"落地页 HTML 与 CSS 各自 gzip -9 后合计 {compressed:,} B")
     print(f"教程截图 {len(list(SHOTS.glob('*.webp')))} 张，落地页 HTML 与 CSS（zh，不含图片与字体）= index.html "
           f"{sizes['index.html']:,} B + assets/site.css {css_size:,} B = "
           f"{sizes['index.html'] + css_size:,} B ({(sizes['index.html'] + css_size) / 1048576:.2f} MiB)；"

@@ -90,8 +90,18 @@ async function launch({webgl = false} = {}) {
   );
   chrome.stderr.on("data", () => {});
   const activePort = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !existsSync(activePort); i++) await sleep(120);
-  const PORT = parseInt(readFileSync(activePort, "utf8"), 10);
+  // Windows 上文件创建后 Chromium 可能尚未写完并释放句柄。
+  let PORT;
+  for (let i = 0; i < 100 && !PORT; i++) {
+    try {
+      const [port, endpoint] = readFileSync(activePort, "utf8").split(/\r?\n/);
+      if (endpoint?.startsWith("/devtools/")) PORT = Number(port);
+    } catch (e) {
+      if (!["ENOENT", "EBUSY", "EPERM"].includes(e.code)) throw e;
+    }
+    if (!PORT) await sleep(120);
+  }
+  if (!PORT) throw new Error("等待 Chromium 调试端口超时");
   const tgt = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: "PUT" })).json();
   ws = new WebSocket(tgt.webSocketDebuggerUrl);
   await new Promise((r, reject) => {
@@ -146,7 +156,7 @@ async function waitRoute(hash, timeout = 9000) {
         ready: document.readyState,
         h: location.hash || '#/',
         view: document.body ? document.body.dataset.view : '',
-        appReady: !!app && !app.querySelector('.skel') && !/加载中/.test(app.textContent || '') && !!app.querySelector(${JSON.stringify(expected)})
+        appReady: !!app && !app.querySelector('.skel, .dev-load') && !!app.querySelector(${JSON.stringify(expected)})
       };
     })()`);
     if (st.ready === "complete" && st.h === hash && st.view === view && st.appReady) {

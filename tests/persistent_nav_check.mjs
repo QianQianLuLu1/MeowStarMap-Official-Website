@@ -504,7 +504,7 @@ async function testProductTour() {
       ["4jae", "y7t9"].every((code, i) => backup[i].href.includes(code) && backup[i].textContent.includes(code)))
       || links.map(a => a.href);
   }, url, mirrors);
-  await check("八张导览资源与九张小图可解码，演示无外部图片请求", async () => {
+  await check("十张导览资源与九张小图可解码，演示无外部图片请求", async () => {
     const srcs = Object.values(JSON.parse(document.getElementById("tour-assets").textContent));
     const sizes = await Promise.all(srcs.map(async src => {
       const img = new Image();
@@ -512,7 +512,7 @@ async function testProductTour() {
       await img.decode();
       return [img.naturalWidth, img.naturalHeight];
     }));
-    return (srcs.length === 17 && srcs.every(src => /^(data:image\/webp;base64,|assets\/tour\/)/.test(src)) &&
+    return (srcs.length === 19 && srcs.every(src => /^(data:image\/webp;base64,|assets\/tour\/)/.test(src)) &&
       sizes.every(([w, h]) => w > 0 && h > 0)) || sizes;
   });
   await run(() => document.querySelector(".tour-shot").click());
