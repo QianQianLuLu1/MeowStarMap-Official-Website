@@ -24,7 +24,7 @@
 
 ## 按改动选择回归
 
-[构建与回归工具链](README.md#构建与回归工具链)列出了各脚本的用途。浏览器回归使用本机 Chrome、Chromium 或 Edge。可用环境变量 `CHROME` 指定可执行文件。六语脚本默认使用 `/opt/google/chrome/chrome`，其他安装位置需显式指定。
+[构建与回归工具链](README.md#构建与回归工具链)列出了各脚本的用途。浏览器回归使用本机 Chrome、Chromium 或 Edge，`tests/` 下的脚本会自动查找，也可用 `CHROME` 指定可执行文件。`perf/tools/test_i18n.mjs` 默认使用 `/opt/google/chrome/chrome`，其他位置需通过 `CHROME` 指定。
 
 - 修改 **FAQ 或抓取规则**后，运行 `node --test tests/robots_sitemap_check.mjs tests/ai_faq_check.mjs`，对照 `#/faq` 与 `site/faq.html`。脚本校验依据链接的格式和允许范围，链接能否打开、内容能否支持结论还需另行核实。
 - 修改**界面语言**后，运行 `node perf/tools/test_i18n.mjs` 检查两个版本。涉及常驻导航或流程图时，分别选用 `tests/persistent_nav_check.mjs` 或 `tests/mermaid_render_check.mjs`，通过 `--target site` 和 `--target single` 指定版本。

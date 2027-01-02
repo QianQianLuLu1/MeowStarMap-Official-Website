@@ -140,7 +140,7 @@ node --test tests/robots_sitemap_check.mjs tests/ai_faq_check.mjs
 
 ### 浏览器回归
 
-使用本机 Chrome、Chromium 或 Edge。可用 `CHROME` 指定浏览器可执行文件。六语脚本默认查找 `/opt/google/chrome/chrome`，在 Windows PowerShell 中可先使用项目的浏览器查找逻辑设置路径。
+使用本机 Chrome、Chromium 或 Edge。`tests/` 下的脚本通过 `tests/browser_session.mjs` 自动查找浏览器，也可用 `CHROME` 指定可执行文件。`perf/tools/test_i18n.mjs` 单独查找浏览器，默认使用 `/opt/google/chrome/chrome`；在 Windows 上，可先从共用查找逻辑取出路径赋给 `CHROME`，再运行该脚本。
 
 ```powershell
 $env:CHROME = node --input-type=module -e "import {CHROME} from './tests/browser_session.mjs'; console.log(CHROME)"
@@ -188,7 +188,7 @@ node tests/anniversary_motion_check.mjs
 | `Meow Star Map 官网.html` | 单文件主站源，包含界面逻辑、样式、中文默认值和内嵌资源。生成器通过 `MERMAID`、`I18N-BOOT` 等标记定位片段。 |
 | [content/](content/) | `faq.json` 存放产品资料和 8 组 42 条问答。`dev-docs.json` 含 6 个板块、2 个子分类、22 篇文档及 3 张流程图。`tutorial.json` 保留历史教程的 9 个模块、36 页和 48 张图。 |
 | [locales/](locales/README.md) | 五个外语界面包、中文键表快照及历史教程英文包。部署版中文首屏不加载外语包，英文仅加载英文包，其他语言加载英文和当前语言包。打开语言菜单时预取其余界面包。 |
-| [site/](site/README.md) | 部署版首页 HTML 和 CSS 合计约 0.91 MiB。浏览器按需加载同源 WOFF2 字体和导览图片。开发文档可在悬停链接时预取，打开流程图文档时再加载 Mermaid，渲染失败时保留源码。 |
+| [site/](site/README.md) | 部署版首页 HTML 和 CSS 合计约 0.92 MiB。浏览器按需加载同源 WOFF2 字体和导览图片。开发文档可在悬停链接时预取，打开流程图文档时再加载 Mermaid，渲染失败时保留源码。 |
 | [perf/tools/](perf/tools/) 与 [tests/](tests/) | 内容同步、翻译、建站、六语回归及专项测试。 |
 | [.github/](.github/) | Issue 与 PR 模板、自动部署工作流。 |
 
